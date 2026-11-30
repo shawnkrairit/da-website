@@ -12,8 +12,6 @@ export type SearchRecord = {
     text?: string
     /** other words for it, in any language: searched only */
     alias?: string[]
-    /** an article a lawyer is still checking: listed last and tagged */
-    review?: true
     /** the title's own language, when it is not the page's */
     lang?: 'en'
 }
@@ -128,7 +126,7 @@ export function search(entries: Entry[], query: string, locale: LocaleKey): Foun
         const hits = (tokens.length ? entries : [])
             .map(e => ({ record: e.record, points: score(e, tokens) }))
             .filter(h => h.points > 0)
-            .sort((a, b) => Number(a.record.review ?? false) - Number(b.record.review ?? false) || b.points - a.points)
+            .sort((a, b) => b.points - a.points)
         const groups = TYPES
             .map(type => ({ type, records: hits.filter(h => h.record.type === type).map(h => h.record) }))
             .filter(g => g.records.length)

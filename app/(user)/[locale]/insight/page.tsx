@@ -7,8 +7,8 @@ import LibraryBand from "@/components/library/LibraryBand";
 import ArticleTitle from "@/components/insights/ArticleTitle";
 import InsightFeature from "@/components/insights/InsightFeature";
 import InsightLedger, { type LedgerRow, type LedgerTopic } from "@/components/insights/InsightLedger";
-import { photosFor, topicPhoto } from "@/components/insights/photos";
-import { LIVE_ARTICLES, liveDate, liveDay, liveMonth, liveTitle, liveUrl, liveYear, type Topic } from "@/data/live-insights";
+import { topicPhoto } from "@/components/insights/photos";
+import { ARTICLES, articleDate, articleDay, articleMonth, articlePath, articleYear, wordsLang, type Topic } from "@/data/articles";
 import { SERVICE_TERMS } from "@/data/search-terms";
 import { SERVICES, asLocale } from "@/data/services";
 import { metadataFor, pageTitle } from "@/lib/seo";
@@ -24,27 +24,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return metadataFor(locale, '/insight', { title: pageTitle(locale, t('nav.insights')), description: t('insights.lead') });
 }
 
-/** The newest published article, then all of them as a dated ledger. Every article opens on the firm's live site. */
+/** The newest article, then all of them as a dated ledger once there is more than one. */
 export default async function InsightsPage({ params, searchParams }: Props) {
     const [{ locale: raw }, search] = await Promise.all([params, searchParams]);
     const locale = asLocale(raw);
     const t = await getTranslations('Site');
-    const [newest] = LIVE_ARTICLES;
+    const [newest] = ARTICLES;
     const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
 
-    const rows = LIVE_ARTICLES.map((a): LedgerRow => {
-        const { text, lang } = liveTitle(a, locale);
+    const rows = ARTICLES.map((a): LedgerRow => {
         const day = Number(a.date.slice(8));
         return {
-            href: liveUrl(a, locale), title: text, lang, date: a.date, topics: a.topics,
-            full: liveDate(a, locale), short: liveDay(a, locale), year: liveYear(a, locale), month: liveMonth(a, locale),
+            href: articlePath(a), title: a.title, lang: wordsLang(locale), date: a.date, topics: a.topics,
+            full: articleDate(a, locale), short: articleDay(a, locale), year: articleYear(a, locale), month: articleMonth(a, locale),
             day: locale === 'cn' ? `${day}日` : String(day),
         };
     });
 
     // the topics the articles carry, the most used first
-    const uses = (k: Topic) => LIVE_ARTICLES.filter(a => a.topics.includes(k)).length;
-    const topics = [...new Set(LIVE_ARTICLES.flatMap(a => a.topics))]
+    const uses = (k: Topic) => ARTICLES.filter(a => a.topics.includes(k)).length;
+    const topics = [...new Set(ARTICLES.flatMap(a => a.topics))]
         .sort((a, b) => uses(b) - uses(a))
         .map((key): LedgerTopic => {
             const service = SERVICES.find(s => s.key === key);
@@ -72,14 +71,15 @@ export default async function InsightsPage({ params, searchParams }: Props) {
                         <p className="max-w-[40ch] text-lead leading-[1.5] text-ink-soft lg:text-right"><ArticleTitle text={t('insights.lead')} /></p>
                     </div>
                 </div>
-                <InsightFeature article={newest} photo={photosFor([newest])[0]} locale={locale} />
+                {newest && <InsightFeature article={newest} locale={locale} />}
             </section>
-            <section className="pb-[clamp(72px,9vw,128px)] pt-[clamp(56px,6vw,88px)] lg:pt-[clamp(120px,10vw,152px)]">
+            {/* a list, its topics and its filter once there is something to choose from */}
+            {rows.length > 1 ? <section className="pb-[clamp(72px,9vw,128px)] pt-[clamp(56px,6vw,88px)] lg:pt-[clamp(120px,10vw,152px)]">
                 <div className="wrap">
                     {topic && <noscript><p className="mb-8"><Link href="/insight" className="inline-flex min-h-11 items-center font-medium underline underline-offset-[5px]">{t('insights.all')}</Link></p></noscript>}
-                    <InsightLedger rows={rows} topics={topics} featured={liveUrl(newest, locale)} />
+                    <InsightLedger rows={rows} topics={topics} featured={articlePath(newest)} />
                 </div>
-            </section>
+            </section> : <div className="h-[clamp(56px,6vw,88px)] lg:h-[clamp(120px,10vw,152px)]" />}
             <LibraryBand />
             <ConnectBand />
         </>

@@ -288,7 +288,6 @@ function Results({ found, opened, go, onShowAll }: ResultsProps) {
 }
 
 function Result({ record: r, tokens, go }: { record: SearchRecord; tokens: Found['tokens']; go: Go }) {
-    const t = useTranslations('Site.insights')
     const props = { 'data-result': true, href: r.href, onClick: go(r.href), className: `${row} grid grid-cols-1 items-baseline gap-x-8 py-3 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]` }
     const away = r.href.startsWith('http')
     const inside = (
@@ -296,7 +295,6 @@ function Result({ record: r, tokens, go }: { record: SearchRecord; tokens: Found
             <span lang={r.lang} className="text-[1.0625rem] font-medium leading-snug"><Marked text={r.title} tokens={tokens} /></span>
             <span className="flex items-baseline justify-between gap-4 text-[0.9375rem] leading-snug text-ink-soft max-lg:mt-0.5">
                 <span>
-                    {r.review && <span className="font-medium text-ink">{t('review_tag')} · </span>}
                     {/* the note is marked only when it is the reason for the result */}
                     {r.note && (marks(r.title, tokens).length ? r.note : <Marked text={r.note} tokens={tokens} />)}
                 </span>

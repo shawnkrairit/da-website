@@ -105,20 +105,14 @@
             "all": "All insights",
             "read": "Read the article",
             "filter_all": "All topics",
-            "brief": "In brief",
             "english_only": "This article is available in English.",
             "showing": "{count, plural, one {# article} other {# articles}} shown",
             "filter_label": "Filter by topic",
-            "review_tag": "Under review",
-            "next_title": "Next step",
-            "note": "Articles open on dejudomlaw.com.",
             "word_label": "Filter by word",
             "clear": "Clear filters",
             "none": "No articles match.",
             "more": "Show {count} more",
-            "count": "{count, plural, one {# article} other {# articles}}",
-            "draft_title": "Draft, not published",
-            "draft_text": "Shown for design preview only. The firm has not approved this text, and it may be out of date."
+            "count": "{count, plural, one {# article} other {# articles}}"
         },
         "contact": {
             "title": "Send an enquiry",
@@ -513,7 +507,6 @@
             "areas": "Areas of work",
             "articles": "Articles",
             "articles_more": "{n} earlier articles",
-            "articles_where": "On dejudomlaw.com",
             "others": "Others in {department}",
             "everyone": "Everyone at the firm",
             "joiner": ", "
@@ -526,6 +519,20 @@
             "more": "Browse the library",
             "new_tab": "opens in a new tab",
             "link": "Library"
+        },
+        "article": {
+            "takeaways": "Key takeaways",
+            "minutes": "{n} min read",
+            "joiner": ", ",
+            "copy_link": "Copy link",
+            "email": "Send by email",
+            "share": "share this article",
+            "print": "Print or save as PDF",
+            "references": "Legal references",
+            "published": "Published {date}",
+            "since": "The law may have changed since.",
+            "authors": "Authors",
+            "ask": "Ask about this subject"
         }
     }
 }

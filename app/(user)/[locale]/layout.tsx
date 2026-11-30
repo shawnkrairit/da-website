@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** Text only server components read. Everything else goes to the browser, so keep nothing here that a page must not say. */
-const SERVER_ONLY = ['about', 'legal', 'policy', 'contact', 'founder', 'sectors', 'footer', 'expertise', 'connect', 'service', 'proof', 'profile', 'library'];
+const SERVER_ONLY = ['about', 'legal', 'policy', 'contact', 'founder', 'sectors', 'footer', 'expertise', 'connect', 'service', 'proof', 'profile', 'library', 'article'];
 
 function clientMessages(all: Record<string, unknown>) {
     const site = Object.fromEntries(Object.entries(all.Site as Record<string, unknown>).filter(([k]) => !SERVER_ONLY.includes(k)));

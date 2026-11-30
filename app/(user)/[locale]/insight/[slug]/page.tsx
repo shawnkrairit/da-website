@@ -1,95 +1,201 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import Breadcrumb from "@/components/global/Breadcrumb";
-import ArticleNextStep, { enquiryHref } from "@/components/insights/ArticleNextStep";
-import DraftNotice from "@/components/insights/DraftNotice";
-import { categoryLabel, draftBySlug, summaryFor } from "@/data/insights";
-import { CONTACT, telHref } from "@/data/contact";
-import { asLocale } from "@/data/services";
-import { pageTitle } from "@/lib/seo";
+import type { Metadata } from 'next'
+import type { Article as ArticleLd, WithContext } from 'schema-dts'
+import { ArrowRight, ChevronDown } from 'lucide-react'
+import { getTranslations } from 'next-intl/server'
+import Image from 'next/image'
+import { notFound } from 'next/navigation'
+import { Fragment, ViewTransition, type CSSProperties } from 'react'
+import s from '@/components/article/article.module.css'
+import Contents from '@/components/article/Contents'
+import Tools from '@/components/article/Tools'
+import Breadcrumb from '@/components/global/Breadcrumb'
+import ArticleTitle from '@/components/insights/ArticleTitle'
+import { RevealItem, Stagger } from '@/components/motion/Reveal'
+import { keepNames } from '@/components/service/keep'
+import { articleBySlug, articleDate, articlePath, articlePhoto, closingPhoto, minutesToRead, photoName, wordsLang, type Block } from '@/data/articles'
+import { PEOPLE, personName, shownTitle } from '@/data/people'
+import { SERVICES, asLocale } from '@/data/services'
+import { Link } from '@/i18n/navigation'
+import { metadataFor, pageTitle, pageUrl, SITE_NAME, SITE_URL } from '@/lib/seo'
 
-type Props = { params: Promise<{ locale: string; slug: string }> };
+type Props = { params: Promise<{ locale: string; slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { locale, slug } = await params;
-    const a = draftBySlug(slug);
-    if (!a?.listed) return {};
-    const t = await getTranslations({ locale, namespace: 'Site.insights' });
-    // no canonical, hreflang or share text of its own: a draft must not be indexed or passed around
-    const title = pageTitle(locale, `${t('draft_title')}: ${a.title}`);
-    const description = t('draft_text');
-    return {
-        title,
-        description,
-        robots: { index: false, follow: false, nocache: true, noarchive: true },
-        openGraph: { title, description, images: [] },
-        twitter: { card: 'summary', title, description, images: [] },
-    };
+    const { locale, slug } = await params
+    const a = articleBySlug(slug)
+    if (!a) return {}
+    return metadataFor(locale, articlePath(a), { title: pageTitle(locale, a.title), description: a.takeaways[0] })
 }
 
-export default async function DraftPage({ params }: Props) {
-    const { locale: raw, slug } = await params;
-    const a = draftBySlug(slug);
-    // a draft has no page in any language until it is listed (data/insights.ts)
-    if (!a?.listed) notFound();
-    const locale = asLocale(raw);
-    const t = await getTranslations('Site');
-    const summary = summaryFor(a, locale);
+const ADDRESS = 'article-address'
+
+/** One article: its photograph and title, the points to take away, the text beside its index, and who wrote it. */
+export default async function ArticlePage({ params }: Props) {
+    const { locale: raw, slug } = await params
+    const a = articleBySlug(slug)
+    if (!a) notFound()
+    const locale = asLocale(raw)
+    const t = await getTranslations('Site')
+
+    const lang = wordsLang(locale)
+    const service = SERVICES.find(x => x.key === a.topics[0])
+    const authors = a.authors.map(id => PEOPLE.find(p => p.slug === id)).filter(p => p !== undefined)
+    const url = pageUrl(raw, articlePath(a))
+    const date = articleDate(a, locale)
+    // a title in two parts is set in two sizes
+    const colon = a.title.indexOf(': ')
+    const [main, sub] = colon > 0 ? [a.title.slice(0, colon + 1), a.title.slice(colon + 2)] : [a.title, '']
+    const index = a.sections.map(({ id, title }) => ({ id, title }))
+    const person = (p: (typeof authors)[number]) => p.href ?? `/about/people/${p.slug}`
+    const name = (p: (typeof authors)[number]) => {
+        const text = personName(p, locale)
+        const script = /[ก-๛]/.test(text) ? 'th' : 'en'
+        return <span lang={script === locale ? undefined : script}>{keepNames(text)}</span>
+    }
+
+    const ld: WithContext<ArticleLd> = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: a.title,
+        datePublished: a.date,
+        inLanguage: 'en',
+        image: `${SITE_URL}${articlePhoto(a)}`,
+        mainEntityOfPage: url,
+        author: authors.map(p => ({ '@type': 'Person' as const, name: p.name, url: pageUrl(raw, person(p)) })),
+        publisher: { '@type': 'LegalService', '@id': `${SITE_URL}/#firm`, name: SITE_NAME },
+    }
+
+    const joiner = t('article.joiner')
+    const tools = (
+        <Tools
+            url={url}
+            title={a.title}
+            addressId={ADDRESS}
+            labels={{
+                copy: t('article.copy_link'),
+                email: t('article.email'),
+                print: t('article.print'),
+                linkedin: `${joiner}${t('article.share')}${joiner}${t('profile.new_tab')}`,
+            }}
+        />
+    )
+    const block = (b: Block, i: number) => {
+        if ('p' in b) return <p key={i}>{keepNames(b.p)}</p>
+        if ('list' in b) return <ul key={i}>{b.list.map(x => <li key={x}>{keepNames(x)}</li>)}</ul>
+        // the sentence stands in the text too, so it is not read out twice
+        if ('pull' in b) return <div key={i} aria-hidden className={s.pull}>{b.pull}</div>
+        const longest = Math.max(...b.periods.map(p => p.days))
+        return (
+            <figure key={i} className={s.figure}>
+                <figcaption>{b.title}</figcaption>
+                {b.periods.map(p => (
+                    <div key={p.value} className={s.period}>
+                        <p className={s.value}>{p.value}</p>
+                        <div aria-hidden className={s.track}><div className={s.bar} style={{ '--w': p.days / longest } as CSSProperties} /></div>
+                        <p className={s.what}>{p.what}</p>
+                        <p className={s.from}>{p.from}</p>
+                    </div>
+                ))}
+                {b.note && <p className={s.figureNote}>{b.note}</p>}
+            </figure>
+        )
+    }
 
     return (
-        <>
-            <DraftNotice />
-            <article className="pb-[clamp(56px,7vw,104px)] pt-[clamp(32px,4vw,56px)]">
+        <article className={s.page}>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
+            <div aria-hidden className={s.progress} />
+
+            <p lang="en" className={s.paperName}>{SITE_NAME}</p>
+            <div className={s.hero}>
+                <ViewTransition name={photoName(a)} share="photo" default="none">
+                    <div className={s.photo}>
+                        <Image src={articlePhoto(a)} alt="" fill priority quality={75} sizes="100vw" style={{ objectPosition: a.focus }} />
+                    </div>
+                </ViewTransition>
+                <div aria-hidden className={s.sheetBack} />
+                <div aria-hidden className={s.brass} />
+                <div className={s.sheet}>
+                    <Breadcrumb items={[{ label: t('service.home'), href: '/' }, { label: t('nav.insights'), href: '/insight' }]} />
+                    <h1 lang={lang} className={s.title}><ArticleTitle text={main} />{sub && <> <span className={s.sub}><ArticleTitle text={sub} /></span></>}</h1>
+                    <p className={s.meta}>
+                        <time dateTime={a.date} className="tabular-nums">{date}</time>
+                        <span>{t('article.minutes', { n: minutesToRead(a) })}</span>
+                        {service && <Link href={`/expertise/${service.slug}`}>{service.title[locale]}</Link>}
+                    </p>
+                    {lang && <p className={s.notice}>{t('insights.english_only')}</p>}
+                    <p lang={lang} className={s.standfirst}>{keepNames(a.standfirst)}</p>
+                    <p className={s.by}>
+                        {authors.map((p, i) => <Fragment key={p.slug}>{i > 0 && joiner}<Link href={person(p)}>{name(p)}</Link></Fragment>)}
+                    </p>
+                </div>
+            </div>
+
+            <section aria-labelledby="points" className={s.points}>
                 <div className="wrap">
-                    <Breadcrumb items={[
-                        { label: t('service.home'), href: '/' },
-                        { label: t('nav.insights'), href: '/insight' },
-                        { label: categoryLabel(a.category, locale) },
-                    ]} />
-                    <header className="mt-8">
-                        {locale !== 'en' && <p className="mb-6 w-fit rounded-sm bg-tint px-4 py-3 text-[0.9375rem] text-ink-soft">{t('insights.english_only')}</p>}
-                        <h1 className="max-w-[22ch] font-heading text-display" lang="en">{a.title}</h1>
-                        {/* one standfirst: the translated summary where there is one, else the draft's own subtitle */}
-                        {summary
-                            ? <p className="mt-5 max-w-[56ch] text-lead leading-[1.6] text-ink-soft">{summary}</p>
-                            : <p className="mt-5 max-w-[56ch] text-lead leading-[1.55] text-ink-soft" lang="en">{a.subtitle}</p>}
-                    </header>
+                    <h2 id="points" className={s.label}>{t('article.takeaways')}</h2>
+                    <Stagger as="ul" className={s.pointList}>
+                        {a.takeaways.map(x => <RevealItem as="li" key={x}><span lang={lang}>{keepNames(x)}</span></RevealItem>)}
+                    </Stagger>
                 </div>
+            </section>
 
-                <div className="wrap mt-10">
-                    <div className="relative aspect-[21/9] overflow-hidden rounded-sm">
-                        <Image src={`/images/${a.image}.jpg`} alt="" fill preload sizes="100vw" className="object-cover" />
+            <div className={s.reading}>
+                <div className={s.rail}>
+                    <div className={`${s.railInner} ${s.wide}`}>
+                        <p aria-hidden className={s.railLabel}>{t('service.on_this_page')}</p>
+                        <Contents label={t('service.on_this_page')} items={index} lang={lang} />
+                        {tools}
+                    </div>
+                    <div className={s.narrow}>
+                        <details className={s.fold}>
+                            <summary>{t('service.on_this_page')}<ChevronDown size={20} strokeWidth={1.5} aria-hidden /></summary>
+                            <ul className={s.index} lang={lang}>{index.map(i => <li key={i.id}><a href={`#${i.id}`}>{i.title}</a></li>)}</ul>
+                        </details>
+                        {tools}
                     </div>
                 </div>
+                <div className={s.text}>
+                    {a.sections.map(sec => (
+                        <section key={sec.id} aria-labelledby={sec.id} lang={lang} className={s.section}>
+                            <h2 id={sec.id}>{sec.title}</h2>
+                            {sec.blocks.map(block)}
+                        </section>
+                    ))}
+                    <dl className={s.notes}>
+                        <dt>{t('article.references')}</dt>
+                        <dd lang={lang}>{keepNames(a.references)}</dd>
+                        <dt>{t('article.published', { date })}</dt>
+                        <dd>{t('article.since')} {t('service.general_info')}</dd>
+                        <dd id={ADDRESS} lang="en">{url.replace('https://', '')}</dd>
+                    </dl>
+                </div>
+            </div>
 
-                <div className="wrap mt-[clamp(40px,5vw,72px)] grid grid-cols-1 gap-x-6 gap-y-12 lg:grid-cols-12">
-                    <div className="lg:col-span-7 lg:col-start-2">
-                        {a.brief && (
-                            <div className="bg-tint p-6 sm:p-8">
-                                <p className="text-[0.9375rem] font-medium">{t('insights.brief')}</p>
-                                <p lang="en" className="mt-3 font-heading text-[1.3125rem] leading-[1.45]">{a.brief}</p>
-                            </div>
-                        )}
-                        <div className="mt-6"><ArticleNextStep article={a} /></div>
-                        {/* the mock-up's own article HTML */}
-                        <div className="prose-article mt-10" lang="en" dangerouslySetInnerHTML={{ __html: a.body }} />
-                        <div className="mt-12"><ArticleNextStep article={a} withEnquiry /></div>
+            <section className={s.people}>
+                <div className={`wrap ${s.peopleGrid}`}>
+                    <div className={s.authors}>
+                        <h2 className={s.label}>{t('article.authors')}</h2>
+                        <ul>
+                            {authors.map(p => {
+                                const title = shownTitle(p, locale)
+                                return <li key={p.slug}><Link href={person(p)}>{name(p)}{title && <small>{title}</small>}</Link></li>
+                            })}
+                        </ul>
                     </div>
-
-                    <aside className="lg:col-span-3 lg:col-start-10">
-                        <div className="on-dark rounded-sm bg-brand p-6 text-white lg:sticky lg:top-[calc(var(--nav-h)+32px)]">
-                            <p className="font-heading text-[1.375rem] leading-snug">{t('service.talk')}</p>
-                            <a href={telHref} className="mt-4 flex min-h-10 items-center text-[0.9375rem] tabular-nums text-on-dark-soft underline decoration-white/30 underline-offset-4 hover:text-white">{CONTACT.phoneDisplay[locale]}</a>
-                            <Link href={enquiryHref(a)} className="mt-3 inline-flex min-h-11 items-center rounded-sm bg-white px-5 text-[0.9375rem] font-medium text-brand transition-colors duration-150 hover:bg-tint">
-                                {t('process.cta')}
-                            </Link>
+                    <div className={s.next}>
+                        <div className={s.nextPhoto}><Image src={closingPhoto(a)} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" /></div>
+                        <div className={s.nextWords}>
+                            <h2>{t('article.ask')}</h2>
+                            <Link href={service ? `/contact?service=${service.key}#enquire` : '/contact#enquire'} className={`btn inline-flex min-h-12 items-center rounded-sm bg-brand px-6 font-medium text-white hover:bg-brand-hover ${s.ask}`}>{t('v3.cta_enquire')}</Link>
+                            <ul>
+                                {service && <li><Link href={`/expertise/${service.slug}`} className={s.nextLink}>{service.title[locale]}<ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link></li>}
+                                <li><Link href="/insight" className={s.nextLink}>{t('insights.all')}<ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link></li>
+                            </ul>
                         </div>
-                    </aside>
+                    </div>
                 </div>
-            </article>
-        </>
-    );
+            </section>
+        </article>
+    )
 }

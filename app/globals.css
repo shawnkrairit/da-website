@@ -249,28 +249,6 @@
   }
 }
 
-/* Long-form article text (articles are the firm's own trusted HTML) */
-@layer components {
-  .prose-article { font-size: 1.125rem; line-height: 1.75; color: var(--color-ink); }
-  .prose-article > * + * { margin-top: 1.25em; }
-  .prose-article div > * + * { margin-top: 1.25em; }
-  .prose-article h2 { font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem); margin-top: 2.2em; }
-  .prose-article h3 { font-size: 1.375rem; margin-top: 1.8em; }
-  .prose-article :is(h2, h3) + * { margin-top: 0.75em; }
-  .prose-article ul, .prose-article ol { padding-left: 1.25em; }
-  .prose-article ul { list-style: disc; }
-  .prose-article ol { list-style: decimal; }
-  .prose-article li + li { margin-top: 0.5em; }
-  .prose-article li::marker { color: var(--color-ink-soft); }
-  .prose-article strong { font-weight: 600; }
-  .prose-article blockquote { border-left: 0; padding: 1.25em 1.5em; background: var(--color-tint); font-family: var(--font-heading); font-size: 1.25rem; }
-  .prose-article table { width: 100%; border-collapse: collapse; font-size: 1rem; display: block; overflow-x: auto; }
-  .prose-article th, .prose-article td { text-align: left; padding: 0.7em 1em 0.7em 0; border-bottom: 1px solid var(--color-rule); vertical-align: top; }
-  .prose-article th { font-weight: 600; border-bottom-color: var(--color-rule-strong); }
-  .prose-article section { margin-top: 2.5em; padding: 1.75em 2em; background: var(--color-tint); }
-  .prose-article section h2, .prose-article section h3 { margin-top: 0; }
-}
-
 @utility scrollbar-none {
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }

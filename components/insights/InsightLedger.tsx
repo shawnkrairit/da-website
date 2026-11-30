@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Search, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import ArticleTitle from "./ArticleTitle";
 
@@ -247,7 +247,7 @@ function InsightLedger({ rows, topics, featured }: Props) {
                         })}
                     </div>
                 </div>
-                <p className="mt-5 text-[0.875rem] leading-[1.6] text-ink-soft"><span className="block tabular-nums text-ink">{t('count', { count: total })}</span>{t('note')}</p>
+                <p className="mt-5 text-[0.875rem] leading-[1.6] tabular-nums">{t('count', { count: total })}</p>
                 <p role="status" className="sr-only">{status}</p>
             </div>
 
@@ -301,21 +301,21 @@ function InsightLedger({ rows, topics, featured }: Props) {
                                                     <span aria-hidden className="text-[0.875rem] tabular-nums text-ink-soft sm:hidden">{r.short}</span>
                                                 </time>
                                                 <h3 lang={r.lang} className="max-w-[60ch] font-heading max-sm:col-span-2 max-sm:row-start-2 text-[1.125rem] leading-[1.4] tracking-[-0.01em] [text-wrap:pretty] sm:col-start-3 sm:row-start-1 sm:text-[1.1875rem] sm:leading-[1.75rem]">
-                                                    <a
+                                                    <Link
                                                         href={r.href}
                                                         className="decoration-1 underline-offset-[5px] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-brand group-hover:underline"
                                                     >
                                                         <ArticleTitle text={r.title} />
-                                                    </a>
+                                                    </Link>
                                                 </h3>
                                                 <ul className="flex flex-wrap gap-x-4 text-[0.875rem] leading-[1.6] text-ink-soft max-sm:col-span-2 sm:col-start-3 2xl:col-start-4 2xl:row-start-1 2xl:block 2xl:leading-[1.75rem]">
                                                     {named.map(k => <li key={k} className={k === topic ? 'font-medium text-ink' : undefined}>{label(k)}</li>)}
                                                 </ul>
-                                                <ArrowUpRight
+                                                <ArrowRight
                                                     size={20}
                                                     strokeWidth={1.5}
                                                     aria-hidden
-                                                    className="text-ink-soft max-sm:col-start-2 max-sm:row-start-1 transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand sm:col-start-4 sm:row-start-1 sm:mt-1 2xl:col-start-5"
+                                                    className="text-ink-soft max-sm:col-start-2 max-sm:row-start-1 transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-brand sm:col-start-4 sm:row-start-1 sm:mt-1 2xl:col-start-5"
                                                 />
                                             </li>
                                         );

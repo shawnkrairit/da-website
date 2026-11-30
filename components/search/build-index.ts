@@ -1,5 +1,4 @@
-import { ARTICLES, categoryLabel, publishedLabel, summaryFor } from '@/data/insights'
-import { LIVE_ARTICLES, liveDate, liveTitle, liveUrl } from '@/data/live-insights'
+import { ARTICLES, articleDate, articlePath, wordsLang } from '@/data/articles'
 import { GROUP_ORDER, GROUP_TITLES, peopleIn, personName, shownTitle } from '@/data/people'
 import { LIBRARY_NAME, LIBRARY_NOTE, LIBRARY_TERMS, LIBRARY_URL } from '@/data/library'
 import { PRESCREENS } from '@/data/prescreens'
@@ -53,20 +52,12 @@ export function buildIndex(locale: LocaleKey): SearchRecord[] {
             alias: [...others.map(l => p.short[l]), ...(PRESCREEN_TERMS[p.slug] ?? [])],
         })),
         ...detail.flatMap(d => d.questions),
-        // published articles open on the firm's live site; a topic's name in any language finds its articles
-        ...LIVE_ARTICLES.map((a): SearchRecord => ({
-            type: 'article', href: liveUrl(a, locale), title: liveTitle(a, locale).text, note: liveDate(a, locale),
+        // a topic's name in any language finds its articles
+        ...ARTICLES.map((a): SearchRecord => ({
+            type: 'article', href: articlePath(a), title: a.title, note: articleDate(a, locale),
             text: a.topics.flatMap(k => Object.values(SERVICES.find(s => s.key === k)?.title ?? {})).join(' '),
             alias: wordsFor(a.title),
-            lang: liveTitle(a, locale).lang,
-        })),
-        // drafts stay out until one is approved; they are in English only
-        ...ARTICLES.map((a): SearchRecord => ({
-            type: 'article', href: `/insight/${a.slug}`, title: a.title, note: publishedLabel(a, locale),
-            text: [categoryLabel(a.category, locale), summaryFor(a, locale) ?? a.subtitle].join(' '),
-            alias: LOCALES.map(l => summaryFor(a, l)).filter(x => x !== undefined),
-            review: a.underReview || undefined,
-            lang: 'en',
+            lang: wordsLang(locale),
         })),
         ...PAGES.map((p): SearchRecord => ({
             type: 'page', href: p.href, title: p.title[locale],

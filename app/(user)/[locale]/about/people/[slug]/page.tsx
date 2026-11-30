@@ -12,10 +12,10 @@ import { Reveal, Stagger } from '@/components/motion/Reveal'
 import { PEOPLE_PHOTOS } from '@/components/people/photos'
 import s from '@/components/people/profile.module.css'
 import { keepNames } from '@/components/service/keep'
+import { articleDate, articlePath, articlesBy, wordsLang } from '@/data/articles'
 import { CONTACT, telHref } from '@/data/contact'
-import { liveDate, liveTitle, liveUrl } from '@/data/live-insights'
 import { GROUP_SERVICE, GROUP_TITLES, PEOPLE, peopleIn, personName, shownTitle } from '@/data/people'
-import { DEPARTMENT_LINES, PROFILES, articlesBy } from '@/data/profiles'
+import { DEPARTMENT_LINES, PROFILES } from '@/data/profiles'
 import { SERVICES, asLocale } from '@/data/services'
 import { Link } from '@/i18n/navigation'
 import { metadataFor, pageTitle, pageUrl, SITE_NAME, SITE_URL } from '@/lib/seo'
@@ -84,18 +84,15 @@ export default async function ProfilePage({ params }: Props) {
         ...(profile.linkedin && { sameAs: profile.linkedin }),
     }
 
-    const article = (a: (typeof articles)[number]) => {
-        const { text, lang } = liveTitle(a, locale)
-        return (
-            <li key={a.slug}>
-                <a href={liveUrl(a, locale)} className={`group ${s.article}`}>
-                    <time dateTime={a.date} className="tabular-nums">{liveDate(a, locale)}</time>
-                    <span lang={lang}><ArticleTitle text={text} /></span>
-                    <ArrowUpRight size={20} strokeWidth={1.25} aria-hidden />
-                </a>
-            </li>
-        )
-    }
+    const article = (a: (typeof articles)[number]) => (
+        <li key={a.slug}>
+            <Link href={articlePath(a)} className={`group ${s.article}`}>
+                <time dateTime={a.date} className="tabular-nums">{articleDate(a, locale)}</time>
+                <span lang={wordsLang(locale)}><ArticleTitle text={a.title} /></span>
+                <ArrowRight size={20} strokeWidth={1.25} aria-hidden />
+            </Link>
+        </li>
+    )
 
     return (
         <article className={s.page}>
@@ -200,10 +197,7 @@ export default async function ProfilePage({ params }: Props) {
             {articles.length > 0 && (
                 <section aria-labelledby="articles" className={s.articles}>
                     <div className="wrap">
-                        <div className={s.articlesHead}>
-                            <h2 id="articles" className="text-h2">{t('profile.articles')}</h2>
-                            <p>{t('profile.articles_where')}</p>
-                        </div>
+                        <h2 id="articles" className="text-h2">{t('profile.articles')}</h2>
                         <ul className={s.articleList}>{articles.slice(0, SHOWN).map(article)}</ul>
                         {articles.length > SHOWN && (
                             <details className={`group ${s.older}`}>

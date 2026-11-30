@@ -1,6 +1,4 @@
-import authors from './generated/article-authors.json'
 import profiles from './generated/profiles.json'
-import { LIVE_ARTICLES } from './live-insights'
 import type { LocaleKey } from './practices'
 
 /**
@@ -31,6 +29,3 @@ export const PROFILES = profiles as Record<string, Profile>
 export const DEPARTMENT_LINES = {
     immigration: { href: 'tel:+6626327364', display: { en: '+66 2 632 7364', th: '0 2632 7364', cn: '+66 2 632 7364' } satisfies L },
 }
-
-/** The articles that carry a person's name on the firm's site, newest first. */
-export const articlesBy = (slug: string) => LIVE_ARTICLES.filter(a => (authors as Record<string, string[]>)[a.slug]?.includes(slug))

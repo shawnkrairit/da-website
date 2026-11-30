@@ -1,11 +1,11 @@
-import { ARTICLES, publishedDate } from '@/data/insights'
+import { ARTICLES, articlePath } from '@/data/articles'
 import { PRESCREENS } from '@/data/prescreens'
 import { PEOPLE } from '@/data/people'
 import { SERVICES } from '@/data/services'
 
 /**
  * Every public page, as the part of its address after the language. The sitemap lists these, and proxy.ts answers
- * any other address with the 404 page, so a new page must be added here. A draft article has no page.
+ * any other address with the 404 page, so a new page must be added here.
  */
 export const PAGES: { path: string; lastModified?: Date }[] = [
     { path: '' },
@@ -19,7 +19,7 @@ export const PAGES: { path: string; lastModified?: Date }[] = [
     ...SERVICES.map(s => ({ path: `/expertise/${s.slug}` })),
     ...PRESCREENS.map(p => ({ path: `/prescreen/${p.slug}` })),
     { path: '/insight' },
-    ...ARTICLES.map(a => ({ path: `/insight/${a.slug}`, lastModified: publishedDate(a) ?? undefined })),
+    ...ARTICLES.map(a => ({ path: articlePath(a), lastModified: new Date(`${a.date}T00:00:00Z`) })),
     { path: '/contact' },
     { path: '/legal' },
     { path: '/privacy-policy' },
