@@ -1,7 +1,7 @@
 {
  "ip": {
   "title": "Intellectual Property",
-  "overview": "Thailand's intellectual property regime, administered by the Department of Intellectual Property (DIP) under the Ministry of Commerce, provides substantive protections across the full spectrum of IP rights. Dej-Udom & Associates has been recognised internationally for its intellectual property practice, maintaining a distinguished record in both prosecution and enforcement. Our IP division handles thousands of trademark applications annually and prosecutes infringement actions through the Central Intellectual Property and International Trade Court (IP&IT Court).",
+  "overview": "Dej-Udom & Associates' intellectual property practice covers both prosecution and enforcement. Our IP division handles trademark applications and prosecutes infringement actions through the Central Intellectual Property and International Trade Court (IP&IT Court).\n\nThe Department of Intellectual Property (DIP), under the Ministry of Commerce, administers Thailand's trademark, patent and copyright laws.",
   "services": [
    {
     "name": "Trademark Registration & Prosecution",
@@ -9,11 +9,11 @@
    },
    {
     "name": "Patent & Design Protection",
-    "detail": "Invention patents, petty patents, and industrial design registrations. Patent prosecution, office action responses, and annuity management."
+    "detail": "Invention patents, petty patents, and industrial design patents. Patent prosecution, office action responses, and annuity management."
    },
    {
     "name": "Copyright Protection",
-    "detail": "Copyright registration and recordation at the DIP Copyright Office. Software licensing and digital content protection."
+    "detail": "Recordation of copyright at the DIP. Software licensing and digital content protection."
    },
    {
     "name": "Trade Secret & Confidential Information",
@@ -21,7 +21,7 @@
    },
    {
     "name": "IP Enforcement & Litigation",
-    "detail": "Civil and criminal enforcement through the IP&IT Court. Customs recordation and border measures. Raid actions coordinated with ECD and DSI."
+    "detail": "Civil and criminal enforcement through the IP&IT Court. Customs recordation and border measures. Complaints to the Economic Crime Suppression Division (ECD) and the Department of Special Investigation (DSI)."
    },
    {
     "name": "IP Licensing & Commercialisation",
@@ -31,45 +31,45 @@
   "faqs": [
    {
     "q": "How long does trademark registration take in Thailand?",
-    "a": "A straightforward registration typically takes 12–18 months. The trademark is valid for 10 years from filing and renewable indefinitely."
+    "a": "The Department of Intellectual Property sets the timing, and it varies. A registration from a Thai application generally lasts 10 years from the filing date in Thailand and can be renewed, on application, for further 10-year periods."
    },
    {
     "q": "Can a foreign company own a trademark in Thailand?",
-    "a": "Yes. Foreign entities may own Thai trademarks directly. The applicant must appoint a registered Thai agent. No local entity is required."
+    "a": "Yes. A foreign entity can own a Thai trademark directly; the Trademark Act does not require a Thai company. For an application filed directly in Thailand, the applicant or its agent must have an office or place here where the Registrar can contact them. That rule does not apply to Madrid Protocol designations."
    },
    {
     "q": "What protection does a patent provide?",
-    "a": "An invention patent grants 20-year exclusive rights. A petty patent provides 6 years (extendable to 10). An industrial design patent provides 10 years."
+    "a": "The holder has the exclusive rights set out in the Patent Act. The term generally runs from the filing date in Thailand (for a PCT application, the international filing date): 20 years for an invention patent, 6 years for a petty patent (renewable twice, 2 years each) and 10 years for a design patent. Annual fees apply."
    },
    {
     "q": "How do I enforce my trademark against counterfeit goods?",
-    "a": "Options include criminal complaints through the ECD or DSI, civil actions before the IP&IT Court, and border measures through Thai Customs recordation."
+    "a": "For a mark registered in Thailand, options include criminal complaints to the police, such as the ECD, or to the DSI in special cases; civil actions before the IP&IT Court; and border measures through recordation with Thai Customs."
    },
    {
     "q": "Is copyright registration required?",
-    "a": "No. Copyright arises automatically. However, DIP recordation is strongly recommended as prima facie evidence of ownership."
+    "a": "No. Copyright arises automatically when a work that meets the conditions of the Copyright Act is created. The work can also be recorded with the DIP."
    },
    {
     "q": "Does Thailand participate in international IP treaties?",
-    "a": "Yes. Thailand is a member of WIPO, the Paris Convention, PCT, Madrid Protocol, Berne Convention, and TRIPS under the WTO."
+    "a": "Yes. Thailand is a member of WIPO and a party to the Paris Convention, the PCT, the Madrid Protocol and the Berne Convention. As a WTO member it is bound by TRIPS."
    }
   ]
  },
  "immigration": {
   "title": "Immigration & Work Permits",
-  "overview": "Thailand's immigration framework, principally governed by the Immigration Act B.E. 2522 (1979) and the Working of Aliens Act B.E. 2551 (2008), imposes layered requirements upon foreign nationals seeking to live and work in the Kingdom. Dej-Udom & Associates maintains a dedicated immigration department staffed by practitioners who manage hundreds of visa and work permit applications annually. We serve as the interface between our clients and the relevant Thai authorities — including the Office of the Immigration Bureau, the Department of Employment, and the One-Stop Service Centre (OSSC) for BOI-promoted companies.",
+  "overview": "Dej-Udom & Associates has an immigration department that prepares and files visa and work permit applications with the Immigration Bureau, the Department of Employment and, for BOI-promoted companies, the One-Stop Service Centre (OSSC).\n\nThai immigration law and the law on the employment of foreign nationals impose layered requirements upon foreign nationals seeking to live and work in the Kingdom.",
   "services": [
    {
     "name": "Non-Immigrant B Visa",
-    "detail": "Applications, extensions, and annual renewals for business-purpose entry and stay. Coordination with Thai consulates abroad and Immigration Division 1."
+    "detail": "Applications, extensions, and annual renewals for business-purpose entry and stay. Filings with Thai consulates abroad and Immigration Division 1."
    },
    {
     "name": "Work Permit Applications",
-    "detail": "TT.1 new applications, TT.3 renewals, and TT.5 amendments through the Department of Employment and e-WP online system."
+    "detail": "New applications, renewals, and amendments through the Department of Employment and e-WP online system."
    },
    {
     "name": "BOI & OSSC Processing",
-    "detail": "Expedited immigration processing for Board of Investment promoted companies through the One-Stop Service Centre at Chamchuri Square."
+    "detail": "Filings for Board of Investment promoted companies at the government's one-stop service centre."
    },
    {
     "name": "Long-Term Resident (LTR) Visa",
@@ -87,33 +87,33 @@
   "faqs": [
    {
     "q": "What documents are required for a Thai work permit application?",
-    "a": "A work permit application (Form WP.1 or TT.1) requires the applicant's passport with valid Non-Immigrant visa, educational credentials authenticated by the Thai Embassy, medical certificate from a licensed Thai hospital, employer's corporate documents (company registration, shareholder list, VAT registration, PND.1 withholding tax filings, Social Security Fund registration), and photographs."
+    "a": "An application generally requires the applicant's passport and proof of permission to enter other than for tourism or transit, evidence of education or work experience, a certificate from a licensed medical practitioner, photographs, and the employer's certificate stating why a Thai national is not employed. An employer that is a company also gives proof of its registration and its shareholder list, corporate income tax return or social security contribution form."
    },
    {
     "q": "How long does it take to obtain a Non-Immigrant B visa and work permit?",
-    "a": "The Non-B visa is typically issued within 3–5 working days at a Thai consulate abroad. The work permit application takes approximately 7–10 working days. For BOI-promoted companies utilising the OSSC, the combined process can be completed within 3–5 working days. Total timeline is generally 4–8 weeks."
+    "a": "Thai consulates and authorities set the processing times, and they vary with the case."
    },
    {
     "q": "Can I change employers without leaving Thailand?",
-    "a": "Yes. A job change requires cancellation of the existing work permit by the former employer, application for a new work permit by the new employer, and transfer of the visa endorsement. This must be coordinated carefully to avoid gaps in legal status. The process typically takes 5–10 working days."
+    "a": "It can be possible. The new job must be covered by a work permit. Generally, the former employer must notify the Department of Employment of the departure, and the new employer and the employee must notify it of the new employment, each within 15 days. An extension of stay granted for the former job generally ends when its ground no longer applies, so the stay must also be settled with the Immigration Bureau."
    },
    {
     "q": "What is the foreign-to-Thai employee ratio requirement?",
-    "a": "The employer must employ four Thai nationals for each foreign work permit holder and maintain a minimum registered capital of THB 2 million per foreign employee. BOI-promoted companies are exempt from these ratios."
+    "a": "For a Thai-registered company, the Department of Employment's general criterion is paid-up capital of THB 2 million for each work permit, up to ten, and it has other criteria. For an extension of stay on business grounds, the Immigration Bureau generally requires four permanent Thai employees for each foreign national, with exceptions. Positions approved by the BOI follow the BOI's own criteria."
    },
    {
     "q": "What happens to my visa if my work permit is cancelled?",
-    "a": "The foreign national's permission to stay is typically revoked, and the individual is granted a 7-day period (up to 30 days at discretion) to depart the Kingdom or secure alternative legal status."
+    "a": "An extension of stay granted on the basis of that work generally ends when its ground no longer applies. Any further stay needs permission from the Immigration Bureau, so it should be addressed before the work ends."
    },
    {
     "q": "Does Thailand offer a digital nomad visa?",
-    "a": "Yes. The Destination Thailand Visa (DTV), introduced on 1 June 2024, permits a stay of up to 180 days (extendable once) for remote workers and digital nomads."
+    "a": "Yes. The Destination Thailand Visa (DTV), in effect since 15 July 2024, allows remote workers and digital nomads to stay for up to 180 days per entry within its five-year validity. The Immigration Bureau decides on extensions."
    }
   ]
  },
  "corporate": {
   "title": "Corporate & M&A",
-  "overview": "Foreign investment in Thailand operates within a regulatory framework shaped by the Civil and Commercial Code, the Foreign Business Act B.E. 2542, and sector-specific legislation. Dej-Udom & Associates has guided foreign investors through Thai corporate law since 1986 — from initial market entry structuring through ongoing governance to complex M&A transactions. We place particular emphasis on compliance with the Foreign Business Act, whose enforcement has intensified significantly in 2024–2026.",
+  "overview": "Dej-Udom & Associates advises on Thai corporate law: market entry structures, company formation, governance, and mergers and acquisitions.\nForeign investment in Thailand operates within a regulatory framework shaped by the Civil and Commercial Code, the Foreign Business Act B.E. 2542, and sector-specific legislation.",
   "services": [
    {
     "name": "Company Incorporation",
@@ -137,35 +137,35 @@
    },
    {
     "name": "Corporate Restructuring",
-    "detail": "Group restructuring, demergers, amalgamations, dissolution and liquidation proceedings."
+    "detail": "Group restructuring, demergers, amalgamations and mergers, dissolution and liquidation proceedings."
    }
   ],
   "faqs": [
    {
     "q": "Can a foreigner own 100% of a Thai company?",
-    "a": "It depends on the activity. 100% ownership is achievable through BOI promotion, a Foreign Business Licence, the US-Thailand Treaty of Amity, or unrestricted activities."
+    "a": "It depends on the activity. It is possible, for example, for activities outside the Foreign Business Act lists, List 3 activities with a licence, List 2 and 3 activities under BOI promotion, and activities covered by the US-Thailand Treaty of Amity for qualifying US investors. Other laws or the BOI may set limits. A private company needs at least two shareholders."
    },
    {
     "q": "What is the minimum capital requirement?",
-    "a": "No statutory minimum for a standard company. THB 2 million per foreign work permit holder is required. BOI companies must meet prescribed thresholds."
+    "a": "The Civil and Commercial Code sets no minimum capital for a private company. A company that is foreign under the Foreign Business Act generally needs at least THB 2 million and, for each business that requires permission, an amount based on its estimated expenses and not less than THB 3 million. The general work permit criterion is THB 2 million of paid-up capital per permit. BOI projects must meet the BOI's investment criteria."
    },
    {
     "q": "What are the consequences of nominee shareholders?",
-    "a": "Nominee arrangements are illegal. In 2024–2025, authorities targeted 46,000+ companies with hundreds of prosecutions and dissolution orders."
+    "a": "Under the Foreign Business Act, it is an offence for a Thai national, or a company that is not foreign under the Act, to hold shares for a foreigner so that the foreigner can do business in evasion or breach of the Act, and for the foreigner to consent. The penalty is imprisonment of up to three years, a fine of THB 100,000 to 1 million, or both, and the court orders the shareholding to end."
    },
    {
     "q": "How long does incorporation take?",
-    "a": "Approximately 2–4 weeks. From 2026, fully digitised through DBD Biz Regist. FBL adds 3–6 months; BOI adds 60–90 days."
+    "a": "The Department of Business Development (DBD) sets the timing, and it varies. Incorporation is filed online through DBD Biz Regist. A Foreign Business Licence, if needed, takes additional time. For BOI promotion, the BOI sets the timing."
    },
    {
     "q": "What ongoing compliance obligations exist?",
-    "a": "Audited financial statements, CIT returns, withholding tax returns, AGMs, DBD filings, VAT registration, and Social Security contributions."
+    "a": "Audited financial statements, annual general meetings, DBD filings, corporate income tax returns, withholding tax returns where applicable, VAT returns where the company is VAT-registered, and Social Security contributions where it has employees."
    }
   ]
  },
  "litigation": {
   "title": "Litigation, Mediation & ADR",
-  "overview": "The Thai judicial system comprises courts of first instance, the Court of Appeal, and the Supreme Court (Dika Court), supplemented by specialised tribunals including the IP&IT Court, Labour Court, Tax Court, and Administrative Court. Dej-Udom & Associates has maintained an active litigation practice since establishment, combining deep courtroom experience with strategic case management. For resolution outside court, Thailand offers well-developed ADR mechanisms under the Arbitration Act B.E. 2545.",
+  "overview": "Dej-Udom & Associates handles court proceedings, arbitration and mediation in Thailand.\nThe Thai Courts of Justice have three tiers: courts of first instance, courts of appeal and the Supreme Court (Dika Court). They include specialised courts such as the IP&IT Court, Labour Court and Tax Court. Administrative cases go to the Administrative Courts, which are a separate system. Arbitration is governed mainly by the Arbitration Act B.E. 2545 (2002).",
   "services": [
    {
     "name": "Commercial Litigation",
@@ -173,7 +173,7 @@
    },
    {
     "name": "International Arbitration",
-    "detail": "Representation under ICC, SIAC, HKIAC, JCAA, and UNCITRAL rules. New York Convention enforcement."
+    "detail": "International arbitration under institutional and ad hoc rules. Applications to enforce foreign awards under the New York Convention."
    },
    {
     "name": "Domestic Arbitration",
@@ -185,7 +185,7 @@
    },
    {
     "name": "Employment Disputes",
-    "detail": "Wrongful termination, severance disputes, and non-compete enforcement before the Labour Court."
+    "detail": "Unfair dismissal, severance disputes, and non-compete enforcement before the Labour Court."
    },
    {
     "name": "Mediation & Negotiation",
@@ -195,53 +195,51 @@
   "faqs": [
    {
     "q": "How long does commercial litigation take?",
-    "a": "First instance: 1–3 years. Appeal: 1–2 years additional. Supreme Court: 2–3 years additional. IP&IT and Labour Courts: 8–18 months."
+    "a": "The court sets the timetable, and it varies with the case. An appeal adds time. In a civil case, a further appeal to the Supreme Court needs that court's permission."
    },
    {
     "q": "Can foreign arbitral awards be enforced?",
-    "a": "Yes. Thailand is a New York Convention signatory. Enforcement must be filed within three years."
+    "a": "Yes, if the award falls under a treaty Thailand is party to, such as the New York Convention. The application must be filed within three years from the date the award can be enforced. The court may refuse on the grounds in the Arbitration Act."
    },
    {
     "q": "What are the advantages of arbitration?",
-    "a": "English-language proceedings, party-selected arbitrators, finality, confidentiality, and cross-border enforcement via the New York Convention."
+    "a": "The parties can choose the language, including English, and the arbitrators. The award binds them, with limited grounds of challenge, and may be enforced in other New York Convention states. Confidentiality depends on the parties' agreement or the rules chosen."
    },
    {
     "q": "What remedies are available?",
-    "a": "Monetary damages, specific performance, injunctions, declaratory relief, rescission, and asset attachment."
+    "a": "Depending on the case, these may include damages, specific performance, injunctions (including temporary ones), declaratory relief, termination (rescission) of the contract, and seizure or attachment of assets."
    },
    {
     "q": "Must proceedings be in Thai?",
-    "a": "Yes. All filings, evidence, and arguments in Thai. Foreign documents require certified translation."
+    "a": "Yes. Court proceedings and pleadings are in Thai. Foreign-language documents generally need a certified Thai translation, in whole or of the material part. A party or witness who does not understand Thai needs an interpreter."
    }
   ]
  },
  "notarial": {
   "title": "Notarial Services",
-  "overview": "Licensed Notarial Services Attorneys providing full notarial services for domestic and international clients under the Lawyers Act B.E. 2528.",
+  "overview": "Certification of copies, signatures, powers of attorney and sworn statements.",
   "services": [],
   "faqs": [],
   "sections": [
    {
-    "title": "Document Certification & Notarisation",
+    "title": "Document Certification",
     "paragraphs": [
-     "Our licensed Notarial Services Attorneys certify and notarise documents for use in Thailand and foreign jurisdictions. This includes certification of true copies, notarisation of signatures, powers of attorney, and sworn statements required for corporate filings, immigration applications, or cross-border transactions.",
-     "We regularly handle bulk notarisation for multinational companies requiring certified documents across multiple jurisdictions simultaneously."
+     "We certify documents for use in Thailand and abroad, including true copies, signatures, powers of attorney and sworn statements."
     ],
-    "handles": "Certification of document copies, notarisation of signatures, powers of attorney for foreign jurisdictions, sworn statements and statutory declarations, corporate document certification for government filings."
+    "handles": "Certification of document copies, certification of signatures, powers of attorney for foreign jurisdictions, sworn statements and declarations of fact, corporate document certification for government filings."
    },
    {
-    "title": "Signature Authentication & Oaths",
+    "title": "Signature Authentication & Sworn Statements",
     "paragraphs": [
-     "We provide signature verification and authentication services, administration of oaths, and identity verification for individuals and corporate representatives. These services are essential for foreign nationals executing legal documents in Thailand or Thai nationals preparing documents for use abroad.",
-     "Our office can accommodate urgent requests and high-volume requirements for corporate clients with regular notarisation needs."
+     "We provide signature verification and authentication services, recording of statements under oath, and identity verification for individuals and corporate representatives."
     ],
-    "handles": "Signature verification and authentication, recording of statements under oath, administration of oaths, identity verification, witness attestation, apostille coordination for documents used internationally."
+    "handles": "Signature verification and authentication, recording of statements under oath, identity verification, witness attestation, and help with legalisation of documents for use abroad."
    }
   ]
  },
  "employment": {
   "title": "Employment & Labour Law",
-  "overview": "Thai employment law is principally governed by the Labour Protection Act B.E. 2541 (1998), as amended in 2019, together with the Labour Relations Act, Social Security Act, and related legislation. Dej-Udom & Associates advises employers across all facets — from structuring employment relationships and drafting contracts through compliance management to termination and post-employment restrictions. Thai employment law is fundamentally protective of employees, and the Labour Court consistently demonstrates a pro-employee orientation.",
+  "overview": "Dej-Udom & Associates advises employers on structuring employment relationships, drafting contracts, compliance, termination and post-employment restrictions.\nThai employment law is principally governed by the Labour Protection Act B.E. 2541 (1998), as amended, together with the Labour Relations Act, Social Security Act, and related legislation. Thai employment law gives employees a range of statutory protections.",
   "services": [
    {
     "name": "Employment Contracts & Policies",
@@ -249,15 +247,15 @@
    },
    {
     "name": "Termination & Severance",
-    "detail": "Lawful termination procedures, statutory severance calculation, and termination for cause under Section 119."
+    "detail": "Lawful termination procedures, statutory severance calculation, and termination without severance under Section 119."
    },
    {
     "name": "Labour Disputes & Litigation",
-    "detail": "Representation before the Labour Court in wrongful termination and wage disputes."
+    "detail": "Representation before the Labour Court in unfair dismissal and wage disputes."
    },
    {
     "name": "Social Security & Provident Fund",
-    "detail": "SSF registration, workmen's compensation, and provident fund administration."
+    "detail": "SSF registration, workmen's compensation, and provident fund matters."
    },
    {
     "name": "Non-Compete & Confidentiality",
@@ -265,47 +263,47 @@
    },
    {
     "name": "Workforce Restructuring",
-    "detail": "Redundancy programmes, mass termination, business transfers, and Section 75 notifications."
+    "detail": "Redundancy programmes, mass termination, business transfers, and Section 75 notices of temporary business suspension."
    }
   ],
   "faqs": [
    {
     "q": "What severance pay is required upon termination?",
-    "a": "30 days' wages (120 days–1 year); 90 days' (1–3 years); 180 days' (3–6 years); 240 days' (6–10 years); 300 days' (10–20 years); 400 days' (20+ years). Plus special severance of 15 days/year for 6+ years of service."
+    "a": "At least 30 days' wages at the last rate (120 days to under 1 year of continuous service); 90 days' (1 to under 3 years); 180 days' (3 to under 6); 240 days' (6 to under 10); 300 days' (10 to under 20); 400 days' (20 years or more), except in Section 119 cases and where qualifying fixed-term work ends on its set date. Special severance may arise only in the cases in Sections 120 to 122, on relocation of the workplace or redundancy from introducing or changing machinery or technology."
    },
    {
     "q": "Can employers terminate without cause?",
-    "a": "Yes, but with advance notice and full statutory severance. The Labour Court may order reinstatement if termination is found unfair."
+    "a": "In principle yes, with written advance notice of at least one wage period (or pay in lieu) and statutory severance, subject to statutory exceptions. Some dismissals are prohibited, for example because of pregnancy, or need Labour Court permission. Even where these rules are followed, the Labour Court may find a dismissal unfair and order reinstatement, or damages where the parties can no longer work together."
    },
    {
     "q": "Are non-compete agreements enforceable?",
-    "a": "Yes, if reasonable in scope, duration (1–2 years), and geography. Thai courts do not narrow overbroad clauses — they strike them down entirely."
+    "a": "They can be. A clause that burdens the employee more than could normally be expected is enforceable only so far as is fair and reasonable. The court considers its area and duration, the employee's other work opportunities and both sides' legitimate interests."
    },
    {
     "q": "What are statutory leave entitlements?",
-    "a": "Annual leave (6 days minimum), sick leave (30 paid days), personal leave (3 paid days), maternity (98 days), plus 13 traditional holidays and weekly rest."
+    "a": "Mainly: annual leave (at least 6 working days after one year), sick leave (paid up to 30 working days a year), leave for necessary personal business (at least 3 working days, paid up to 3), maternity leave (up to 120 days per pregnancy, employer pays up to 60), leave to support a spouse giving birth (up to 15 paid days), at least 13 traditional holidays a year and a weekly rest day. The maternity and spouse figures apply from 7 December 2025."
    },
    {
     "q": "What happens to employees in a business sale?",
-    "a": "Under Section 13, the buyer assumes all obligations. The transfer cannot diminish rights. Employees refusing transfer receive severance from the seller."
+    "a": "In a share sale the employing company does not change. Where an employee would move to a new employer, including by transfer or merger, Section 13 requires that employee's consent. Existing rights continue, and the new employer assumes all rights and duties towards the employee. If an employee who does not consent is then dismissed, the rules on notice, severance and unfair dismissal apply."
    }
   ]
  },
  "pdpa": {
   "title": "Data Privacy & PDPA",
-  "overview": "Thailand's PDPA B.E. 2562 (2019), in full force since 1 June 2022, establishes obligations for data controllers and processors, grants data subjects enforceable rights, and imposes fines up to THB 5 million, criminal penalties, and civil liability. The PDPC has progressively issued subordinate regulations on consent, data breach notification, DPO appointment, and cross-border transfers. Dej-Udom & Associates provides end-to-end PDPA advisory — from gap analysis through DPO support and breach response.",
+  "overview": "Dej-Udom & Associates advises on the PDPA, from gap analysis to breach response.\nThailand's PDPA B.E. 2562 (2019), fully applicable since 1 June 2022, sets obligations for data controllers and processors, gives data subjects enforceable rights, and provides for administrative fines of up to THB 5 million depending on the provision, criminal penalties and civil liability. The PDPC has issued subordinate rules on matters including breach notification, DPO appointment and cross-border transfers.",
   "services": [
    {
     "name": "PDPA Compliance Programme Design",
     "detail": "Gap analysis, compliance roadmaps, privacy policies, ROPA, and lawful basis assessments."
    },
    {
-    "name": "Data Protection Officer (DPO) Services",
-    "detail": "DPO appointment advisory, outsourced DPO services, and PDPC interface management."
+    "name": "Data Protection Officer (DPO) Advice",
+    "detail": "Advice on appointing a data protection officer (DPO) and on the DPO's duties."
    },
    {
     "name": "Data Breach Response",
-    "detail": "Incident response planning, PDPC notification within 72 hours, and remediation programmes."
+    "detail": "Incident response planning, breach notification to the PDPC Office, and remediation programmes."
    },
    {
     "name": "Cross-Border Data Transfer",
@@ -323,33 +321,33 @@
   "faqs": [
    {
     "q": "Does the PDPA apply to foreign companies?",
-    "a": "Yes. The PDPA applies to any organisation collecting or processing personal data of individuals in Thailand, regardless of where the organisation is established."
+    "a": "It can. The PDPA applies to controllers and processors in Thailand, and to those outside Thailand that offer goods or services to people in Thailand or monitor their behaviour in Thailand. Some exemptions apply."
    },
    {
     "q": "When must a DPO be appointed?",
-    "a": "Since December 2023, required where core activities involve large-scale processing requiring regular monitoring, or large-scale processing of sensitive data."
+    "a": "A controller or processor must have a DPO if it is a state agency designated by the PDPC, if its core activities require regular monitoring of personal data or systems because they involve personal data on a large scale, or if its core activity is processing sensitive personal data."
    },
    {
     "q": "What are the penalties for non-compliance?",
-    "a": "Administrative fines up to THB 5 million; criminal penalties up to 1 year/THB 1 million; civil liability with punitive damages up to 2x actual damages. Personal officer liability applies."
+    "a": "Administrative fines of up to THB 5 million, depending on the provision. Certain offences: up to 1 year's imprisonment, a fine of up to THB 1 million, or both. Civil liability, with punitive damages of up to twice the actual compensation in addition to it. Directors, managers or responsible persons whose order, act or failure of duty caused a company's offence are also punishable."
    },
    {
     "q": "How does the PDPA differ from the GDPR?",
-    "a": "Key differences: broader lawful bases, no formal data portability, different cross-border rules, criminal penalties, and still-developing subordinate regulations."
+    "a": "The two laws share many concepts but are separate. Points to compare include the legal bases for processing, the cross-border transfer rules and the penalties. The PDPA itself provides for criminal penalties and punitive damages."
    },
    {
     "q": "What should be done in a data breach?",
-    "a": "Assess severity, notify PDPC within 72 hours, notify affected data subjects if high risk, and document the breach and remedial actions."
+    "a": "The controller must assess, contain and remedy the breach. It must notify the PDPC Office without delay and, where practicable, within 72 hours of becoming aware of it, unless it poses no risk to people's rights and freedoms. If the risk is high, it must also notify the data subjects without delay, with remedial guidance. A processor must inform the controller."
    }
   ]
  },
  "tax": {
   "title": "Taxation",
-  "overview": "Thailand's tax system imposes CIT at 20%, personal income tax up to 35%, VAT at 7%, specific business tax, and stamp duty. A fundamental shift occurred on 1 January 2024 restructuring foreign-sourced income taxation — Thai tax residents who bring foreign income into Thailand are now assessable regardless of when earned. Dej-Udom & Associates provides strategic tax advisory integrating domestic law with 60+ double taxation agreements.",
+  "overview": "Dej-Udom & Associates advises on Thai tax law and on Thailand's double taxation agreements.\nThailand levies corporate income tax at a standard rate of 20%, personal income tax up to 35%, VAT at a reduced rate of 7% until 30 September 2027, specific business tax, and stamp duty. Under Revenue Department Instructions Por.161/2566 and Por.162/2566, foreign-source income that arises from 1 January 2024, in a year when an individual is a Thai tax resident, is assessable in the year it is brought into Thailand, subject to exemptions and tax treaties. Income that arose before that date is outside this rule.",
   "services": [
    {
     "name": "Corporate Tax Planning",
-    "detail": "Tax-efficient structuring, profit repatriation, BOI incentives, and PE risk management."
+    "detail": "Corporate tax structuring, profit repatriation, BOI incentives, and PE risk management."
    },
    {
     "name": "Transfer Pricing",
@@ -357,7 +355,7 @@
    },
    {
     "name": "International Tax & Treaty Planning",
-    "detail": "Cross-border structuring with 60+ DTAs, withholding tax optimisation, and holding structures."
+    "detail": "Cross-border structuring under Thailand's double tax agreements, withholding tax analysis, and holding structures."
    },
    {
     "name": "Tax Disputes & Controversy",
@@ -375,37 +373,37 @@
   "faqs": [
    {
     "q": "What is the corporate income tax rate?",
-    "a": "Standard 20%. SMEs: 0% on first THB 300,000, 15% thereafter. BOI companies: up to 13 years' exemption."
+    "a": "Standard 20%. Qualifying SMEs: 0% on the first THB 300,000 of net profit, 15% on the part up to THB 3 million, and 20% above that. In every accounting period starting from 1 January 2012, period-end paid-up capital must not have exceeded THB 5 million, and revenue from goods and services THB 30 million. BOI companies may receive a corporate income tax exemption whose length depends on the activity and the BOI's decision."
    },
    {
     "q": "How are foreign companies taxed?",
-    "a": "Branches/PEs: 20% on Thai-sourced income plus 10% profit remittance tax. Subsidiaries: worldwide income with DTA-reduced withholding on dividends."
+    "a": "Generally, a foreign company carrying on business in Thailand through a branch or permanent establishment pays 20% on the net profit of that business and 10% on profits sent out of Thailand. A Thai subsidiary pays tax on its profits wherever earned. A foreign company not carrying on business in Thailand bears withholding tax on certain income paid from or in Thailand, generally 15%, or 10% on dividends. All are subject to applicable treaties and exemptions."
    },
    {
     "q": "What are transfer pricing requirements?",
-    "a": "Companies with related-party transactions exceeding THB 200M/year must file disclosure forms and prepare full documentation."
+    "a": "A company that has related companies and revenue above THB 200 million in an accounting period must file a related-party report with its annual tax return, within 150 days of the period end. The Revenue Department may, within five years of that filing, require supporting documents in writing, due within 60 days of receiving the notice, or 180 days for a first notice."
    },
    {
     "q": "How has foreign income taxation changed?",
-    "a": "Since 1 January 2024, Thai tax residents are assessable on remitted foreign income regardless of when earned."
+    "a": "Foreign-source income that arises from 1 January 2024, in a year when an individual is in Thailand for 180 days or more, is assessable in the year it is brought into Thailand, even if that is a later year, subject to exemptions and tax treaties. Income that arose before 1 January 2024 is outside this rule (Revenue Department Instructions Por.161/2566 and Por.162/2566)."
    },
    {
     "q": "Can DTAs reduce withholding tax?",
-    "a": "Yes. 60+ DTAs typically reduce dividends to 5–10%, interest to 10–15%, and royalties to 5–15%."
+    "a": "They can. The rate on dividends, interest and royalties depends on the treaty and on its conditions being met."
    }
   ]
  },
  "realestate": {
   "title": "Real Estate & Property",
-  "overview": "Thailand's property law, anchored by the Land Code B.E. 2497, Condominium Act B.E. 2522, and the Civil and Commercial Code, imposes fundamental restrictions on foreign land ownership while providing defined investment pathways. The environment has tightened in 2024–2026 — the Supreme Court's March 2025 decision invalidated \"30+30+30\" lease structures, and nominee enforcement targeted 46,000+ companies. Dej-Udom & Associates advises on transactions structured within Thai law.",
+  "overview": "Dej-Udom & Associates advises on property transactions in Thailand.\nThailand's property law, anchored by the Land Code B.E. 2497, Condominium Act B.E. 2522, and the Civil and Commercial Code, restricts foreign land ownership while providing defined investment pathways. In Decision No. 4655/2566 the Supreme Court held, on its facts, that promises made with a 30-year lease to renew it for two further 30-year terms, with the rent paid in advance, were void as an evasion of the 30-year limit. Acquiring land as a nominee for a foreigner is an offence under the Land Code.",
   "services": [
    {
     "name": "Condominium Acquisition",
-    "detail": "Foreign freehold within the 49% quota, Tor Tor 3 compliance, and Land Department registration."
+    "detail": "Foreign freehold within the 49% quota, evidence of purchase funds, and Land Department registration."
    },
    {
     "name": "Leasehold Structuring",
-    "detail": "Long-term leases post-2025 Supreme Court ruling, commercial leases, and renewal strategies."
+    "detail": "Long-term leases after Supreme Court Decision No. 4655/2566, commercial leases, and renewal strategies."
    },
    {
     "name": "Property Due Diligence",
@@ -427,15 +425,15 @@
   "faqs": [
    {
     "q": "Can foreigners own land in Thailand?",
-    "a": "Generally no. Narrow exceptions: THB 40M+ investment under Section 96 bis, BOI-promoted companies, Industrial Estates, and US Treaty of Amity. Nominee structures are illegal."
+    "a": "Generally no. Narrow exceptions include up to 1 rai for residence, for an investment of at least THB 40 million with the Minister's permission and on conditions (Land Code, Section 96 bis), and land permitted for BOI-promoted businesses or businesses in industrial estates. The US-Thailand Treaty of Amity gives US nationals and companies no right to own land. Acquiring land as a nominee for a foreigner is an offence under the Land Code."
    },
    {
     "q": "Can foreigners own condominiums?",
-    "a": "Yes. Freehold ownership if building's foreign quota is under 49% and funds are remitted from abroad (Tor Tor 3 form required)."
+    "a": "Yes, if the buyer falls within Section 19 of the Condominium Act, for example by showing that funds of at least the unit price were brought into Thailand in foreign currency, or withdrawn from a non-resident baht account or a foreign currency deposit account. Foreigners together may own no more than 49% of the total area of the units in a building."
    },
    {
     "q": "What happened to \"30+30+30\" leases?",
-    "a": "The Supreme Court's March 2025 decision confirmed renewals beyond 30 years are not enforceable against subsequent landowners."
+    "a": "In Decision No. 4655/2566 the Supreme Court held void, even between the original parties, promises to renew a 30-year lease for two further 30-year terms, made on the same day with the rent paid in advance, because they were meant to evade Section 540 of the Civil and Commercial Code. Under Section 540 a lease may be renewed when its term ends, for up to 30 years from renewal. Commercial and industrial leases registered under their own Act follow different limits."
    },
    {
     "q": "What due diligence is needed?",
@@ -443,29 +441,17 @@
    },
    {
     "q": "What are transfer costs?",
-    "a": "Transfer fee (2%), specific business tax (3.3% if under 5 years) or stamp duty (0.5% if over 5 years), and withholding income tax."
+    "a": "Transfer fee (generally 2% of the appraised value, with lower rates in some cases); specific business tax (3.3% including local tax), which applies to developers' sales and sales of a company's business property whatever the holding period, and generally to other sales within five years of acquisition, with exceptions; where that tax is not payable, stamp duty (0.5%); and withholding income tax. All are paid to government authorities."
    }
   ]
  },
  "banking": {
   "title": "Banking & Finance",
-  "overview": "Thailand's financial services framework is supervised by three regulators: the Bank of Thailand (BOT), the Securities and Exchange Commission (SEC), and the Office of Insurance Commission (OIC). The landscape has transformed in 2024–2026 with virtual banking licences, the BOT's Programmable Payment Sandbox, and stricter foreign exchange documentation. Dej-Udom & Associates advises on regulatory compliance, transactions, and market entry at the intersection of financial regulation, corporate law, and foreign investment.",
+  "overview": "Dej-Udom & Associates advises on regulatory compliance, transactions, and market entry at the intersection of financial regulation, corporate law, and foreign investment.\nThailand's financial services are supervised mainly by three regulators: the Bank of Thailand (BOT), the Securities and Exchange Commission (SEC), and the Office of Insurance Commission (OIC). Changes since 2024 include virtual banks, the BOT's testing of Programmable Payment in a regulatory sandbox, and closer document checks on foreign currency inflows.",
   "services": [
    {
-    "name": "Banking Regulatory Compliance",
-    "detail": "Licensing, BOT filings, capital adequacy, and AML/CFT frameworks."
-   },
-   {
-    "name": "Securities & Capital Markets",
-    "detail": "Securities offerings, IPO advisory, fund formation, and SEC compliance."
-   },
-   {
-    "name": "Fintech & Digital Assets",
-    "detail": "Digital asset licensing, e-payment licensing, sandbox participation, and blockchain advisory."
-   },
-   {
     "name": "Foreign Exchange & Capital Controls",
-    "detail": "BOT forex regulations, Tor Tor 3 compliance, and capital repatriation documentation."
+    "detail": "BOT exchange control rules, foreign currency transaction evidence, and capital repatriation documentation."
    },
    {
     "name": "Project & Structured Finance",
@@ -473,51 +459,47 @@
    },
    {
     "name": "Lending & Security",
-    "detail": "Loan documentation, mortgages, pledges, Business Security Act, and enforcement."
+    "detail": "Loan documentation, mortgages, pledges, security under the Business Security Act, and enforcement."
    }
   ],
   "faqs": [
    {
     "q": "What licences are needed for fintech?",
-    "a": "E-payment: BOT licence. Digital asset exchange: SEC licence. P2P lending: BOT sandbox. Insurtech: OIC regulation."
+    "a": "It depends on the business. Regulated payment services: a licence from the Minister of Finance on BOT advice, or BOT registration. Digital asset exchange: a licence from the Minister on the SEC Board's recommendation. P2P lending platform: a test in the BOT sandbox, then a Ministry of Finance licence. Insurance-related business: insurance law, supervised by the OIC."
    },
    {
     "q": "Can foreign banks operate in Thailand?",
-    "a": "Through existing licensed branches (no new licences since 2008), subsidiary banks, or representative offices. Virtual banking is a new 2025 pathway."
-   },
-   {
-    "q": "What foreign exchange controls apply?",
-    "a": "Foreign currency over USD 50,000 must be converted/deposited within 360 days. Outward remittance needs documentation. Inbound investment requires Tor Tor 3."
+    "a": "Yes, mainly as a branch or a subsidiary bank (at least 95% held by one foreign commercial bank), licensed by the Minister of Finance on BOT advice under rules the Minister announces, or as a representative office permitted by the BOT, which may not take deposits. A virtual bank is a separate category that excludes such subsidiary banks."
    },
    {
     "q": "How are digital assets regulated?",
-    "a": "Under the 2018 Emergency Decree, supervised by the SEC. All digital asset businesses need SEC licensing."
+    "a": "Under the Emergency Decree on Digital Asset Businesses B.E. 2561 (2018), as amended, supervised by the SEC. Exchanges, brokers, dealers and other prescribed businesses need a licence from the Minister of Finance on the SEC Board's recommendation. This includes operators abroad serving people in Thailand, subject to exceptions. Public offers of digital tokens generally need permission from the SEC Office."
    },
    {
     "q": "What are virtual banking regulations?",
-    "a": "Three licences approved mid-2025. Operations expected 2026 under restricted initial phase. Branchless, technology-driven models for financial inclusion."
+    "a": "A virtual bank is a commercial bank serving customers through digital channels. It is licensed by the Minister of Finance on BOT advice and follows additional BOT rules, including in an initial phase. Applications were accepted from 20 March to 19 September 2024. Three applicants were approved on 19 June 2025 to establish one; the licence to operate is a separate, later step."
    }
   ]
  },
  "boi": {
   "title": "BOI & Investment Promotion",
-  "overview": "The BOI, under the Investment Promotion Act B.E. 2520, confers CIT exemptions up to 13 years, import duty exemptions, 100% foreign ownership, land ownership permission, and expedited OSSC processing. The current framework categorises activities into groups A1+ through A4, with enhanced incentives for EEC investments. Dej-Udom & Associates manages the full BOI lifecycle: pre-application analysis, application, approval, and post-promotion compliance.",
+  "overview": "Dej-Udom & Associates advises on each stage of BOI promotion: analysis before the application, the application itself, and compliance after promotion.\nThe BOI, under the Investment Promotion Act B.E. 2520, may grant a corporate income tax exemption whose length depends on the activity and the BOI's decision, import duty exemptions, permission to own land, and processing at the One-Stop Service Centre (OSSC). Full foreign ownership is possible for activities in Lists 2 and 3 of the Foreign Business Act, unless another law or the BOI sets a limit. Activities fall into groups A1+, A1 to A4 and B, with additional incentives for eligible EEC projects.",
   "services": [
    {
     "name": "BOI Application Strategy",
-    "detail": "Feasibility analysis, activity classification, incentive optimisation, and business plan preparation."
+    "detail": "Feasibility analysis, activity classification, review of the incentives available, and business plan preparation."
    },
    {
-    "name": "BOI Application & Approval",
-    "detail": "Application preparation, review panel presentations, condition negotiation, and certificate issuance."
+    "name": "BOI Applications",
+    "detail": "Application preparation, supporting documents, and replies to the BOI's questions."
    },
    {
     "name": "Post-Promotion Compliance",
-    "detail": "Annual reporting (Bor.1), CIT exemption management, import duties, and machine lists."
+    "detail": "Progress and annual reports to the BOI, CIT exemption management, import duties, and machine lists."
    },
    {
     "name": "OSSC Immigration Services",
-    "detail": "Expedited work permits and visas through the One-Stop Service Centre."
+    "detail": "Work permit and visa filings at the One-Stop Service Centre."
    },
    {
     "name": "EEC & Special Zone Incentives",
@@ -531,23 +513,23 @@
   "faqs": [
    {
     "q": "What are the main BOI benefits?",
-    "a": "CIT exemption 3–13 years, 50% CIT reduction for 5 more years, import duty exemptions, 100% foreign ownership, land ownership, OSSC immigration, and forex remittance."
+    "a": "They may include a corporate income tax exemption whose length depends on the activity and the BOI's decision (and, for some activities and locations, a further reduction), import duty exemptions, full foreign ownership in permitted activities, land ownership, entry of foreign experts and foreign currency remittance."
    },
    {
     "q": "How long does the BOI application take?",
-    "a": "60–90 working days for review. Six months to accept and satisfy pre-operation conditions."
+    "a": "The BOI sets the timing. It depends on the investment size and on complete documents."
    },
    {
     "q": "What businesses qualify?",
-    "a": "Activities across agriculture, manufacturing, technology, services, and infrastructure. Maximum incentives for digital tech, biotech, EV, aerospace, and medical devices."
+    "a": "Activities across agriculture, manufacturing, technology, services, and infrastructure. Whether a project qualifies depends on the activity."
    },
    {
     "q": "Can BOI companies employ unlimited foreign workers?",
-    "a": "Exempt from the 4:1 ratio, but positions must be approved in the application. Technology transfer plans may be required."
+    "a": "No. The BOI approves the positions, the number and the period. For manufacturing, if the company has more than 100 staff, approval requires at least 70% Thai personnel, with exceptions. The promotion certificate may set conditions on training Thai staff."
    },
    {
     "q": "What if compliance fails?",
-    "a": "Suspension or revocation triggers repayment of all tax benefits plus surcharges. Audits have intensified."
+    "a": "The BOI may revoke all or part of the benefits, and may first give time to correct a breach that was not intentional. Customs duties become payable to the extent revoked, and income tax relief may be revoked back to the accounting period of the breach. Late notification or payment carries a surcharge."
    }
   ]
  }

@@ -1,0 +1,649 @@
+{
+  "name": {
+    "en": "Prof. Dej-Udom Krairit",
+    "th": "ศาสตราจารย์พิเศษเดชอุดม ไกรฤทธิ์",
+    "cn": "Dej-Udom Krairit 教授"
+  },
+  "nameTh": "ศาสตราจารย์พิเศษเดชอุดม ไกรฤทธิ์",
+  "title": {
+    "en": "Founder and CEO",
+    "th": "ผู้ก่อตั้งและประธานเจ้าหน้าที่บริหาร",
+    "cn": "创始人兼首席执行官"
+  },
+  "lead": {
+    "en": "Prof. Dej-Udom Krairit, Founder and CEO, established the practice of Dej-Udom & Associates in Bangkok in 1986.",
+    "th": "เดชอุดม แอนด์ แอสโซซิเอทส์ ก่อตั้งขึ้นที่กรุงเทพมหานครเมื่อ พ.ศ. 2529 โดยศาสตราจารย์พิเศษเดชอุดม ไกรฤทธิ์ ผู้ก่อตั้งและประธานเจ้าหน้าที่บริหาร",
+    "cn": "Dej-Udom & Associates 由创始人兼首席执行官 Dej-Udom Krairit 教授于 1986 年在曼谷创立。"
+  },
+  "summary": {
+    "en": "Professor Dej-Udom holds an LL.B. from Thammasat University and the title of Special Professor of International Trade Law at the university's Faculty of Law. Offices held in the profession include President of the Lawyers Council of Thailand, for three terms, and President of the Inter-Pacific Bar Association. Published works include section-by-section commentaries on Thai statutes.",
+    "th": "ศาสตราจารย์พิเศษเดชอุดม ไกรฤทธิ์ สำเร็จการศึกษานิติศาสตรบัณฑิต มหาวิทยาลัยธรรมศาสตร์ และดำรงตำแหน่งทางวิชาการเป็นศาสตราจารย์พิเศษ สาขาวิชากฎหมายการค้าระหว่างประเทศ คณะนิติศาสตร์ มหาวิทยาลัยธรรมศาสตร์ ตำแหน่งในวิชาชีพที่เคยดำรง ได้แก่ นายกสภาทนายความ 3 สมัย และประธาน Inter-Pacific Bar Association ผลงานที่พิมพ์เผยแพร่รวมถึงคำอธิบายกฎหมายไทยเรียงมาตรา",
+    "cn": "Dej-Udom 教授毕业于泰国法政大学（Thammasat University），获法学学士学位，并拥有该校法学院国际贸易法特聘教授（Special Professor）职衔。曾任职务包括泰国律师理事会（Lawyers Council of Thailand）会长（三届）及环太平洋律师协会（IPBA）会长。已出版著作包括泰国法律逐条释义。"
+  },
+  "sections": [
+    {
+      "id": "profession",
+      "title": {
+        "en": "Offices in the profession",
+        "th": "ตำแหน่งในวิชาชีพกฎหมาย",
+        "cn": "法律职业团体任职"
+      },
+      "items": [
+        {
+          "years": {
+            "en": "Late 1990s",
+            "th": "ต้นทศวรรษ 2540",
+            "cn": "20世纪90年代末"
+          },
+          "text": {
+            "en": "Vice-President for Policy and Planning, Lawyers Council of Thailand",
+            "th": "อุปนายกฝ่ายนโยบายและแผนงาน สภาทนายความ",
+            "cn": "泰国律师理事会（Lawyers Council of Thailand）政策与规划副会长"
+          }
+        },
+        {
+          "years": {
+            "en": "1999-2000",
+            "th": "พ.ศ. 2542-2543",
+            "cn": "1999–2000年"
+          },
+          "text": {
+            "en": "President, Inter-Pacific Bar Association (IPBA)",
+            "th": "ประธาน Inter-Pacific Bar Association (IPBA)",
+            "cn": "环太平洋律师协会（IPBA）会长"
+          }
+        },
+        {
+          "years": {
+            "en": "2004-2007, 2007-2010 and 2013-2016",
+            "th": "พ.ศ. 2547-2550, 2550-2553 และ 2556-2559",
+            "cn": "2004–2007年、2007–2010年、2013–2016年"
+          },
+          "text": {
+            "en": "President, Lawyers Council of Thailand, for three terms",
+            "th": "นายกสภาทนายความ 3 สมัย",
+            "cn": "泰国律师理事会（Lawyers Council of Thailand）会长，共三届"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Former Secretary-General of the Thai Bar under the Royal Patronage",
+            "th": "อดีตเลขาธิการเนติบัณฑิตยสภา ในพระบรมราชูปถัมภ์",
+            "cn": "曾任泰国律师协会（Thai Bar under the Royal Patronage）秘书长"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Chaired the Legal Aid Committee of the Lawyers Council of Thailand",
+            "th": "เคยดำรงตำแหน่งประธานกรรมการช่วยเหลือประชาชนทางกฎหมาย สภาทนายความ",
+            "cn": "曾任泰国律师理事会（Lawyers Council of Thailand）法律援助委员会主席"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arbitration",
+      "title": {
+        "en": "Arbitration",
+        "th": "อนุญาโตตุลาการ",
+        "cn": "仲裁"
+      },
+      "items": [
+        {
+          "years": null,
+          "text": {
+            "en": "Has sat as an ICC arbitrator (International Chamber of Commerce)",
+            "th": "เคยปฏิบัติหน้าที่อนุญาโตตุลาการในการอนุญาโตตุลาการของหอการค้านานาชาติ (ICC)",
+            "cn": "曾担任国际商会（ICC）仲裁的仲裁员"
+          }
+        },
+        {
+          "years": {
+            "en": "As at November 2026",
+            "th": "ข้อมูล ณ เดือนพฤศจิกายน พ.ศ. 2569",
+            "cn": "截至2026年11月"
+          },
+          "text": {
+            "en": "On the register of arbitrators of the Thai Arbitration Institute (TAI)",
+            "th": "มีรายชื่อในทะเบียนอนุญาโตตุลาการของสถาบันอนุญาโตตุลาการ สำนักงานศาล⁠ยุติธรรม (TAI)",
+            "cn": "列名于泰国仲裁院（Thai Arbitration Institute，TAI）仲裁员名册"
+          }
+        }
+      ]
+    },
+    {
+      "id": "academic",
+      "title": {
+        "en": "Academic",
+        "th": "งานวิชาการ",
+        "cn": "学术"
+      },
+      "items": [
+        {
+          "years": null,
+          "text": {
+            "en": "LL.B., Thammasat University",
+            "th": "นิติศาสตรบัณฑิต มหาวิทยาลัยธรรมศาสตร์",
+            "cn": "泰国法政大学（Thammasat University）法学学士"
+          }
+        },
+        {
+          "years": {
+            "en": "2016",
+            "th": "พ.ศ. 2559",
+            "cn": "2016年"
+          },
+          "text": {
+            "en": "Author of the Thammasat University course text on the law of international business finance",
+            "th": "ผู้เขียนคำอธิบายกฎหมายเกี่ยวกับการเงินในการประกอบธุรกิจระหว่างประเทศ (น.439) มหาวิทยาลัยธรรมศาสตร์",
+            "cn": "泰国法政大学国际商业金融法课程教材作者"
+          }
+        },
+        {
+          "years": {
+            "en": "2018",
+            "th": "พ.ศ. 2561",
+            "cn": "2018年"
+          },
+          "text": {
+            "en": "Special Professor of International Trade Law, Faculty of Law, Thammasat University",
+            "th": "ศาสตราจารย์พิเศษ สาขาวิชากฎหมายการค้าระหว่างประเทศ คณะนิติศาสตร์ มหาวิทยาลัยธรรมศาสตร์",
+            "cn": "泰国法政大学法学院国际贸易法特聘教授（Special Professor）"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "year": {
+        "en": "1986",
+        "th": "พ.ศ. 2529",
+        "cn": "1986年"
+      },
+      "text": {
+        "en": "The practice is established in Bangkok by Prof. Dej-Udom Krairit",
+        "th": "ศาสตราจารย์พิเศษเดชอุดม ไกรฤทธิ์ ก่อตั้งสำนักงานที่กรุงเทพมหานคร",
+        "cn": "Dej-Udom Krairit 教授在曼谷创立本所"
+      }
+    },
+    {
+      "year": {
+        "en": "1991",
+        "th": "พ.ศ. 2534",
+        "cn": "1991年"
+      },
+      "text": {
+        "en": "Dej-Udom & Associates Ltd. is registered",
+        "th": "จดทะเบียนบริษัท เดชอุดม แอนด์ แอสโซซิเอทส์ จำกัด",
+        "cn": "Dej-Udom & Associates Ltd. 注册成立"
+      }
+    },
+    {
+      "year": {
+        "en": "Late 1990s",
+        "th": "ต้นทศวรรษ 2540",
+        "cn": "20世纪90年代末"
+      },
+      "text": {
+        "en": "Vice-President for Policy and Planning, Lawyers Council of Thailand",
+        "th": "อุปนายกฝ่ายนโยบายและแผนงาน สภาทนายความ",
+        "cn": "泰国律师理事会（Lawyers Council of Thailand）政策与规划副会长"
+      }
+    },
+    {
+      "year": {
+        "en": "1999-2000",
+        "th": "พ.ศ. 2542-2543",
+        "cn": "1999–2000年"
+      },
+      "text": {
+        "en": "President of the Inter-Pacific Bar Association",
+        "th": "ประธาน Inter-Pacific Bar Association (IPBA)",
+        "cn": "环太平洋律师协会（IPBA）会长"
+      }
+    },
+    {
+      "year": {
+        "en": "2004-2010",
+        "th": "พ.ศ. 2547-2553",
+        "cn": "2004–2010年"
+      },
+      "text": {
+        "en": "President of the Lawyers Council of Thailand, first and second terms",
+        "th": "นายกสภาทนายความ สมัยที่ 1 และสมัยที่ 2",
+        "cn": "泰国律师理事会（Lawyers Council of Thailand）会长（第一、第二个任期）"
+      }
+    },
+    {
+      "year": {
+        "en": "2013",
+        "th": "พ.ศ. 2556",
+        "cn": "2013年"
+      },
+      "text": {
+        "en": "The ASEAN Lawyers Alliance is founded by Prof. Dej-Udom Krairit through the firm; renamed the ASEAN Attorneys Alliance in 2014",
+        "th": "ศาสตราจารย์พิเศษเดชอุดม ไกรฤทธิ์ ในนามสำนักงาน ก่อตั้ง ASEAN Lawyers Alliance ซึ่งเปลี่ยนชื่อเป็น ASEAN Attorneys Alliance ใน พ.ศ. 2557",
+        "cn": "Dej-Udom Krairit 教授通过本所创立 ASEAN Lawyers Alliance，2014 年更名为 ASEAN Attorneys Alliance"
+      }
+    },
+    {
+      "year": {
+        "en": "2013-2016",
+        "th": "พ.ศ. 2556-2559",
+        "cn": "2013–2016年"
+      },
+      "text": {
+        "en": "President of the Lawyers Council of Thailand, third term",
+        "th": "นายกสภาทนายความ สมัยที่ 3",
+        "cn": "泰国律师理事会（Lawyers Council of Thailand）会长（第三个任期）"
+      }
+    },
+    {
+      "year": {
+        "en": "2016",
+        "th": "พ.ศ. 2559",
+        "cn": "2016年"
+      },
+      "text": {
+        "en": "Course text on the law of international business finance first printed at Thammasat University",
+        "th": "คำอธิบายกฎหมายเกี่ยวกับการเงินในการประกอบธุรกิจระหว่างประเทศ (น.439) พิมพ์ครั้งที่ 1 มหาวิทยาลัยธรรมศาสตร์",
+        "cn": "国际商业金融法课程教材在泰国法政大学首次印行"
+      }
+    },
+    {
+      "year": {
+        "en": "2018",
+        "th": "พ.ศ. 2561",
+        "cn": "2018年"
+      },
+      "text": {
+        "en": "Special Professor of International Trade Law, Faculty of Law, Thammasat University",
+        "th": "ศาสตราจารย์พิเศษ สาขาวิชากฎหมายการค้าระหว่างประเทศ คณะนิติศาสตร์ มหาวิทยาลัยธรรมศาสตร์",
+        "cn": "泰国法政大学法学院国际贸易法特聘教授（Special Professor）"
+      }
+    },
+    {
+      "year": {
+        "en": "2020",
+        "th": "พ.ศ. 2563",
+        "cn": "2020年"
+      },
+      "text": {
+        "en": "First edition of the commentary on the Personal Data Protection Act B.E. 2562 (2019); second edition, 2022",
+        "th": "คำอธิบายเรียงมาตราพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 พิมพ์ครั้งที่ 1 และพิมพ์ครั้งที่ 2 ใน พ.ศ. 2565",
+        "cn": "《个人数据保护法》（佛历2562年）释义第一版；2022 年出第二版"
+      }
+    },
+    {
+      "year": {
+        "en": "2026",
+        "th": "พ.ศ. 2569",
+        "cn": "2026年"
+      },
+      "text": {
+        "en": "Commentaries on the marriage equality amendment to the Civil and Commercial Code and on the Licensing Facilitation Act B.E. 2558 (2015) published by Dej-Udom & Associates Ltd.",
+        "th": "บริษัท เดชอุดม แอนด์ แอสโซซิเอทส์ จำกัด จัดพิมพ์คำอธิบายพระราชบัญญัติแก้ไขเพิ่มเติมประมวลกฎหมายแพ่งและพาณิชย์ พ.ศ. 2567 (สมรสเท่าเทียม) และคำอธิบายพระราชบัญญัติการอำนวยความสะดวกในการพิจารณาอนุญาตของทางราชการ พ.ศ. 2558",
+        "cn": "Dej-Udom & Associates Ltd. 出版《民商法典》婚姻平等修正案释义及《行政许可便利法》（佛历2558年）释义"
+      }
+    }
+  ],
+  "publicationsIntro": {
+    "en": "Works are in Thai unless marked otherwise. English and Chinese titles in square brackets are descriptions, not published titles. Years are those printed in the work.",
+    "th": "ผลงานเป็นภาษาไทยเว้นแต่ระบุไว้เป็นอย่างอื่น ปีที่แสดงเป็นปีตามที่พิมพ์ไว้ในผลงาน",
+    "cn": "除另有注明外，著作均为泰文。方括号内的英文及中文名称为说明性译名，并非出版书名。年份以著作所载为准。"
+  },
+  "publications": [
+    {
+      "subjectId": "ip",
+      "subject": {
+        "en": "Intellectual property",
+        "th": "ทรัพย์สินทางปัญญา",
+        "cn": "知识产权"
+      },
+      "titleTh": "E-book พระราชบัญญัติสิทธิบัตร พ.ศ. ๒๕๒๒",
+      "titleEn": "[Commentary on the Patent Act B.E. 2522 (1979)]",
+      "titleCn": "［《专利法》（佛历2522年）释义］",
+      "year": {
+        "en": "2021",
+        "th": "พ.ศ. 2564",
+        "cn": "2021年"
+      },
+      "note": {
+        "en": "E-book, third printing",
+        "th": "E-book พิมพ์ครั้งที่ 3",
+        "cn": "电子书，第三次印行"
+      }
+    },
+    {
+      "subjectId": "ip",
+      "subject": {
+        "en": "Intellectual property",
+        "th": "ทรัพย์สินทางปัญญา",
+        "cn": "知识产权"
+      },
+      "titleTh": "E-book พระราชบัญญัติเครื่องหมายการค้า พ.ศ. ๒๕๓๔",
+      "titleEn": "[Commentary on the Trademark Act B.E. 2534 (1991)]",
+      "titleCn": "［《商标法》（佛历2534年）释义］",
+      "year": {
+        "en": "2021",
+        "th": "พ.ศ. 2564",
+        "cn": "2021年"
+      },
+      "note": {
+        "en": "E-book, third printing",
+        "th": "E-book พิมพ์ครั้งที่ 3",
+        "cn": "电子书，第三次印行"
+      }
+    },
+    {
+      "subjectId": "ip",
+      "subject": {
+        "en": "Intellectual property",
+        "th": "ทรัพย์สินทางปัญญา",
+        "cn": "知识产权"
+      },
+      "titleTh": "E-book คำอธิบายเรียงมาตราพระราชบัญญัติลิขสิทธิ์ พ.ศ. ๒๕๓๗",
+      "titleEn": "[Section-by-section commentary on the Copyright Act B.E. 2537 (1994)]",
+      "titleCn": "［《版权法》（佛历2537年）逐条释义］",
+      "year": {
+        "en": "2021",
+        "th": "พ.ศ. 2564",
+        "cn": "2021年"
+      },
+      "note": {
+        "en": "E-book, second printing",
+        "th": "E-book พิมพ์ครั้งที่ 2",
+        "cn": "电子书，第二次印行"
+      }
+    },
+    {
+      "subjectId": "arbitration-procedure",
+      "subject": {
+        "en": "Arbitration and civil procedure",
+        "th": "อนุญาโตตุลาการและวิธีพิจารณาความแพ่ง",
+        "cn": "仲裁与民事诉讼"
+      },
+      "titleTh": "คำอธิบายพระราชบัญญัติอนุญาโตตุลาการ พ.ศ. ๒๕๔๕",
+      "titleEn": "[Commentary on the Arbitration Act B.E. 2545 (2002)]",
+      "titleCn": "［《仲裁法》（佛历2545年）释义］",
+      "year": {
+        "en": "2018",
+        "th": "พ.ศ. 2561",
+        "cn": "2018年"
+      },
+      "note": {
+        "en": "First printing, March 2018",
+        "th": "พิมพ์ครั้งที่ 1 มีนาคม พ.ศ. 2561",
+        "cn": "第一次印行，2018年3月"
+      }
+    },
+    {
+      "subjectId": "arbitration-procedure",
+      "subject": {
+        "en": "Arbitration and civil procedure",
+        "th": "อนุญาโตตุลาการและวิธีพิจารณาความแพ่ง",
+        "cn": "仲裁与民事诉讼"
+      },
+      "titleTh": "คู่มือทนายความในการดำเนินคดีแพ่ง",
+      "titleEn": "[Manual for lawyers on the conduct of civil cases]",
+      "titleCn": "［律师民事诉讼实务手册］",
+      "year": {
+        "en": "2018",
+        "th": "พ.ศ. 2561",
+        "cn": "2018年"
+      },
+      "note": {
+        "en": "Prepared for a seminar; foreword dated 23 August 2018",
+        "th": "จัดทำสำหรับการสัมมนา คำนำลงวันที่ 23 สิงหาคม พ.ศ. 2561",
+        "cn": "为研讨会编写；前言日期为2018年8月23日"
+      }
+    },
+    {
+      "subjectId": "technology-data",
+      "subject": {
+        "en": "Technology and personal data",
+        "th": "เทคโนโลยีและข้อมูลส่วนบุคคล",
+        "cn": "科技与个人数据"
+      },
+      "titleTh": "คำอธิบายลักษณะของการกระทำความผิดเกี่ยวกับคอมพิวเตอร์",
+      "titleEn": "[Commentary on computer-related offences]",
+      "titleCn": "［计算机相关犯罪释义］",
+      "year": {
+        "en": "2018",
+        "th": "พ.ศ. 2561",
+        "cn": "2018年"
+      },
+      "note": {
+        "en": "Second printing, March 2018",
+        "th": "พิมพ์ครั้งที่ 2 มีนาคม พ.ศ. 2561",
+        "cn": "第二次印行，2018年3月"
+      }
+    },
+    {
+      "subjectId": "technology-data",
+      "subject": {
+        "en": "Technology and personal data",
+        "th": "เทคโนโลยีและข้อมูลส่วนบุคคล",
+        "cn": "科技与个人数据"
+      },
+      "titleTh": "คำอธิบายเรียงมาตราพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. ๒๕๖๒",
+      "titleEn": "[Section-by-section commentary on the Personal Data Protection Act B.E. 2562 (2019)]",
+      "titleCn": "［《个人数据保护法》（佛历2562年）逐条释义］",
+      "year": {
+        "en": "2020",
+        "th": "พ.ศ. 2563",
+        "cn": "2020年"
+      },
+      "note": {
+        "en": "First edition, March 2020; second edition, June 2022",
+        "th": "พิมพ์ครั้งที่ 1 มีนาคม พ.ศ. 2563 พิมพ์ครั้งที่ 2 มิถุนายน พ.ศ. 2565",
+        "cn": "第一版2020年3月；第二版2022年6月"
+      }
+    },
+    {
+      "subjectId": "technology-data",
+      "subject": {
+        "en": "Technology and personal data",
+        "th": "เทคโนโลยีและข้อมูลส่วนบุคคล",
+        "cn": "科技与个人数据"
+      },
+      "titleTh": "คำอธิบายเรียงมาตราพระราชกำหนดว่าด้วยการประชุมผ่านสื่ออิเล็กทรอนิกส์ พ.ศ. ๒๕๖๓",
+      "titleEn": "[Section-by-section commentary on the Emergency Decree on Electronic Meetings B.E. 2563 (2020)]",
+      "titleCn": "［《电子会议紧急法令》（佛历2563年）逐条释义］",
+      "year": {
+        "en": "2020",
+        "th": "พ.ศ. 2563",
+        "cn": "2020年"
+      },
+      "note": {
+        "en": "First printing",
+        "th": "พิมพ์ครั้งที่ 1",
+        "cn": "第一次印行"
+      }
+    },
+    {
+      "subjectId": "civil-commercial",
+      "subject": {
+        "en": "Civil and commercial law",
+        "th": "กฎหมายแพ่งและพาณิชย์",
+        "cn": "民商法"
+      },
+      "titleTh": "คำอธิบายพระราชบัญญัติแก้ไขเพิ่มเติมประมวลกฎหมายแพ่งและพาณิชย์ (ฉบับที่ ๒๐) พ.ศ. ๒๕๕๗ และ (ฉบับที่ ๒๑) พ.ศ. ๒๕๕๘",
+      "titleEn": "[Commentary on the Civil and Commercial Code Amendment Acts (No. 20) B.E. 2557 (2014) and (No. 21) B.E. 2558 (2015), on suretyship and mortgage]",
+      "titleCn": "［《民商法典》修正案（第20号）（佛历2557年）及（第21号）（佛历2558年）释义：保证与抵押］",
+      "year": {
+        "en": "2017",
+        "th": "พ.ศ. 2560",
+        "cn": "2017年"
+      },
+      "note": {
+        "en": "First printing, April 2017",
+        "th": "พิมพ์ครั้งที่ 1 เมษายน พ.ศ. 2560",
+        "cn": "第一次印行，2017年4月"
+      }
+    },
+    {
+      "subjectId": "civil-commercial",
+      "subject": {
+        "en": "Civil and commercial law",
+        "th": "กฎหมายแพ่งและพาณิชย์",
+        "cn": "民商法"
+      },
+      "titleTh": "คำอธิบายพระราชบัญญัติการทวงถามหนี้ พ.ศ. ๒๕๕๘",
+      "titleEn": "[Commentary on the Debt Collection Act B.E. 2558 (2015)]",
+      "titleCn": "［《债务催收法》（佛历2558年）释义］",
+      "year": null,
+      "note": {
+        "en": "Second printing; preface dated 15 March 2016",
+        "th": "พิมพ์ครั้งที่ 2 คำนำลงวันที่ 15 มีนาคม พ.ศ. 2559",
+        "cn": "第二次印行；前言日期为2016年3月15日"
+      }
+    },
+    {
+      "subjectId": "civil-commercial",
+      "subject": {
+        "en": "Civil and commercial law",
+        "th": "กฎหมายแพ่งและพาณิชย์",
+        "cn": "民商法"
+      },
+      "titleTh": "คำอธิบายเรียงมาตราพระราชบัญญัติแก้ไขเพิ่มเติมประมวลกฎหมายแพ่งและพาณิชย์ พ.ศ. ๒๕๖๗ (สมรสเท่าเทียม)",
+      "titleEn": "[Section-by-section commentary on the Civil and Commercial Code Amendment Act B.E. 2567 (2024), on marriage equality]",
+      "titleCn": "［《民商法典》修正案（佛历2567年，婚姻平等）逐条释义］",
+      "year": {
+        "en": "2026",
+        "th": "พ.ศ. 2569",
+        "cn": "2026年"
+      },
+      "note": {
+        "en": "E-book, first printing",
+        "th": "E-book พิมพ์ครั้งที่ 1",
+        "cn": "电子书，第一次印行"
+      }
+    },
+    {
+      "subjectId": "tax-finance",
+      "subject": {
+        "en": "Tax and finance",
+        "th": "ภาษีอากรและการเงิน",
+        "cn": "税务与金融"
+      },
+      "titleTh": "คำอธิบายกฎหมายเกี่ยวกับการเงินในการประกอบธุรกิจระหว่างประเทศ (น.439)",
+      "titleEn": "[The law of international business finance: course text]",
+      "titleCn": "［国际商业金融法：课程教材］",
+      "year": {
+        "en": "2016",
+        "th": "พ.ศ. 2559",
+        "cn": "2016年"
+      },
+      "note": {
+        "en": "First printing, October 2016, Thammasat University; preface to the third printing dated 12 January 2024",
+        "th": "พิมพ์ครั้งที่ 1 ตุลาคม พ.ศ. 2559 มหาวิทยาลัยธรรมศาสตร์ คำนำพิมพ์ครั้งที่ 3 ลงวันที่ 12 มกราคม พ.ศ. 2567",
+        "cn": "第一次印行2016年10月，泰国法政大学；第三次印行前言日期为2024年1月12日"
+      }
+    },
+    {
+      "subjectId": "tax-finance",
+      "subject": {
+        "en": "Tax and finance",
+        "th": "ภาษีอากรและการเงิน",
+        "cn": "税务与金融"
+      },
+      "titleTh": "E-book พระราชบัญญัติให้ใช้บทบัญญัติแห่งประมวลรัษฎากร พ.ศ. 2481 แก้ไขเพิ่มเติมปี 2482 จนถึง (ฉบับที่ 53) พ.ศ. 2564",
+      "titleEn": "[Compilation of the Revenue Code B.E. 2481 (1938), with amendments up to the Amendment Act (No. 53) B.E. 2564 (2021)]",
+      "titleCn": "［《税法典》（佛历2481年）汇编，收录至修正案第53号（佛历2564年）］",
+      "year": {
+        "en": "2021",
+        "th": "พ.ศ. 2564",
+        "cn": "2021年"
+      },
+      "note": {
+        "en": "E-book",
+        "th": "E-book",
+        "cn": "电子书"
+      }
+    },
+    {
+      "subjectId": "tax-finance",
+      "subject": {
+        "en": "Tax and finance",
+        "th": "ภาษีอากรและการเงิน",
+        "cn": "税务与金融"
+      },
+      "titleTh": "Taxation in Thailand 2026",
+      "titleEn": "Taxation in Thailand 2026",
+      "titleCn": "Taxation in Thailand 2026［2026年泰国税务］",
+      "year": {
+        "en": "2026",
+        "th": "พ.ศ. 2569",
+        "cn": "2026年"
+      },
+      "note": {
+        "en": "In English; law as at May 2026",
+        "th": "ภาษาอังกฤษ กฎหมาย ณ เดือนพฤษภาคม พ.ศ. 2569",
+        "cn": "英文；所述法律截至2026年5月"
+      }
+    },
+    {
+      "subjectId": "public-law",
+      "subject": {
+        "en": "Public law and the courts",
+        "th": "กฎหมายมหาชนและศาล",
+        "cn": "公法与法院"
+      },
+      "titleTh": "คำอธิบายเรียงมาตราพระราชบัญญัติจัดตั้งศาลอาญาคดีทุจริตและประพฤติมิชอบ พ.ศ. ๒๕๕๙",
+      "titleEn": "[Section-by-section commentary on the Act on the Establishment of the Criminal Court for Corruption and Misconduct Cases B.E. 2559 (2016)]",
+      "titleCn": "［《贪污渎职刑事法院设立法》（佛历2559年）逐条释义］",
+      "year": {
+        "en": "2017",
+        "th": "พ.ศ. 2560",
+        "cn": "2017年"
+      },
+      "note": {
+        "en": "First printing, April 2017",
+        "th": "พิมพ์ครั้งที่ 1 เมษายน พ.ศ. 2560",
+        "cn": "第一次印行，2017年4月"
+      }
+    },
+    {
+      "subjectId": "public-law",
+      "subject": {
+        "en": "Public law and the courts",
+        "th": "กฎหมายมหาชนและศาล",
+        "cn": "公法与法院"
+      },
+      "titleTh": "คำอธิบายเรียงมาตราพระราชบัญญัติการอำนวยความสะดวกในการพิจารณาอนุญาตของทางราชการ พ.ศ. ๒๕๕๘",
+      "titleEn": "[Section-by-section commentary on the Licensing Facilitation Act B.E. 2558 (2015)]",
+      "titleCn": "［《行政许可便利法》（佛历2558年）逐条释义］",
+      "year": {
+        "en": "2026",
+        "th": "พ.ศ. 2569",
+        "cn": "2026年"
+      },
+      "note": {
+        "en": "E-book, first printing",
+        "th": "E-book พิมพ์ครั้งที่ 1",
+        "cn": "电子书，第一次印行"
+      }
+    },
+    {
+      "subjectId": "profession",
+      "subject": {
+        "en": "The legal profession",
+        "th": "วิชาชีพกฎหมาย",
+        "cn": "法律职业"
+      },
+      "titleTh": "วิสัยทัศน์นักกฎหมาย เล่ม 2-5",
+      "titleEn": "[Collected editorials from the newsletter of the Lawyers Council of Thailand, volumes 2 to 5]",
+      "titleCn": "［泰国律师理事会会刊社论集，第2至5卷］",
+      "year": null,
+      "note": {
+        "en": "Foreword to volume 2 dated 6 June 2003",
+        "th": "คำนำเล่ม 2 ลงวันที่ 6 มิถุนายน พ.ศ. 2546",
+        "cn": "第2卷前言日期为2003年6月6日"
+      }
+    }
+  ]
+}

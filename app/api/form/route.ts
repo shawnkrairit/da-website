@@ -1,14 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
+import { PEOPLE } from '@/data/people'
+import { MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
+import { isEmail } from '@/lib/email-rule'
 import { verifyTurnstile } from '@/lib/turnstile'
+import { deliverEnquiry } from '@/lib/enquiries'
 
 const schema = z.object({
-    name:         z.string().min(1, 'Name is required'),
+    name:         z.string().trim().min(1, 'Name is required'),
     company:      z.string().optional(),
-    email:        z.email('Invalid email'),
+    email:        z.string().max(220).refine(isEmail, 'Invalid email'),
+    // optional; an empty string counts as not given
+    phone:        z.string().trim().refine(v => !v || isPhone(v), 'Invalid phone number').optional(),
+    contactMethod: z.enum(['email', 'phone']).default('email'),
     practiceArea: z.string().min(1, 'Please select a practice area'),
-    message:      z.string().min(10, 'Message must be at least 10 characters'),
+    message:      z.string().trim().min(MESSAGE_MIN, `Message must be at least ${MESSAGE_MIN} characters`),
+    /** a person on the People page, by slug; anything else is ignored */
+    attention:    z.string().optional(),
+    /** the box above Send must be ticked */
+    consent:      z.literal(true, 'Consent is needed'),
     cfToken:      z.string().min(1, 'Missing Turnstile token'),
+}).refine(d => d.contactMethod !== 'phone' || !!d.phone, {
+    path: ['phone'],
+    message: 'A phone number is needed for contact by phone',
 })
 
 export async function POST(req: NextRequest) {
@@ -25,42 +39,30 @@ export async function POST(req: NextRequest) {
     }
 
     const { cfToken, ...data } = result.data
+    const person = PEOPLE.find(p => p.slug === data.attention)
 
     // ── Turnstile verification
     if (!await verifyTurnstile(cfToken)) {
         return NextResponse.json({ error: 'Turnstile verification failed' }, { status: 400 })
     }
 
-    // ── Console (dev)
-    console.log('[Contact Form Submission]', data)
+    // ── Delivery: one shared channel for the contact form and the prescreens (see lib/enquiries.ts)
+    const delivered = await deliverEnquiry({
+        source: 'contact-form',
+        subject: `New enquiry from ${data.name}: ${data.practiceArea}`,
+        replyTo: data.email,
+        lines: [
+            ...(person ? [`For the attention of ${person.name}`] : []),
+            `Name: ${data.name}`,
+            `Company: ${data.company?.trim() || '-'}`,
+            `Email: ${data.email}`,
+            `Phone: ${data.phone || '-'}`,
+            `Preferred contact: ${data.contactMethod}`,
+            `Service: ${data.practiceArea}`,
+            `Message:\n${data.message}`,
+            'Consent box: ticked',
+        ],
+    })
 
-    // ── Database (Prisma)
-    // import { prisma } from '@/lib/prisma'
-    // await prisma.enquiry.create({
-    //     data: {
-    //         name:         data.name,
-    //         company:      data.company ?? null,
-    //         email:        data.email,
-    //         practiceArea: data.practiceArea,
-    //         message:      data.message,
-    //     },
-    // })
-
-    // ── Email (Resend)
-    // import { Resend } from 'resend'
-    // const resend = new Resend(process.env.RESEND_API_KEY)
-    // await resend.emails.send({
-    //     from:    'website@dejudom.com',
-    //     to:      'dej-udom@dejudom.com',
-    //     subject: `New enquiry from ${data.name} — ${data.practiceArea}`,
-    //     text: [
-    //         `Name: ${data.name}`,
-    //         `Company: ${data.company ?? '—'}`,
-    //         `Email: ${data.email}`,
-    //         `Practice Area: ${data.practiceArea}`,
-    //         `Message:\n${data.message}`,
-    //     ].join('\n'),
-    // })
-
-    return NextResponse.json({ success: true })
+    return NextResponse.json({ success: true, delivered })
 }

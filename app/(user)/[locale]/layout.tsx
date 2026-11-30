@@ -4,58 +4,44 @@ import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import Header from '@/components/global/Header';
+import HistoryFix from '@/components/global/HistoryFix';
 import Footer from '@/components/global/Footer';
 import MobileActionBar from '@/components/global/MobileActionBar';
 import JsonLd from '@/components/global/JsonLd';
-import { r2 } from '@/lib/image';
+import { siteMenu } from '@/lib/menu';
+import { openGraphFor, SITE_URL, twitterFor } from '@/lib/seo';
 
 type Props = {
     children: React.ReactNode;
     params: Promise<{ locale: string }>;
 };
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://www.dejudomlaw.com'
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Metadata' });
 
+    // defaults only: each page sets its own canonical, hreflang and Open Graph URL (lib/seo.ts)
+    const text = { title: t('ogTitle'), description: t('ogDescription') };
+
     return {
         title: t('title'),
         description: t('description'),
-        metadataBase: new URL(BASE_URL),
-        alternates: {
-            canonical: `/${locale}`,
-            languages: {
-                'en': '/en',
-                'th': '/th',
-                'zh-Hans': '/cn',
-                'x-default': '/en',
-            },
-        },
-        openGraph: {
-            title: t('ogTitle'),
-            description: t('ogDescription'),
-            url: `${BASE_URL}/${locale}`,
-            siteName: 'Dej-Udom & Associates',
-            locale: locale === 'cn' ? 'zh_CN' : locale === 'th' ? 'th_TH' : 'en_US',
-            type: 'website',
-            images: [{ url: r2('client/og-image.jpg'), width: 1200, height: 630 }],
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title: t('ogTitle'),
-            description: t('ogDescription'),
-            images: [r2('client/og-image.jpg')],
-        },
-        icons: {
-            icon: '/favicon.png',
-        },
+        metadataBase: new URL(SITE_URL),
+        openGraph: { ...openGraphFor(locale, '', text), url: undefined },
+        twitter: twitterFor(text),
         robots: {
             index: true,
             follow: true,
         },
     };
+}
+
+/** Text only server components read. Everything else goes to the browser, so keep nothing here that a page must not say. */
+const SERVER_ONLY = ['about', 'legal', 'policy', 'contact', 'founder', 'sectors', 'footer', 'expertise', 'connect', 'service', 'proof', 'profile', 'library'];
+
+function clientMessages(all: Record<string, unknown>) {
+    const site = Object.fromEntries(Object.entries(all.Site as Record<string, unknown>).filter(([k]) => !SERVER_ONLY.includes(k)));
+    return { ContactForm: all.ContactForm, Site: site };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -67,13 +53,14 @@ export default async function LocaleLayout({ children, params }: Props) {
     const [messages, tSite] = await Promise.all([getMessages(), getTranslations('Site')]);
 
     return (
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages(messages)}>
             <JsonLd locale={locale} />
+            <HistoryFix />
             <div className='flex min-h-svh w-full flex-col'>
                 <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-100 focus:rounded-sm focus:bg-brand focus:px-4 focus:py-2.5 focus:text-white">
                     {tSite('skip')}
                 </a>
-                <Header />
+                <Header menu={siteMenu(locale)} />
                 <main id="main" className="flex-1">
                     {children}
                 </main>

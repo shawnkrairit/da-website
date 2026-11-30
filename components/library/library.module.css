@@ -1,0 +1,42 @@
+/* The Dej-Udom Library: a dark wall, a brass shelf and drawn books, as on the Founder page. */
+.band { background: var(--color-ink); color: #fff; overflow: clip; }
+.link { display: block; text-decoration: none; color: inherit; }
+.link:focus-visible { outline-offset: -6px; }
+.inner { display: grid; gap: clamp(36px, 5vw, 64px); padding-top: clamp(56px, 6.5vw, 104px); position: relative; }
+.lead { margin-top: 16px; max-width: 34ch; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem); line-height: 1.5; color: var(--color-on-dark-soft); text-wrap: balance; }
+:lang(th) .lead { line-height: 1.75; max-width: 40ch; }
+.open { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 18px; font-weight: 500; }
+.open > span:first-child { text-decoration: underline; text-decoration-color: var(--color-gold); text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.open svg { transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.shelf { --book-h: clamp(150px, 21vw, 300px); position: relative; display: flex; align-items: flex-end; gap: 3px; height: var(--book-h); min-width: 0; }
+/* the shelf runs on to both sides of the window */
+.shelf::after { content: ""; position: absolute; left: -100vw; right: -100vw; bottom: 0; height: 2px; background: var(--color-gold); }
+.shelf > span {
+  --bg: #1d5a43; --line: rgb(245 242 236 / 0.34);
+  flex: var(--w) 1 0; min-width: 0; height: calc(var(--h) * 1%); border-radius: 2px 2px 0 0; transition: transform 520ms cubic-bezier(0.23, 1, 0.32, 1); transition-delay: calc(var(--i) * 18ms);
+  background: linear-gradient(var(--line), var(--line)) 0 14px / 100% 1px no-repeat, linear-gradient(var(--line), var(--line)) 0 calc(100% - 34px) / 100% 1px no-repeat, linear-gradient(90deg, rgb(0 0 0 / 0.26), rgb(255 255 255 / 0.08) 16%, transparent 46%, rgb(0 0 0 / 0.2)), var(--bg);
+}
+.shelf > span[data-tone="moss"] { --bg: #3d6351; }
+.shelf > span[data-tone="stone"] { --bg: #d6ccb8; --line: rgb(19 32 26 / 0.3); }
+.shelf > span[data-tone="paper"] { --bg: #f3efe6; --line: rgb(176 138 79 / 0.85); }
+.shelf > span[data-tone="brass"] { --bg: #c09a60; --line: rgb(19 32 26 / 0.4); }
+.shelf > span[data-tone="line"] { background: rgb(176 138 79 / 0.06); border: 1px solid rgb(176 138 79 / 0.7); border-bottom: 0; }
+@media (max-width: 639px) { .shelf > span:nth-child(n + 10) { display: none; } }
+@media (min-width: 900px) {
+  .inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; padding-top: clamp(56px, 6vw, 96px); }
+  .words { padding-bottom: clamp(40px, 4.6vw, 80px); }
+}
+@media (hover: hover) {
+  .link:hover .open svg { transform: translate(3px, -3px); }
+  .link:hover .shelf > span:nth-child(odd) { transform: translateY(-9px); }
+  .link:hover .shelf > span:nth-child(3n) { transform: translateY(-16px); }
+}
+@keyframes stand { from { transform: translateY(102%); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .shelf { clip-path: inset(-40px -100vw 0); }
+    .shelf > span { animation: stand linear backwards; animation-timeline: view(); animation-range: entry calc(6% + var(--i) * 2.4%) entry calc(60% + var(--i) * 2.4%); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .shelf > span, .open svg { transition: none; } }
+@media print { .shelf { display: none; } }

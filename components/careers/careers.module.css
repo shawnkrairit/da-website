@@ -1,0 +1,137 @@
+/* ── Opening. Four columns of one photograph stand at four heights on the paper, each under a brass line.
+   As the page scrolls they rise until the photograph is whole and fills the screen. CSS only: without
+   scroll-driven animation, or with reduced motion, the columns simply stand. ── */
+.opening { --stage: calc(100svh - var(--nav-h)); position: relative; background: var(--color-tint); }
+.stage { position: relative; height: max(var(--stage), 560px); overflow: clip; }
+
+.heading { font-size: min(12.4vw, 1.4rem + 6.8vw, 10.5rem, 19svh); line-height: 1; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
+.heading > span { display: block; }
+:lang(th) .heading { font-size: min(9.4vw, 0.9rem + 5.6vw, 8rem, 15svh); line-height: 1.32; letter-spacing: 0; }
+:lang(zh-Hans) .heading { font-size: min(15vw, 0.9rem + 6.6vw, 9.5rem, 17svh); line-height: 1.2; letter-spacing: 0; }
+
+.columns { position: absolute; inset: 0; pointer-events: none; }
+.column { position: absolute; inset-block: 0; left: calc(var(--i) * 25%); width: 25%; animation: stand 1.1s cubic-bezier(0.23, 1, 0.32, 1) backwards; animation-delay: calc(var(--i) * 90ms + 80ms); }
+/* the photo takes the pointer, so it never follows a link it has risen over */
+.shaft { --gap: calc(100% - var(--h) * 100%); position: absolute; inset: 0; overflow: clip; pointer-events: auto; border-top: 2px solid var(--color-gold); background: #c9c6b8; transform: translateY(var(--gap)); }
+/* the photograph stays in register with the screen while its column moves */
+.picture { position: absolute; inset-block: 0; left: calc(var(--i) * -100%); width: 400%; transform: translateY(calc(var(--gap) * -1)); }
+.picture img { object-position: 50% 78%; }
+.column:nth-child(1) { --h: 0.24; }
+.column:nth-child(2) { --h: 0.34; }
+.column:nth-child(3) { --h: 0.44; }
+.column:nth-child(4) { --h: 0.54; }
+@media (min-width: 1024px) {
+  .column:nth-child(1) { --h: 0.2; }
+  .column:nth-child(2) { --h: 0.32; }
+  .column:nth-child(3) { --h: 0.5; }
+  .column:nth-child(4) { --h: 0.78; }
+}
+.shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 24, 17, 0.86), rgba(8, 24, 17, 0.6)); opacity: 0; }
+@keyframes stand { from { transform: translateY(calc(var(--h) * 100%)); } }
+@keyframes rise { from { transform: translateY(var(--gap)); } to { transform: none; } }
+@keyframes hold { from { transform: translateY(calc(var(--gap) * -1)); } to { transform: none; } }
+@keyframes darken { to { opacity: 1; } }
+
+/* the sentence and the departments, over the finished photograph */
+.joined { position: relative; display: flex; flex-direction: column; background: var(--color-ink); color: #fff; }
+.statement { font-size: clamp(2.5rem, 1rem + 6vw, 7rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500; text-wrap: balance; }
+:lang(th) .statement { font-size: clamp(2rem, 1rem + 4.6vw, 5.5rem); line-height: 1.35; letter-spacing: 0; }
+:lang(zh-Hans) .statement { line-height: 1.25; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* the first department starts on the page's own left edge, the others on the edges of their columns */
+.index { container-type: inline-size; }
+.index li { --edge: clamp(20px, 1.8vw, 32px); }
+@media (min-width: 1024px) {
+  .index li:first-child { --edge: max(var(--gut), calc((100cqw - max(1280px, min(84vw, 1600px))) / 2)); }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 501px) {
+    .stage { position: sticky; top: var(--nav-h); }
+    .shaft { animation: rise linear both; animation-timeline: scroll(root); animation-range: 0px 70svh; }
+    .picture { animation: hold linear both; animation-timeline: scroll(root); animation-range: 0px 70svh; }
+    /* dark before the white sentence arrives */
+    .shade { animation: darken linear both; animation-timeline: scroll(root); animation-range: 34svh 64svh; }
+    .joined { background: none; min-height: var(--stage); margin-top: 42svh; }
+    /* a button reached with the keyboard comes back above the photograph */
+    .words:has(:focus-visible) { z-index: 2; }
+    .words:has(:focus-visible) > div { background: var(--color-tint); }
+  }
+}
+
+/* ── Departments. Each photograph is fixed to the screen and seen only through its own section, so the next
+   one is uncovered behind a brass line that climbs the page. ── */
+.window { position: relative; clip-path: inset(0); min-height: max(64svh, 460px); background: var(--color-ink); color: #fff; display: flex; align-items: flex-end; }
+.view { position: absolute; inset: 0; background: #1c2b24; }
+/* a photo enlarged from its left edge, to leave out what stands on the right */
+@media (min-aspect-ratio: 1/1) { .close img { transform: scale(1.4); transform-origin: 0 62%; } }
+.view img { filter: saturate(0.7) contrast(1.04); }
+.view::after { content: ""; position: absolute; inset: 0; background: #c9d6ce; mix-blend-mode: multiply; }
+/* dark only under the words: from below on a phone, from their side on a wide screen */
+.veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 24, 17, 0.9) 0%, rgba(8, 24, 17, 0.74) 46%, rgba(8, 24, 17, 0.2) 100%); }
+.inner { position: relative; padding-block: 132px clamp(72px, 10svh, 104px); }
+@media (min-width: 1024px) {
+  .veil { background: linear-gradient(to right, rgba(10, 22, 16, 0.86) 0%, rgba(10, 22, 16, 0.72) 34%, rgba(10, 22, 16, 0.3) 62%, rgba(10, 22, 16, 0.1) 100%); }
+  .right .veil { transform: scaleX(-1); }
+  .inner { padding-block: 96px clamp(48px, 8svh, 88px); }
+  .block { width: 50%; padding-right: 32px; }
+  .right .block { margin-left: auto; padding: 0; width: 46%; }
+}
+.edge { position: absolute; inset-inline: 0; top: 0; height: 2px; background: var(--color-gold); transform-origin: left; z-index: 1; }
+.name { font-size: clamp(2.5rem, 1.1rem + 6vw, 7rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500; text-wrap: balance; }
+:lang(th) .name { font-size: clamp(2rem, 1.1rem + 4vw, 5rem); line-height: 1.36; letter-spacing: 0; }
+:lang(zh-Hans) .name { font-size: clamp(2.125rem, 1.1rem + 5vw, 6rem); line-height: 1.25; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.dept { font-size: clamp(2.25rem, 1.1rem + 3.9vw, 5.25rem); line-height: 1.04; letter-spacing: -0.028em; font-weight: 500; text-wrap: balance; }
+:lang(th) .dept { font-size: clamp(1.875rem, 1.1rem + 2.7vw, 3.75rem); line-height: 1.36; letter-spacing: 0; }
+:lang(zh-Hans) .dept { font-size: clamp(2.125rem, 1.1rem + 3.4vw, 4.5rem); line-height: 1.25; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .view { position: fixed; inset: 0 0 auto; height: 100lvh; }
+}
+@keyframes draw { from { transform: scaleX(0); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .edge { animation: draw linear both; animation-timeline: view(); animation-range: cover 2% cover 70%; }
+  }
+}
+
+/* ── The letter that writes itself ── */
+.sheet { position: relative; background: #fff; box-shadow: 0 1px 0 rgba(19, 32, 26, 0.06), 0 30px 60px -30px rgba(19, 32, 26, 0.28); }
+.progress { position: absolute; inset-inline: 0; top: 0; height: 3px; background: var(--color-gold); transform-origin: left; transform: scaleX(var(--done)); transition: transform 500ms cubic-bezier(0.23, 1, 0.32, 1); }
+.blank { color: #6f6a5e; border-bottom: 1px dashed var(--color-gold); }
+.filled { animation: ink 420ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes ink { from { color: var(--color-gold); } }
+.choice { position: relative; display: flex; min-height: 3.25rem; align-items: center; gap: 0.875rem; border-bottom: 1px solid var(--color-rule); padding-block: 0.625rem; cursor: pointer; transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.choice::after { content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--color-gold); transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+.choice:has(:checked)::after { transform: none; }
+.choice:has(:checked) { font-weight: 500; }
+.choice input { appearance: none; flex: none; width: 1.125rem; height: 1.125rem; margin: 0; border: 1.5px solid #7d776a; border-radius: 50%; background: #fff; transition: border-color 160ms, box-shadow 160ms; cursor: pointer; }
+.choice input:checked { border-color: var(--color-brand); background: var(--color-brand); box-shadow: inset 0 0 0 3.5px #fff; }
+.choice input:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .choice:hover { border-color: var(--color-rule-strong); } }
+.field { width: 100%; border: 0; border-bottom: 1px solid #7d776a; background: transparent; padding: 0.625rem 0; font-size: 1.25rem; line-height: 1.5; color: var(--color-ink); border-radius: 0; }
+.field:focus-visible { outline: none; border-bottom-color: var(--color-brand); box-shadow: 0 2px 0 var(--color-brand); }
+.field[aria-invalid='true'] { border-bottom-color: #a3261c; }
+textarea.field { resize: vertical; min-height: 7.5rem; field-sizing: content; max-height: 22rem; font-size: 1.0625rem; }
+
+@media (forced-colors: active) {
+  .choice input { appearance: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .column, .filled { animation: none; }
+  .progress, .choice::after { transition: none; }
+}
+@media (max-height: 500px) {
+  .heading { font-size: min(8vw, 19svh); }
+  .columns { left: 55%; }
+  .stage { height: auto; min-height: max(var(--stage), 320px); }
+}
+
+/* print: ink on paper, no photographs */
+@media print {
+  .stage { position: static; height: auto; min-height: 0; }
+  .words { position: static; }
+  .columns, .view, .veil, .edge { display: none; }
+  .joined { margin-top: 0; min-height: 0; }
+  .joined, .window { background: none; color: var(--color-ink); min-height: 0; }
+  .window, .window * { color: var(--color-ink); }
+}

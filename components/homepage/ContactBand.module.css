@@ -1,0 +1,29 @@
+.close { position: relative; isolation: isolate; overflow: clip; display: flex; align-items: flex-end; min-height: clamp(560px, 58vw, 92svh); background: var(--color-ink); color: #fff; view-timeline: --close block; }
+.photo { position: absolute; inset: 0; z-index: -2; }
+.photo img { object-position: 50% 60%; }
+.shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 22, 16, 0.92) 0%, rgba(10, 22, 16, 0.78) 20%, rgba(10, 22, 16, 0.52) 38%, rgba(10, 22, 16, 0.16) 58%, transparent 76%); }
+.inner { display: grid; gap: 28px 48px; padding-block: clamp(160px, 20vw, 320px) clamp(40px, 5vw, 88px); }
+.title { font-size: clamp(2.75rem, 1rem + 5.6vw, 6.5rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
+:global(:lang(th)) .title { font-size: clamp(2.25rem, 1rem + 4.4vw, 5rem); line-height: 1.35; letter-spacing: 0; font-weight: 400; }
+:global(:lang(zh-Hans)) .title { font-size: clamp(2.5rem, 1rem + 4.8vw, 5.5rem); line-height: 1.2; letter-spacing: 0; font-weight: 400; }
+.ways { display: grid; gap: 10px; justify-items: start; }
+@media (min-width: 1024px) { .inner { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+/* upright screens: the towers above, and the dark rising with the words, whatever the height of the screen */
+@media (max-aspect-ratio: 1/1) {
+    .close { min-height: clamp(560px, 84svh, 960px); }
+    .photo { bottom: 34%; }
+    .photo img { object-position: 82% 100%; }
+    .shade { display: none; }
+    .inner { position: relative; padding-top: 220px; }
+    .inner::before {
+        content: ''; position: absolute; z-index: -1; inset: 60px -50vw 0; pointer-events: none;
+        background: linear-gradient(to bottom, transparent, rgba(10, 22, 16, 0.36) 80px, rgba(10, 22, 16, 0.78) 164px, rgba(10, 22, 16, 0.92) 224px, rgb(10, 22, 16) 264px);
+    }
+}
+
+@keyframes drift { from { transform: scale(1.14) translateY(-5%); } to { transform: scale(1.14) translateY(5%); } }
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .photo img { animation: drift linear both; animation-timeline: --close; }
+    }
+}

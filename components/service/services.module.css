@@ -1,0 +1,112 @@
+/* ── The list of services: the title on a brass line, four photographs at the screen's edges on alternating
+   sides, then the sectors. Final state by default; movement only where the browser can tie it to scrolling. */
+
+@keyframes rise { from { transform: translateY(112%); } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes pan { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
+@keyframes settle { from { opacity: 0.16; transform: translateY(22px); } }
+
+/* ── 1. The opening */
+.opening { padding-block: clamp(12px, 1.6vw, 24px) clamp(20px, 2.4vw, 40px); }
+.title { margin-top: clamp(20px, 4vw, 64px); font-size: clamp(3rem, 0.5rem + 10.2vw, 12rem); line-height: 1; letter-spacing: -0.038em; font-weight: 500; margin-left: -0.045em; }
+:lang(th) .title { font-size: clamp(2.5rem, 0.75rem + 7vw, 8.5rem); line-height: 1.34; letter-spacing: 0; margin-left: 0; }
+:lang(zh-Hans) .title { font-size: clamp(3rem, 0.5rem + 9vw, 10rem); line-height: 1.14; letter-spacing: 0; margin-left: -0.03em; }
+.window { display: inline-block; max-width: 100%; padding-block: 0.16em; margin-block: -0.16em; clip-path: inset(0 -1em); vertical-align: bottom; }
+.rise { display: inline-block; max-width: 100%; animation: rise 1000ms var(--ease-out) 120ms both; }
+.opening :global(.hero-brass) { margin-top: clamp(16px, 2vw, 32px); }
+.foot { display: grid; gap: 16px clamp(32px, 5vw, 96px); padding-top: 20px; }
+.lead { max-width: 36em; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem); line-height: 1.5; color: var(--color-ink-soft); text-wrap: pretty; }
+:lang(th) .lead { line-height: 1.7; }
+.index { display: none; }
+@media (min-width: 640px) {
+    .index { display: block; }
+    .index ul { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 2.4vw, 40px); }
+    .index a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 500; background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 0 1px no-repeat; transition: background-size 300ms var(--ease-out); }
+}
+@media (hover: hover) and (pointer: fine) { .index a:hover { background-size: 100% 1px; } }
+
+/* ── 2. Four panels */
+.panel { display: grid; background: var(--color-paper); }
+.panel:nth-of-type(odd) { background: var(--color-tint); }
+.frame { position: relative; overflow: clip; aspect-ratio: 16 / 11; background: var(--color-stone); view-timeline-name: --frame; }
+.pan { position: absolute; inset: -9% 0; }
+.shot { display: none; }
+.words { display: grid; align-content: space-between; gap: clamp(24px, 4vw, 56px); padding: clamp(32px, 5vw, 56px) var(--gut) clamp(40px, 6vw, 72px); }
+.rule { width: 48px; height: 2px; margin-bottom: 18px; background: var(--color-gold); transform-origin: left; }
+.situation { font-size: clamp(2rem, 1.2rem + 2.9vw, 4.25rem); line-height: 1.06; letter-spacing: -0.028em; }
+:lang(th) .situation { font-size: clamp(1.75rem, 1.1rem + 1.9vw, 3.125rem); line-height: 1.36; letter-spacing: 0; }
+:lang(zh-Hans) .situation { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.5rem); line-height: 1.22; letter-spacing: 0; }
+.summary { margin-top: 12px; max-width: 34em; color: var(--color-ink-soft); text-wrap: pretty; }
+.services { border-top: 1px solid var(--color-rule-strong); }
+.service { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; min-height: 64px; padding-block: clamp(14px, 1.5vw, 24px); border-bottom: 1px solid var(--color-rule-strong); }
+.service::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--color-gold); transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out); }
+.serviceText { display: block; min-width: 0; transition: transform 500ms var(--ease-out); }
+.serviceName { display: block; font-size: clamp(1.375rem, 1rem + 1.15vw, 2.25rem); line-height: 1.16; letter-spacing: -0.018em; text-wrap: balance; }
+:lang(th) .serviceName, :lang(zh-Hans) .serviceName { font-size: clamp(1.25rem, 1rem + 0.85vw, 1.875rem); line-height: 1.4; letter-spacing: 0; }
+.serviceLine { display: none; margin-top: 5px; text-wrap: balance; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-soft); }
+:lang(zh-Hans) .serviceLine { word-break: keep-all; overflow-wrap: anywhere; }
+.arrow { transition: transform 420ms var(--ease-out); }
+.service:focus-visible::after { transform: none; }
+@media (min-width: 640px) { .serviceLine { display: block; } }
+@media (min-width: 1024px) {
+    .panel { --lead: max(var(--gut), (100vw - max(1280px, min(84vw, 1600px))) / 2); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: clamp(560px, 100svh - var(--nav-h), 960px); }
+    .frame { aspect-ratio: auto; }
+    .words { padding: clamp(48px, 5.5vw, 104px) var(--lead) clamp(48px, 5.5vw, 104px) clamp(40px, 5vw, 96px); }
+    .panel:nth-of-type(odd) .frame { order: 1; }
+    .panel:nth-of-type(odd) .words { padding-inline: var(--lead) clamp(40px, 5vw, 96px); }
+}
+@media (hover: hover) and (pointer: fine) {
+    .service:hover::after { transform: none; }
+    .service:hover .serviceText { transform: translateX(clamp(6px, 0.8vw, 14px)); }
+    .service:hover .arrow { transform: translateX(6px); }
+}
+/* the service's own photograph, over its group's */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    .shot { display: block; position: absolute; inset: 0; clip-path: inset(100% 0 0); transition: clip-path 800ms var(--ease-out); }
+    .shot img { transform: scale(1.1); transition: transform 1.2s var(--ease-out); }
+    .panel:has([data-service='corporate']:is(:hover, :focus-visible)) [data-shot='corporate'],
+    .panel:has([data-service='boi']:is(:hover, :focus-visible)) [data-shot='boi'],
+    .panel:has([data-service='realestate']:is(:hover, :focus-visible)) [data-shot='realestate'],
+    .panel:has([data-service='banking']:is(:hover, :focus-visible)) [data-shot='banking'],
+    .panel:has([data-service='immigration']:is(:hover, :focus-visible)) [data-shot='immigration'],
+    .panel:has([data-service='employment']:is(:hover, :focus-visible)) [data-shot='employment'],
+    .panel:has([data-service='ip']:is(:hover, :focus-visible)) [data-shot='ip'],
+    .panel:has([data-service='pdpa']:is(:hover, :focus-visible)) [data-shot='pdpa'],
+    .panel:has([data-service='tax']:is(:hover, :focus-visible)) [data-shot='tax'],
+    .panel:has([data-service='litigation']:is(:hover, :focus-visible)) [data-shot='litigation'],
+    .panel:has([data-service='notarial']:is(:hover, :focus-visible)) [data-shot='notarial'] { clip-path: inset(0); z-index: 1; }
+    .panel:has([data-service]:is(:hover, :focus-visible)) .shot img { transform: none; }
+}
+
+/* ── 3. The sectors */
+.sectors { padding-block: clamp(72px, 9vw, 152px); background: var(--color-paper); }
+.split { display: grid; gap: clamp(28px, 4vw, 48px) clamp(32px, 5vw, 96px); }
+@media (min-width: 1024px) {
+    .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+    .splitHead { position: sticky; top: calc(var(--nav-h) + 40px); }
+}
+.rows { border-top: 1px solid var(--color-gold); }
+.sector { scroll-margin-top: 24px; border-bottom: 1px solid var(--color-rule-strong); }
+.sectorHead { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; padding-block: clamp(12px, 1.5vw, 22px); cursor: pointer; list-style: none; }
+.sectorHead::-webkit-details-marker { display: none; }
+.sectorHead svg { color: var(--color-ink-soft); }
+.sectorName { font-size: clamp(1.375rem, 1rem + 1.5vw, 2.5rem); line-height: 1.16; letter-spacing: -0.02em; font-weight: 400; transition: transform 500ms var(--ease-out); }
+:lang(th) .sectorName, :lang(zh-Hans) .sectorName { font-size: clamp(1.25rem, 1rem + 1.05vw, 2rem); line-height: 1.42; letter-spacing: 0; font-weight: 400; }
+.sectorText { max-width: 58ch; padding-bottom: 26px; font-size: 1.0625rem; line-height: 1.6; color: var(--color-ink-soft); }
+:lang(th) .sectorText { line-height: 1.8; }
+@media (hover: hover) and (pointer: fine) {
+    .sectorHead:hover .sectorName { transform: translateX(clamp(4px, 0.6vw, 10px)); }
+    .sectorHead:hover svg { color: var(--color-ink); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .pan { animation: pan linear both; animation-timeline: --frame; }
+        .rule { animation: draw linear both; animation-timeline: view(); animation-range: cover 4% cover 36%; width: clamp(48px, 8vw, 120px); }
+        .services > li { animation: settle linear both; animation-timeline: view(); animation-range: cover 0% cover 14%; }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; }
+    .shot img, .service:hover .serviceText, .sectorHead:hover .sectorName { transform: none !important; }
+}

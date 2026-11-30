@@ -1,0 +1,48 @@
+/* overflow: clip, not hidden: a hidden section would become the scroller that view() follows, and nothing would move */
+.band { position: relative; isolation: isolate; overflow: clip; background: var(--color-stone); --edge: max(var(--gut), (100vw - max(1280px, min(84vw, 1600px))) / 2); }
+.grid { display: grid; }
+.text { container-type: inline-size; padding-top: clamp(56px, 8vw, 120px); min-width: 0; }
+
+/* each size fits that language's longest line to the column */
+.title { --size: 15.2cqw; font-size: min(var(--size), 16svh); font-weight: 400; line-height: 1.02; letter-spacing: -0.04em; margin-left: -0.04em; }
+:global(:lang(th)) .title { --size: 12.2cqw; font-weight: 400; line-height: 1.36; letter-spacing: -0.01em; margin-left: 0; }
+:global(:lang(zh-Hans)) .title { --size: 19cqw; font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; margin-left: 0; }
+/* a line is its own window: the words rise inside it (the padding leaves room for descenders and Thai marks) */
+.line { display: block; white-space: nowrap; overflow: clip; padding: 0.04em 0.04em 0.2em; margin: -0.04em -0.04em -0.2em; }
+.line > span { display: block; }
+:global(:lang(th)) .line { padding-block: 0.14em 0.1em; margin-block: -0.14em -0.1em; }
+
+.brass { height: 2px; margin-top: clamp(24px, 3vw, 48px); background: var(--color-gold); transform-origin: left; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 14px; font-size: var(--text-lead); color: var(--color-ink-soft); }
+.foot a { color: var(--color-ink); font-size: 1.0625rem; }
+
+/* the portrait's sides are straight cuts, so panel and portrait always share their edges: the screen's on a phone and on the right of a desktop */
+.figure { position: relative; width: min(100% + 2 * var(--gut), 560px); margin: clamp(32px, 8vw, 64px) auto 0; justify-self: center; }
+.panel { position: absolute; inset: 22% 0 0; background: var(--color-brand); transform-origin: bottom; }
+.portrait { position: relative; display: block; width: 100%; height: auto; }
+@media (max-width: 559px) { .figure { margin-inline: calc(var(--gut) * -1); width: auto; justify-self: stretch; } }
+
+@media (min-width: 1024px) {
+    .grid { --w: min(43vw, 80svh, 860px); grid-template-columns: minmax(0, 1fr) calc(var(--w) - var(--edge)); column-gap: clamp(28px, 3.4vw, 72px); align-items: end; min-height: min(100svh - var(--nav-h), 1040px); }
+    .text { padding-block: clamp(56px, 5vw, 96px); align-self: center; }
+    .title { font-size: min(var(--size), 12.8svh); }
+    :global(:lang(th)) .title { font-size: min(var(--size), 11.4svh); }
+    :global(:lang(zh-Hans)) .title { font-size: min(var(--size), 13.6svh); }
+    .figure { width: var(--w); margin: clamp(40px, 4vw, 72px) 0 0; justify-self: start; }
+}
+
+@keyframes rise { from { transform: translateY(112%); } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes panel { from { transform: scaleY(0.62); } }
+@keyframes stand { from { transform: translateY(19%); } }
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .line { view-timeline: --line block; }
+        .line > span { animation: rise cubic-bezier(0.23, 1, 0.32, 1) both; animation-timeline: --line; animation-range: entry 40% cover 34%; }
+        .brass { animation: draw linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+        .figure { view-timeline: --figure block; }
+        .panel { animation: panel linear both; animation-timeline: --figure; animation-range: cover 0% cover 46%; }
+        .portrait { animation: stand linear both; animation-timeline: --figure; animation-range: cover 8% cover 62%; }
+    }
+}
+@media print { .line > span, .brass, .panel, .portrait { animation: none !important; } }

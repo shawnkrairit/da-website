@@ -1,29 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Noto_Sans_SC, Sarabun } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Thai } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import "./globals.css";
 
-// Newsreader: editorial serif for headings (optical sizes). Sarabun: text and Thai.
-const sarabun = Sarabun({
-  variable: "--font-sarabun",
+// One sans family for every language: IBM Plex Sans (Latin) and its Thai companion share
+// proportions. Chinese uses the reader's own system fonts (see :lang(zh-Hans) in globals.css).
+const plex = IBM_Plex_Sans({
+  variable: "--font-plex",
   weight: ["400", "500", "600"],
-  subsets: ["latin", "thai"],
+  subsets: ["latin"],
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  axes: ["opsz"],
-});
-
-const noto_sans_sc = Noto_Sans_SC({
-  variable: "--font-noto-sans-sc",
-  subsets: ["latin"],
+const plexThai = IBM_Plex_Sans_Thai({
+  variable: "--font-plex-thai",
+  weight: ["400", "500", "600"],
+  subsets: ["thai"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
   title: "Dej-Udom & Associates - Thailand Law Firm in Bangkok | Corporate, IP & Immigration Lawyers",
-  description: "Independent Bangkok law firm providing corporate, immigration, intellectual property, tax and dispute resolution legal services for international clients in Thailand.",
+  description: "Dej-Udom & Associates is a law firm established in Bangkok in 1986.",
   icons: {
     icon: [
       { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -52,9 +49,10 @@ export default async function RootLayout({
   return (
     <html
       lang={HTML_LANG[locale] ?? "en"}
-      className={`light ${sarabun.variable} ${newsreader.variable} ${noto_sans_sc.variable} h-full antialiased bg-paper`}
+      data-scroll-behavior="smooth"
+      className={`light ${plex.variable} ${plexThai.variable} h-full antialiased bg-paper`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="relative min-h-full flex flex-col">
         {children}
       </body>
     </html>

@@ -1,43 +1,17 @@
 import type { LocaleKey } from './practices'
+import { GROUPS, SERVICES, servicesInGroup } from './services'
 
-export const DEPARTMENTS: Record<LocaleKey, string[]> = {
-    en: [
-        'Intellectual Property',
-        'Immigration & Work Permits',
-        'Corporate & M&A',
-        'Litigation & Disputes',
-        'Employment & Labour Law',
-        'Data Privacy & PDPA',
-        'Taxation',
-        'Real Estate & Property',
-        'Banking & Finance',
-        'BOI & Investment Promotion',
-        'Other',
-    ],
-    th: [
-        'ทรัพย์สินทางปัญญา',
-        'การตรวจคนเข้าเมืองและใบอนุญาตทำงาน',
-        'กฎหมายบริษัทและการควบรวมกิจการ',
-        'การดำเนินคดีและการระงับข้อพิพาท',
-        'กฎหมายแรงงานและการจ้างงาน',
-        'ความเป็นส่วนตัวของข้อมูลและ PDPA',
-        'ภาษีอากร',
-        'อสังหาริมทรัพย์และทรัพย์สิน',
-        'การธนาคารและการเงิน',
-        'BOI และการส่งเสริมการลงทุน',
-        'อื่นๆ',
-    ],
-    cn: [
-        '知识产权',
-        '移民与工作许可',
-        '公司法与并购',
-        '诉讼与争议解决',
-        '劳动与雇佣法',
-        '数据隐私与 PDPA',
-        '税务',
-        '房地产与不动产',
-        '银行与金融',
-        'BOI 与投资促进',
-        '其他',
-    ],
+const OTHER: Record<LocaleKey, string> = { en: 'Other', th: 'อื่น ๆ', cn: '其他' }
+
+/** A choice in the enquiry form's service list, and its English name for the firm. */
+export type PracticeArea = { label: string; en: string }
+
+/** Options of the enquiry form's practice-area list: the service pages' own titles, then "Other". */
+export function practiceAreas(locale: LocaleKey): PracticeArea[] {
+    return [...GROUPS.flatMap(g => servicesInGroup(g.key)).map(s => s.title), OTHER].map(title => ({ label: title[locale], en: title.en }))
+}
+
+/** The option to preselect for a service's `department` number (see data/services.ts). */
+export function practiceAreaFor(department: number | undefined, locale: LocaleKey): string | undefined {
+    return SERVICES.find(s => s.department === department)?.title[locale]
 }

@@ -1,82 +1,75 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { NEEDS, SERVICES, asLocale } from "@/data/services";
-import { CONTACT, telHref } from "@/data/contact";
+import Wordmark from "@/components/brand/Wordmark";
+import { CONTACT } from "@/data/contact";
+import { PRESCREENS } from "@/data/prescreens";
+import { asLocale } from "@/data/services";
+import { HeroFade, HeroPhoto } from "./HeroIntro";
 
+type L = { en: string; th: string; cn: string };
+/** A retiree searches for "retirement", not "LTR": give the LTR link those words. */
+const QUICK_LABEL: Record<string, L> = {
+    ltr: { en: 'LTR visa: long stay and retirement', th: 'วีซ่า LTR: พำนักระยะยาวและเกษียณ', cn: 'LTR 签证：长期居留与退休' },
+};
+
+/**
+ * Full-screen opening built on the firm's name: the logo at full width, a brass line, one sentence
+ * about the firm and the actions (one on phones, plus direct links to the online enquiries from lg).
+ * On an upright screen the skyline fills the upper part and the logo stands directly under it.
+ * The header hides its own logo until this one has scrolled under it (Header looks for data-hero-mark).
+ */
 async function HeroSection() {
-    const [t, rawLocale] = await Promise.all([getTranslations('Site.hero'), getLocale()]);
+    const [t, rawLocale] = await Promise.all([getTranslations('Site.v3'), getLocale()]);
     const locale = asLocale(rawLocale);
-    const facts = [t('fact_founded'), t('fact_areas'), t('fact_langs'), t('fact_boi')];
+    const name = CONTACT.firmName[locale];
 
     return (
-        <section className="pb-[clamp(48px,6vw,88px)] pt-[clamp(32px,4vw,56px)]">
-            <div className="wrap grid grid-cols-1 items-stretch gap-x-6 gap-y-10 lg:grid-cols-12">
-                <div className="flex flex-col lg:col-span-7 lg:py-6">
-                    <h1 className="max-w-[16ch] text-display">{t('title')}</h1>
-                    <p className="mt-[clamp(20px,2.5vw,32px)] max-w-[50ch] text-[clamp(1.125rem,1.05rem+0.3vw,1.3125rem)] leading-[1.55] text-ink-soft">
-                        {t('lead')}
-                    </p>
-                    <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <section className="on-photo relative -mt-(--nav-h) flex min-h-[100svh] items-end overflow-hidden bg-ink text-white">
+            <HeroPhoto src="/images/v3/hero-bangkok.jpg" alt={t('hero_alt')} />
+            <div aria-hidden className="hero-shade absolute inset-0" />
+
+            <div className="hero-inner wrap relative">
+                <h1 data-hero-mark>
+                    <span className="sr-only">{[name, CONTACT.descriptor[locale]].filter(Boolean).join(locale === 'cn' ? '，' : ', ')}</span>
+                    <Wordmark className="hero-mark" />
+                </h1>
+                <div aria-hidden className="hero-brass mt-[clamp(20px,2.6vw,40px)]" />
+                <div className="mt-[clamp(20px,2.4vw,36px)] grid gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+                    <HeroFade step={3}>
+                        {/* the logo is in Latin letters: a Thai reader gets the firm's Thai name too (the h1 has it for screen readers) */}
+                        {locale === 'th' && <p aria-hidden className="mb-1 whitespace-nowrap text-[clamp(1.1875rem,1rem+0.8vw,1.625rem)] font-medium leading-[1.4]">{name}</p>}
+                        <p className="hero-claim">{t('hero_title')}</p>
+                        <p className="mt-3 max-w-[52ch] text-[clamp(1.0625rem,1rem+0.3vw,1.25rem)] leading-[1.5] text-white/85 [text-wrap:balance] [:lang(zh-Hans)_&]:break-keep">{t('hero_sub')}</p>
+                    </HeroFade>
+                    <HeroFade step={4} className="flex flex-wrap items-center gap-3 max-sm:flex-col max-sm:items-stretch max-sm:gap-1">
                         <Link
                             href="/contact#enquire"
-                            className="inline-flex min-h-12 items-center rounded-sm bg-brand px-6 font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-hover active:scale-[0.97]"
+                            className="inline-flex min-h-13 items-center justify-center rounded-sm bg-white px-7 font-medium text-brand transition-[background-color,scale] duration-150 hover:bg-tint active:scale-[0.97]"
                         >
-                            {t('cta')}
+                            {t('cta_enquire')}
                         </Link>
-                        <a href={telHref} className="inline-flex min-h-11 items-center font-medium tabular-nums underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">
-                            {CONTACT.phone}
-                        </a>
-                    </div>
-
-                    {/* need finder: plain-language starting points that lead straight to the right service */}
-                    <div className="mt-[clamp(28px,3vw,40px)] rounded-sm bg-tint p-5 sm:p-6">
-                        <h2 className="font-sans text-[1.0625rem] font-medium tracking-normal">{t('finder')}</h2>
-                        <ul className="mt-4 flex flex-wrap gap-2">
-                            {NEEDS.map(n => {
-                                const s = SERVICES.find(x => x.key === n.service)!
-                                return (
-                                    <li key={n.service}>
-                                        <Link
-                                            href={`/expertise/${s.slug}`}
-                                            className="inline-flex min-h-11 items-center rounded-sm border border-rule-strong bg-paper px-4 text-[0.9375rem] font-medium transition-[border-color,background-color,color,scale] duration-150 hover:border-brand hover:bg-brand hover:text-white active:scale-[0.97]"
-                                        >
-                                            {n.label[locale]}
-                                        </Link>
-                                    </li>
-                                )
-                            })}
-                            <li>
-                                <Link href="/expertise" className="group inline-flex min-h-11 items-center gap-1.5 px-2 text-[0.9375rem] font-medium underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">
-                                    {t('finder_more')}
-                                    <ArrowRight size={16} strokeWidth={1.75} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
+                        <Link
+                            href="/about"
+                            className="inline-flex min-h-12 items-center font-medium text-white underline decoration-white/50 decoration-1 underline-offset-[6px] transition-[background-color,border-color,scale] duration-150 max-sm:self-start sm:min-h-13 sm:rounded-sm sm:border sm:border-white/60 sm:px-7 sm:no-underline sm:hover:border-white sm:hover:bg-white/10 sm:active:scale-[0.97]"
+                        >
+                            {t('cta_about')}
+                        </Link>
+                    </HeroFade>
                 </div>
-
-                <div className="relative min-h-[320px] overflow-hidden rounded-sm lg:col-span-5 lg:min-h-0">
-                    <Image
-                        src="/images/laptop-notes.jpg"
-                        alt="Two people reviewing handwritten notes beside a laptop"
-                        fill
-                        priority
-                        sizes="(min-width: 1024px) 40vw, 100vw"
-                        className="object-cover object-[70%_center]"
-                    />
-                </div>
+                <HeroFade step={5} className="max-lg:hidden">
+                    <nav aria-label={t('quick')} className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.9375rem]">
+                        <span className="text-white/75">{t('quick')}</span>
+                        {PRESCREENS.map(p => (
+                            <Link key={p.key} href={`/prescreen/${p.slug}`} className="inline-flex min-h-9 items-center text-white/90 underline decoration-white/40 underline-offset-[5px] transition-colors duration-150 hover:text-white hover:decoration-white">
+                                {QUICK_LABEL[p.key]?.[locale] ?? p.short[locale]}
+                            </Link>
+                        ))}
+                        <Link href="/start" className="inline-flex min-h-9 items-center text-white underline decoration-gold underline-offset-[5px] transition-colors duration-150 hover:decoration-white">
+                            {t('quick_find')}
+                        </Link>
+                    </nav>
+                </HeroFade>
             </div>
-
-            <ul className="wrap mt-[clamp(28px,3.5vw,48px)] grid grid-cols-1 gap-x-6 border-t border-rule pt-5 text-[0.9375rem] text-ink-soft sm:grid-cols-2 lg:grid-cols-4">
-                {facts.map(f => (
-                    <li key={f} className="flex items-center gap-3 py-1.5">
-                        <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-gold" />
-                        {f}
-                    </li>
-                ))}
-            </ul>
         </section>
     );
 }

@@ -1,0 +1,789 @@
+{
+  "privacy-policy": {
+    "en": {
+      "title": "Privacy Policy",
+      "owner": "Dej-Udom & Associates",
+      "updated": "Last updated: April 2026",
+      "description": "How Dej-Udom & Associates collects, uses, and safeguards your personal information under the PDPA.",
+      "sections": [
+        {
+          "heading": "1. Introduction",
+          "blocks": [
+            {
+              "p": "Dej-Udom & Associates (\"the Firm\", \"we\", \"us\", or \"our\") is committed to protecting the privacy of individuals who visit our website and interact with our services. This Privacy Policy explains how we collect, use, and safeguard your personal information in accordance with the Personal Data Protection Act B.E. 2562 (PDPA) and applicable international standards."
+            }
+          ]
+        },
+        {
+          "heading": "2. Information We Collect",
+          "blocks": [
+            {
+              "label": "Information you provide directly:",
+              "ul": [
+                "Information you provide directly through our contact and careers forms, including but not limited to personal identifiers, contact details, and any documents or messages you choose to submit."
+              ]
+            },
+            {
+              "label": "Information collected automatically:",
+              "ul": [
+                "IP address and approximate geographic location",
+                "Browser type and User Agent string",
+                "Pages visited, time spent, and referring URLs",
+                "Device type and operating system"
+              ]
+            },
+            {
+              "label": "Analytics and tracking:",
+              "ul": [
+                "We use third-party analytics and visitor behaviour tools to understand how users interact with our website. These tools may collect anonymised or aggregated data including page views, clicks, scrolls, session duration, and interaction patterns. Some tools may also use cookies or tracking technologies, including tracking pixels, in connection with this analysis or to support our communications and promotional activities."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "3. How We Use Your Information",
+          "blocks": [
+            {
+              "p": "We use the information we collect to:"
+            },
+            {
+              "ul": [
+                "Respond to your enquiries and provide legal services",
+                "Process career applications and assess candidate suitability",
+                "Improve our website performance and user experience",
+                "Maintain security and prevent fraudulent or abusive submissions",
+                "Comply with our legal and regulatory obligations"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "4. Legal Basis for Processing",
+          "blocks": [
+            {
+              "p": "We process your personal data on the following bases:"
+            },
+            {
+              "ul": [
+                "Consent – where you have voluntarily submitted information through our forms",
+                "Legitimate interests – for website security, fraud prevention, and analytics",
+                "Legal obligation – where required by Thai law or regulatory authority"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "5. Form Submissions and Security",
+          "blocks": [
+            {
+              "p": "All form submissions on this website, including contact and career applications, are protected by an automated bot detection system to prevent abuse. For security and audit purposes, we collect the submitting party's IP address and User Agent at the time of submission. This data is retained for a limited period and is not used for marketing purposes."
+            }
+          ]
+        },
+        {
+          "heading": "6. CV and Application Data",
+          "blocks": [
+            {
+              "p": "CVs, resumes, and cover letters submitted through our Careers page are received by our recruitment team and used solely for the purpose of evaluating your application. Personal data contained in your application is retained for as long as the Firm determines is reasonably necessary for legitimate recruitment and human resources purposes, or as required to fulfil our obligations under applicable Thai law and regulations, including the PDPA. When personal data is no longer required for these purposes, it will be disposed of securely in accordance with our internal data management procedures."
+            }
+          ]
+        },
+        {
+          "heading": "7. Cookies",
+          "blocks": [
+            {
+              "p": "Our website uses cookies to support analytics and site functionality. You may disable cookies through your browser settings, though some features of the site may not function correctly as a result. We do not use cookies for advertising or third-party tracking beyond the analytics tools described above."
+            }
+          ]
+        },
+        {
+          "heading": "8. Third-Party Services",
+          "blocks": [
+            {
+              "p": "We use the following third-party services which may process your data under their own privacy policies:"
+            },
+            {
+              "ul": [
+                "Website analytics providers – to measure traffic, visitor behaviour, and site performance",
+                "Session recording and behaviour analysis tools – to analyse how visitors navigate and interact with the site",
+                "Advertising and marketing platforms – which may use cookies or tracking pixels in connection with promotional activities",
+                "Security and infrastructure providers – for website protection, performance, and hosting"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "9. Data Retention",
+          "blocks": [
+            {
+              "p": "This data is retained for as long as necessary for the purposes described, or as required under applicable Thai law, and is not used for marketing purposes."
+            }
+          ]
+        },
+        {
+          "heading": "10. Your Rights",
+          "blocks": [
+            {
+              "p": "Under the PDPA, you have the right to:"
+            },
+            {
+              "ul": [
+                "Access the personal data we hold about you",
+                "Request correction of inaccurate data",
+                "Request deletion of your data where no legal obligation requires retention",
+                "Withdraw consent at any time where processing is based on consent",
+                "Lodge a complaint with the Personal Data Protection Committee"
+              ]
+            }
+          ]
+        }
+      ],
+      "contactLabels": {
+        "email": "Email",
+        "phone": "Phone"
+      }
+    },
+    "th": {
+      "title": "นโยบายความเป็นส่วนตัว",
+      "owner": "บริษัท เดชอุดม แอนด์ แอสโซซิเอทส์ จำกัด",
+      "updated": "ปรับปรุงล่าสุด: เมษายน 2569",
+      "description": "วิธีที่เดชอุดม แอนด์ แอสโซซิเอทส์ เก็บรวบรวม ใช้ และปกป้องข้อมูลส่วนบุคคลของท่านภายใต้ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล",
+      "sections": [
+        {
+          "heading": "1. บทนำ",
+          "blocks": [
+            {
+              "p": "บริษัท เดชอุดม แอนด์ แอสโซซิเอทส์ จำกัด (\"สำนักงาน\") มุ่งมั่นในการคุ้มครองความเป็นส่วนตัวของบุคคลที่เข้าชมเว็บไซต์และติดต่อใช้บริการของเรา นโยบายความเป็นส่วนตัวฉบับนี้อธิบายถึงวิธีการเก็บรวบรวม ใช้ และปกป้องข้อมูลส่วนบุคคลของท่าน ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 และมาตรฐานสากลที่เกี่ยวข้อง"
+            }
+          ]
+        },
+        {
+          "heading": "2. ข้อมูลที่เราเก็บรวบรวม",
+          "blocks": [
+            {
+              "label": "ข้อมูลที่ท่านให้โดยตรง:",
+              "ul": [
+                "ข้อมูลที่ท่านให้โดยตรงผ่านแบบฟอร์มติดต่อและแบบฟอร์มสมัครงานของเรา ซึ่งรวมถึงแต่ไม่จำกัดเพียงข้อมูลระบุตัวตน ข้อมูลติดต่อ และเอกสารหรือข้อความใดๆ ที่ท่านเลือกส่งมา"
+              ]
+            },
+            {
+              "label": "ข้อมูลที่เก็บรวบรวมโดยอัตโนมัติ:",
+              "ul": [
+                "หมายเลข IP และตำแหน่งที่ตั้งโดยประมาณ",
+                "ประเภทเบราว์เซอร์และข้อมูล User Agent",
+                "หน้าเว็บที่เข้าชม ระยะเวลา และที่มาของการเข้าถึง",
+                "ประเภทอุปกรณ์และระบบปฏิบัติการ"
+              ]
+            },
+            {
+              "label": "การวิเคราะห์และติดตาม:",
+              "ul": [
+                "เราใช้เครื่องมือวิเคราะห์และติดตามพฤติกรรมผู้เข้าชมจากบุคคลที่สามเพื่อทำความเข้าใจการใช้งานเว็บไซต์ของผู้ใช้ เครื่องมือเหล่านี้อาจเก็บข้อมูลในรูปแบบนิรนามหรือรวมกลุ่ม รวมถึงการดูหน้าเว็บ การคลิก การเลื่อนหน้า ระยะเวลาการเข้าชม และรูปแบบการโต้ตอบ บางเครื่องมืออาจใช้คุกกี้หรือเทคโนโลยีติดตาม รวมถึงพิกเซลติดตาม เพื่อสนับสนุนการวิเคราะห์ดังกล่าวหรือกิจกรรมการสื่อสารและส่งเสริมการตลาดของเรา"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "3. วัตถุประสงค์ในการใช้ข้อมูล",
+          "blocks": [
+            {
+              "p": "เราใช้ข้อมูลที่เก็บรวบรวมเพื่อ:"
+            },
+            {
+              "ul": [
+                "ตอบสนองต่อคำถามและให้บริการทางกฎหมาย",
+                "พิจารณาใบสมัครงานและประเมินความเหมาะสมของผู้สมัคร",
+                "ปรับปรุงประสิทธิภาพและประสบการณ์การใช้งานเว็บไซต์",
+                "รักษาความปลอดภัยและป้องกันการส่งข้อมูลที่เป็นการฉ้อโกงหรือละเมิด",
+                "ปฏิบัติตามภาระผูกพันทางกฎหมายและข้อบังคับที่เกี่ยวข้อง"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "4. ฐานทางกฎหมายในการประมวลผลข้อมูล",
+          "blocks": [
+            {
+              "p": "เราประมวลผลข้อมูลส่วนบุคคลของท่านบนฐานดังต่อไปนี้:"
+            },
+            {
+              "ul": [
+                "ความยินยอม — เมื่อท่านได้ส่งข้อมูลผ่านแบบฟอร์มของเราโดยสมัครใจ",
+                "ประโยชน์อันชอบด้วยกฎหมาย — เพื่อความปลอดภัยของเว็บไซต์ การป้องกันการฉ้อโกง และการวิเคราะห์ข้อมูล",
+                "ภาระผูกพันทางกฎหมาย — เมื่อกฎหมายไทยหรือหน่วยงานกำกับดูแลกำหนดให้ต้องดำเนินการ"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "5. การส่งแบบฟอร์มและความปลอดภัย",
+          "blocks": [
+            {
+              "p": "เพื่อวัตถุประสงค์ด้านความปลอดภัยและการตรวจสอบ เราเก็บบันทึกข้อมูลทางเทคนิคบางประการในขณะที่มีการส่งแบบฟอร์ม ข้อมูลดังกล่าวจะถูกเก็บรักษาไว้เป็นระยะเวลาจำกัดและจะไม่ถูกนำไปใช้เพื่อวัตถุประสงค์ทางการตลาด"
+            }
+          ]
+        },
+        {
+          "heading": "6. ข้อมูลประวัติและใบสมัครงาน",
+          "blocks": [
+            {
+              "p": "ประวัติย่อและจดหมายแนะนำตัวที่ส่งผ่านหน้าสมัครงานของเราจะได้รับโดยทีมสรรหาบุคลากรและใช้เพื่อวัตถุประสงค์ในการประเมินใบสมัครของท่านเท่านั้น ข้อมูลส่วนบุคคลในใบสมัครของท่านจะถูกเก็บรักษาไว้ตราบเท่าที่สำนักงานพิจารณาว่ามีความจำเป็นอย่างสมเหตุสมผลเพื่อวัตถุประสงค์ด้านการสรรหาบุคลากรและการบริหารทรัพยากรบุคคลอันชอบด้วยกฎหมาย หรือตามที่จำเป็นเพื่อปฏิบัติตามภาระผูกพันภายใต้กฎหมายและข้อบังคับไทยที่บังคับใช้ รวมถึงพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล (PDPA) เมื่อข้อมูลส่วนบุคคลไม่มีความจำเป็นเพื่อวัตถุประสงค์ดังกล่าวอีกต่อไป จะได้รับการจัดการอย่างปลอดภัยตามกระบวนการจัดการข้อมูลภายในของสำนักงาน"
+            }
+          ]
+        },
+        {
+          "heading": "7. คุกกี้",
+          "blocks": [
+            {
+              "p": "เว็บไซต์ของเราใช้คุกกี้เพื่อสนับสนุนการวิเคราะห์และการทำงานของเว็บไซต์ ท่านสามารถปิดใช้งานคุกกี้ผ่านการตั้งค่าเบราว์เซอร์ของท่าน อย่างไรก็ตาม คุณสมบัติบางอย่างของเว็บไซต์อาจไม่ทำงานอย่างถูกต้อง เราไม่ใช้คุกกี้เพื่อการโฆษณาหรือการติดตามจากบุคคลที่สามนอกเหนือจากเครื่องมือวิเคราะห์ที่ระบุไว้ข้างต้น"
+            }
+          ]
+        },
+        {
+          "heading": "8. บริการของบุคคลที่สาม",
+          "blocks": [
+            {
+              "p": "เราใช้บริการของบุคคลที่สามต่อไปนี้ ซึ่งอาจประมวลผลข้อมูลของท่านภายใต้นโยบายความเป็นส่วนตัวของตนเอง:"
+            },
+            {
+              "ul": [
+                "ผู้ให้บริการวิเคราะห์เว็บไซต์ – เพื่อวัดการเข้าชม พฤติกรรมผู้เข้าชม และประสิทธิภาพของเว็บไซต์",
+                "เครื่องมือบันทึกเซสชันและวิเคราะห์พฤติกรรม – เพื่อวิเคราะห์วิธีที่ผู้เข้าชมนำทางและโต้ตอบกับเว็บไซต์",
+                "แพลตฟอร์มโฆษณาและการตลาด – ซึ่งอาจใช้คุกกี้หรือพิกเซลติดตามในการดำเนินกิจกรรมส่งเสริมการตลาด",
+                "ผู้ให้บริการด้านความปลอดภัยและโครงสร้างพื้นฐาน – เพื่อการคุ้มครอง ประสิทธิภาพ และการโฮสต์เว็บไซต์"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "9. ระยะเวลาการเก็บรักษาข้อมูล",
+          "blocks": [
+            {
+              "p": "ข้อมูลดังกล่าวจะถูกเก็บรักษาไว้ตราบเท่าที่จำเป็นเพื่อวัตถุประสงค์ที่ระบุไว้ หรือตามที่กฎหมายไทยกำหนด และจะไม่ถูกนำไปใช้เพื่อวัตถุประสงค์ทางการตลาด"
+            }
+          ]
+        },
+        {
+          "heading": "10. สิทธิของท่าน",
+          "blocks": [
+            {
+              "p": "ภายใต้พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล ท่านมีสิทธิ์:"
+            },
+            {
+              "ul": [
+                "เข้าถึงข้อมูลส่วนบุคคลที่เราเก็บรักษาเกี่ยวกับท่าน",
+                "ขอแก้ไขข้อมูลที่ไม่ถูกต้อง",
+                "ขอลบข้อมูลของท่านในกรณีที่ไม่มีภาระผูกพันทางกฎหมายที่กำหนดให้ต้องเก็บรักษา",
+                "ถอนความยินยอมได้ทุกเมื่อในกรณีที่การประมวลผลอาศัยความยินยอมเป็นฐาน",
+                "ร้องเรียนต่อคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล"
+              ]
+            }
+          ]
+        }
+      ],
+      "contactLabels": {
+        "email": "อีเมล",
+        "phone": "โทรศัพท์"
+      }
+    },
+    "cn": {
+      "title": "隐私政策",
+      "owner": "Dej-Udom & Associates",
+      "updated": "最后更新：2026年4月",
+      "description": "Dej-Udom & Associates 如何依据 PDPA 收集、使用及保护您的个人信息。",
+      "sections": [
+        {
+          "heading": "1. 简介",
+          "blocks": [
+            {
+              "p": "Dej-Udom & Associates（\"本律所\"、\"我们\"或\"我方\"）致力于保护访问我们网站及使用我们服务的个人隐私。本隐私政策阐明我们如何依据泰国《个人数据保护法》（PDPA，B.E. 2562）及适用的国际标准，收集、使用和保护您的个人信息。"
+            }
+          ]
+        },
+        {
+          "heading": "2. 我们收集的信息",
+          "blocks": [
+            {
+              "label": "您直接提供的信息：",
+              "ul": [
+                "您通过我们的联系及招聘表单直接提供的信息，包括但不限于个人身份信息、联系方式，以及您选择提交的任何文件或留言。"
+              ]
+            },
+            {
+              "label": "自动收集的信息：",
+              "ul": [
+                "IP地址及大致地理位置",
+                "浏览器类型及User Agent字符串",
+                "访问页面、停留时长及来源URL",
+                "设备类型及操作系统"
+              ]
+            },
+            {
+              "label": "分析与追踪：",
+              "ul": [
+                "我们使用第三方分析及访客行为追踪工具，以了解用户与本网站的互动方式。这些工具可能收集匿名化或汇总数据，包括页面浏览量、点击、滚动、会话时长及互动模式。部分工具还可能使用Cookie或追踪技术（包括追踪像素），用于支持上述分析或我们的沟通及推广活动。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "3. 我们如何使用您的信息",
+          "blocks": [
+            {
+              "p": "我们将所收集的信息用于以下目的："
+            },
+            {
+              "ul": [
+                "回应您的咨询并提供法律服务",
+                "处理求职申请并评估候选人适合性",
+                "提升网站性能及用户体验",
+                "维护安全并防止欺诈或滥用行为",
+                "履行法律及监管义务"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "4. 处理数据的法律依据",
+          "blocks": [
+            {
+              "p": "我们依据以下法律基础处理您的个人数据："
+            },
+            {
+              "ul": [
+                "同意 — 您通过我们的表单自愿提交信息",
+                "合法利益 — 用于网站安全、欺诈防范及数据分析",
+                "法律义务 — 泰国法律或监管机构要求的情形"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "5. 表单提交与安全",
+          "blocks": [
+            {
+              "p": "本网站所有表单提交（包括联系及求职申请）均受自动机器人检测系统保护，以防止滥用行为。出于安全与审计目的，我们在提交时收集提交方的IP地址及User Agent信息。此类数据仅保留有限期限，不用于营销目的。"
+            }
+          ]
+        },
+        {
+          "heading": "6. 简历及申请数据",
+          "blocks": [
+            {
+              "p": "通过我们招聘页面提交的简历、履历及求职信由招聘团队接收，仅用于评估您的申请。您申请材料中所含的个人数据，将在本律所认为合理必要的期限内予以保留，以用于合法的招聘及人力资源管理目的，或为履行适用泰国法律法规（包括PDPA）所规定的义务而保留。当个人数据不再为上述目的所需时，将依照本律所内部数据管理规程予以安全处置。"
+            }
+          ]
+        },
+        {
+          "heading": "7. Cookie",
+          "blocks": [
+            {
+              "p": "我们的网站使用Cookie以支持分析功能及网站运作。您可通过浏览器设置禁用Cookie，但部分网站功能可能因此无法正常使用。我们不将Cookie用于广告目的或上述分析工具以外的第三方追踪。"
+            }
+          ]
+        },
+        {
+          "heading": "8. 第三方服务",
+          "blocks": [
+            {
+              "p": "我们使用以下第三方服务，这些服务可能依其自身隐私政策处理您的数据："
+            },
+            {
+              "ul": [
+                "网站分析服务商 — 用于衡量流量、访客行为及网站性能",
+                "会话录制与行为分析工具 — 用于分析访客在网站上的浏览及互动方式",
+                "广告与营销平台 — 可能使用Cookie或追踪像素开展推广活动",
+                "安全及基础设施服务商 — 用于网站保护、性能优化及托管"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "9. 数据保留",
+          "blocks": [
+            {
+              "p": "相关数据将保留至本政策所述目的所需期限，或依适用泰国法律要求的期限，且不用于营销目的。"
+            }
+          ]
+        },
+        {
+          "heading": "10. 您的权利",
+          "blocks": [
+            {
+              "p": "根据PDPA，您有权："
+            },
+            {
+              "ul": [
+                "访问我们持有的关于您的个人数据",
+                "要求更正不准确的数据",
+                "在无法律义务要求保留的情况下，要求删除您的数据",
+                "在处理基于同意的情形下，随时撤回同意",
+                "向个人数据保护委员会提出投诉"
+              ]
+            }
+          ]
+        }
+      ],
+      "contactLabels": {
+        "email": "电子邮件",
+        "phone": "电话"
+      }
+    }
+  },
+  "terms-of-use": {
+    "en": {
+      "title": "Terms of Use",
+      "owner": "Dej-Udom & Associates",
+      "updated": "Last updated: April 2026",
+      "description": "Terms and conditions governing your use of the Dej-Udom & Associates website, contact form, and careers application.",
+      "sections": [
+        {
+          "heading": "1. Acceptance of Terms",
+          "blocks": [
+            {
+              "p": "By accessing or using the Dej-Udom & Associates website (\"the Site\"), you agree to be bound by these Terms of Use. If you do not agree, please discontinue use of the Site immediately. These terms apply to all visitors, users, and anyone who interacts with the Site."
+            }
+          ]
+        },
+        {
+          "heading": "2. Nature of the Site",
+          "blocks": [
+            {
+              "p": "This Site is operated by Dej-Udom & Associates (\"the Firm\") as an informational and contact resource. The content published here is for general information purposes only and does not constitute legal advice. No attorney-client relationship is formed by visiting this Site or submitting an enquiry through our contact form."
+            }
+          ]
+        },
+        {
+          "heading": "3. Contact Form",
+          "blocks": [
+            {
+              "p": "Our Site provides a contact form for individuals and organisations to submit general enquiries. By submitting the form, you acknowledge and agree that:"
+            },
+            {
+              "ul": [
+                "The information you submit will be reviewed by our team and used solely to respond to your enquiry.",
+                "Submission of the form does not create an attorney-client relationship or any legal obligation on the part of the Firm.",
+                "All form submissions are protected by an automated bot detection system. Your IP address and browser User Agent are logged at the time of submission for security and anti-abuse purposes.",
+                "You must not submit false, misleading, or malicious content through the form.",
+                "We reserve the right to disregard or decline to respond to any enquiry at our discretion."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "4. Careers Application",
+          "blocks": [
+            {
+              "p": "Our Site includes a careers section where candidates may submit job applications. By submitting an application, you acknowledge and agree that:"
+            },
+            {
+              "ul": [
+                "Any CV, resume, cover letter, or personal information you submit will be used solely for evaluating your suitability for the position applied for.",
+                "Submission of an application does not guarantee an interview, offer, or any further communication.",
+                "Application data is handled in accordance with our Privacy Policy and the Personal Data Protection Act B.E. 2562 (PDPA).",
+                "You confirm that all information submitted is accurate and truthful to the best of your knowledge.",
+                "Application data is retained for as long as the Firm determines is reasonably necessary for recruitment and human resources purposes, or as required under applicable Thai law and regulations. When no longer required for these purposes, such data will be disposed of securely in accordance with our internal data management procedures."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "5. Intellectual Property",
+          "blocks": [
+            {
+              "p": "All content on this Site, including text, images, logos, and layout, is the property of Dej-Udom & Associates or its licensors and is protected under applicable intellectual property laws. You may not reproduce, distribute, or use any content from this Site without prior written permission from the Firm."
+            }
+          ]
+        },
+        {
+          "heading": "6. Disclaimers",
+          "blocks": [
+            {
+              "p": "The Firm makes no warranties, express or implied, regarding the accuracy, completeness, or fitness for purpose of any content on this Site. The Site is provided on an \"as is\" basis. We do not warrant that the Site will be uninterrupted, error-free, or free from harmful components."
+            }
+          ]
+        },
+        {
+          "heading": "7. Limitation of Liability",
+          "blocks": [
+            {
+              "p": "To the fullest extent permitted by applicable law, Dej-Udom & Associates shall not be liable for any indirect, incidental, or consequential damages arising from your use of, or inability to use, this Site or any content herein."
+            }
+          ]
+        },
+        {
+          "heading": "8. Third-Party Links",
+          "blocks": [
+            {
+              "p": "This Site may contain links to third-party websites. These links are provided for convenience only. The Firm does not endorse, control, or accept responsibility for the content or practices of any linked third-party site."
+            }
+          ]
+        },
+        {
+          "heading": "9. Governing Law",
+          "blocks": [
+            {
+              "p": "These Terms of Use are governed by and construed in accordance with the laws of the Kingdom of Thailand. Any disputes arising under or in connection with these terms shall be subject to the exclusive jurisdiction of the Thai courts."
+            }
+          ]
+        },
+        {
+          "heading": "10. Changes to These Terms",
+          "blocks": [
+            {
+              "p": "We reserve the right to amend these Terms of Use at any time. Changes will take effect upon posting to this page. Continued use of the Site following any changes constitutes your acceptance of the revised terms."
+            }
+          ]
+        },
+        {
+          "heading": "11. Contact",
+          "blocks": [
+            {
+              "p": "If you have any questions about these Terms of Use, please contact us at:"
+            }
+          ]
+        }
+      ],
+      "contactLabels": {
+        "email": "Email",
+        "phone": "Phone"
+      }
+    },
+    "th": {
+      "title": "ข้อกำหนดการใช้งาน",
+      "owner": "บริษัท เดชอุดม แอนด์ แอสโซซิเอทส์ จำกัด",
+      "updated": "ปรับปรุงล่าสุด: เมษายน 2569",
+      "description": "ข้อกำหนดและเงื่อนไขในการใช้งานเว็บไซต์ แบบฟอร์มติดต่อ และการสมัครงานของเดชอุดม แอนด์ แอสโซซิเอทส์",
+      "sections": [
+        {
+          "heading": "1. การยอมรับข้อกำหนด",
+          "blocks": [
+            {
+              "p": "การเข้าถึงหรือใช้งานเว็บไซต์ของบริษัท เดชอุดม แอนด์ แอสโซซิเอทส์ จำกัด (\"เว็บไซต์\") ถือว่าท่านยอมรับและตกลงผูกพันตามข้อกำหนดการใช้งานฉบับนี้ หากท่านไม่ยอมรับข้อกำหนดเหล่านี้ โปรดหยุดใช้งานเว็บไซต์ทันที ข้อกำหนดนี้มีผลบังคับใช้กับผู้เยี่ยมชม ผู้ใช้ และบุคคลทุกคนที่มีปฏิสัมพันธ์กับเว็บไซต์"
+            }
+          ]
+        },
+        {
+          "heading": "2. ลักษณะของเว็บไซต์",
+          "blocks": [
+            {
+              "p": "เว็บไซต์นี้ดำเนินการโดยบริษัท เดชอุดม แอนด์ แอสโซซิเอทส์ จำกัด (\"สำนักงาน\") เพื่อเป็นแหล่งข้อมูลและช่องทางการติดต่อ เนื้อหาที่เผยแพร่บนเว็บไซต์มีไว้เพื่อวัตถุประสงค์ด้านข้อมูลทั่วไปเท่านั้น และไม่ถือเป็นคำปรึกษาทางกฎหมาย การเข้าชมเว็บไซต์หรือการส่งคำถามผ่านแบบฟอร์มติดต่อไม่ก่อให้เกิดความสัมพันธ์ทนายความ-ลูกความแต่อย่างใด"
+            }
+          ]
+        },
+        {
+          "heading": "3. แบบฟอร์มติดต่อ",
+          "blocks": [
+            {
+              "p": "เว็บไซต์ของเรามีแบบฟอร์มติดต่อสำหรับบุคคลและองค์กรในการส่งคำถามทั่วไป เมื่อท่านส่งแบบฟอร์ม ท่านรับทราบและยินยอมว่า:"
+            },
+            {
+              "ul": [
+                "ข้อมูลที่ท่านส่งมาจะได้รับการพิจารณาโดยทีมงานของเราและใช้เพื่อตอบสนองต่อคำถามของท่านเท่านั้น",
+                "การส่งแบบฟอร์มไม่ก่อให้เกิดความสัมพันธ์ทนายความ-ลูกความหรือภาระผูกพันทางกฎหมายใดๆ แก่สำนักงาน",
+                "การส่งแบบฟอร์มทั้งหมดได้รับการปกป้องโดยระบบตรวจจับบอทอัตโนมัติ ระบบจะบันทึกหมายเลข IP และข้อมูล User Agent ของเบราว์เซอร์ในขณะส่งข้อมูลเพื่อวัตถุประสงค์ด้านความปลอดภัยและป้องกันการละเมิด",
+                "ท่านต้องไม่ส่งเนื้อหาที่เป็นเท็จ เข้าใจผิด หรือเป็นอันตรายผ่านแบบฟอร์ม",
+                "สำนักงานขอสงวนสิทธิ์ในการละเว้นหรือปฏิเสธการตอบสนองต่อคำถามใดๆ ตามดุลยพินิจของสำนักงาน"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "4. การสมัครงาน",
+          "blocks": [
+            {
+              "p": "เว็บไซต์ของเรามีส่วนสมัครงานสำหรับผู้สมัครที่ต้องการยื่นใบสมัคร เมื่อท่านส่งใบสมัคร ท่านรับทราบและยินยอมว่า:"
+            },
+            {
+              "ul": [
+                "ประวัติย่อ จดหมายแนะนำตัว หรือข้อมูลส่วนบุคคลใดๆ ที่ท่านส่งมาจะใช้เพื่อประเมินความเหมาะสมของท่านสำหรับตำแหน่งที่สมัครเท่านั้น",
+                "การส่งใบสมัครไม่รับประกันการสัมภาษณ์ ข้อเสนองาน หรือการติดต่อสื่อสารใดๆ เพิ่มเติม",
+                "ข้อมูลใบสมัครได้รับการจัดการตามนโยบายความเป็นส่วนตัวของเราและพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+                "ท่านยืนยันว่าข้อมูลทั้งหมดที่ส่งมาเป็นความจริงและถูกต้องตามที่ท่านทราบ",
+                "ข้อมูลใบสมัครจะถูกเก็บรักษาไว้ตราบเท่าที่สำนักงานพิจารณาว่ามีความจำเป็นอย่างสมเหตุสมผลเพื่อวัตถุประสงค์ด้านการสรรหาบุคลากรและการบริหารทรัพยากรบุคคล หรือตามที่กฎหมายและข้อบังคับไทยที่บังคับใช้กำหนด เมื่อข้อมูลไม่มีความจำเป็นเพื่อวัตถุประสงค์ดังกล่าวอีกต่อไป จะได้รับการจัดการอย่างปลอดภัยตามกระบวนการจัดการข้อมูลภายในของสำนักงาน"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "5. ทรัพย์สินทางปัญญา",
+          "blocks": [
+            {
+              "p": "เนื้อหาทั้งหมดบนเว็บไซต์นี้ รวมถึงข้อความ รูปภาพ โลโก้ และการออกแบบ เป็นทรัพย์สินของบริษัท เดชอุดม แอนด์ แอสโซซิเอทส์ จำกัด หรือผู้ให้ใช้สิทธิ์ และได้รับการคุ้มครองภายใต้กฎหมายทรัพย์สินทางปัญญาที่บังคับใช้ ท่านไม่สามารถทำซ้ำ เผยแพร่ หรือนำเนื้อหาใดๆ จากเว็บไซต์นี้ไปใช้โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษรจากสำนักงานก่อน"
+            }
+          ]
+        },
+        {
+          "heading": "6. การปฏิเสธความรับผิดชอบ",
+          "blocks": [
+            {
+              "p": "สำนักงานไม่รับประกันใดๆ ทั้งโดยชัดแจ้งหรือโดยนัย เกี่ยวกับความถูกต้อง ความครบถ้วน หรือความเหมาะสมของเนื้อหาบนเว็บไซต์นี้ เว็บไซต์ให้บริการในสภาพ \"ตามที่เป็นอยู่\" เราไม่รับประกันว่าเว็บไซต์จะไม่หยุดชะงัก ปราศจากข้อผิดพลาด หรือปราศจากส่วนประกอบที่เป็นอันตราย"
+            }
+          ]
+        },
+        {
+          "heading": "7. การจำกัดความรับผิด",
+          "blocks": [
+            {
+              "p": "ในขอบเขตสูงสุดที่กฎหมายที่บังคับใช้อนุญาต บริษัท เดชอุดม แอนด์ แอสโซซิเอทส์ จำกัด จะไม่รับผิดต่อความเสียหายทางอ้อม ความเสียหายที่เกิดขึ้นโดยบังเอิญ หรือความเสียหายที่เป็นผลสืบเนื่อง อันเกิดจากการใช้หรือไม่สามารถใช้งานเว็บไซต์หรือเนื้อหาใดๆ บนเว็บไซต์นี้"
+            }
+          ]
+        },
+        {
+          "heading": "8. ลิงก์ของบุคคลที่สาม",
+          "blocks": [
+            {
+              "p": "เว็บไซต์นี้อาจมีลิงก์ไปยังเว็บไซต์ของบุคคลที่สาม ลิงก์เหล่านี้ให้ไว้เพื่อความสะดวกเท่านั้น สำนักงานไม่ได้รับรอง ควบคุม หรือรับผิดชอบต่อเนื้อหาหรือแนวปฏิบัติของเว็บไซต์บุคคลที่สามที่เชื่อมโยงใดๆ"
+            }
+          ]
+        },
+        {
+          "heading": "9. กฎหมายที่ใช้บังคับ",
+          "blocks": [
+            {
+              "p": "ข้อกำหนดการใช้งานนี้อยู่ภายใต้บังคับและตีความตามกฎหมายแห่งราชอาณาจักรไทย ข้อพิพาทใดๆ ที่เกิดขึ้นภายใต้หรือเกี่ยวข้องกับข้อกำหนดเหล่านี้จะอยู่ภายใต้เขตอำนาจศาลแต่เพียงผู้เดียวของศาลไทย"
+            }
+          ]
+        },
+        {
+          "heading": "10. การเปลี่ยนแปลงข้อกำหนด",
+          "blocks": [
+            {
+              "p": "สำนักงานขอสงวนสิทธิ์ในการแก้ไขข้อกำหนดการใช้งานนี้ได้ตลอดเวลา การเปลี่ยนแปลงจะมีผลบังคับใช้เมื่อเผยแพร่บนหน้านี้ การใช้งานเว็บไซต์ต่อไปหลังจากมีการเปลี่ยนแปลงใดๆ ถือว่าท่านยอมรับข้อกำหนดที่แก้ไขแล้ว"
+            }
+          ]
+        },
+        {
+          "heading": "11. ติดต่อเรา",
+          "blocks": [
+            {
+              "p": "หากท่านมีคำถามเกี่ยวกับข้อกำหนดการใช้งานนี้ โปรดติดต่อเราที่:"
+            }
+          ]
+        }
+      ],
+      "contactLabels": {
+        "email": "อีเมล",
+        "phone": "โทรศัพท์"
+      }
+    },
+    "cn": {
+      "title": "使用条款",
+      "owner": "Dej-Udom & Associates",
+      "updated": "最后更新：2026年4月",
+      "description": "适用于 Dej-Udom & Associates 网站、联系表单及招聘申请的使用条款与条件。",
+      "sections": [
+        {
+          "heading": "1. 接受条款",
+          "blocks": [
+            {
+              "p": "访问或使用 Dej-Udom & Associates 网站（\"本网站\"），即表示您同意受本使用条款的约束。如您不同意，请立即停止使用本网站。本条款适用于所有访客、用户及与本网站互动的任何人。"
+            }
+          ]
+        },
+        {
+          "heading": "2. 网站性质",
+          "blocks": [
+            {
+              "p": "本网站由 Dej-Udom & Associates（\"本律所\"）作为信息及联系资源运营。本网站所发布的内容仅供一般信息参考之用，不构成法律意见。访问本网站或通过联系表单提交咨询，不形成律师-委托人关系。"
+            }
+          ]
+        },
+        {
+          "heading": "3. 联系表单",
+          "blocks": [
+            {
+              "p": "本网站提供联系表单，供个人及机构提交一般咨询。提交表单即表示您确认并同意："
+            },
+            {
+              "ul": [
+                "您提交的信息将由我们的团队审阅，仅用于回应您的咨询。",
+                "提交表单不构成律师-委托人关系，也不对本律所产生任何法律义务。",
+                "所有表单提交均受自动机器人检测系统保护。提交时，系统将记录您的 IP 地址及浏览器 User Agent，用于安全和防滥用目的。",
+                "您不得通过表单提交虚假、误导性或恶意内容。",
+                "本律所保留自行决定忽略或拒绝回应任何咨询的权利。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "4. 招聘申请",
+          "blocks": [
+            {
+              "p": "本网站设有招聘专区，供应聘者提交求职申请。提交申请即表示您确认并同意："
+            },
+            {
+              "ul": [
+                "您提交的任何简历、求职信或个人信息，仅用于评估您是否适合所申请职位。",
+                "提交申请不保证获得面试机会、录用通知或任何进一步的沟通。",
+                "申请数据的处理符合我们的隐私政策及泰国《个人数据保护法》（PDPA，B.E. 2562）。",
+                "您确认所提交的全部信息真实、准确。",
+                "申请数据将在本律所认为合理必要的期限内予以保留，以用于招聘及人力资源管理目的，或为遵守适用泰国法律法规之要求而保留。当数据不再为上述目的所需时，将依照本律所内部数据管理规程予以安全处置。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "5. 知识产权",
+          "blocks": [
+            {
+              "p": "本网站的所有内容，包括文字、图片、标志及页面设计，均为 Dej-Udom & Associates 或其许可方的财产，受适用知识产权法律保护。未经本律所事先书面许可，您不得复制、传播或使用本网站的任何内容。"
+            }
+          ]
+        },
+        {
+          "heading": "6. 免责声明",
+          "blocks": [
+            {
+              "p": "本律所不就本网站任何内容的准确性、完整性或适用性作出任何明示或暗示的保证。本网站以\"现状\"提供。我们不保证本网站不会中断、无错误或不含有害组件。"
+            }
+          ]
+        },
+        {
+          "heading": "7. 责任限制",
+          "blocks": [
+            {
+              "p": "在适用法律允许的最大范围内，Dej-Udom & Associates 对因您使用或无法使用本网站或其任何内容而引起的任何间接、附带或后果性损害，不承担任何责任。"
+            }
+          ]
+        },
+        {
+          "heading": "8. 第三方链接",
+          "blocks": [
+            {
+              "p": "本网站可能包含第三方网站链接，仅为方便起见提供。本律所不认可、控制或对任何所链接第三方网站的内容或做法承担责任。"
+            }
+          ]
+        },
+        {
+          "heading": "9. 适用法律",
+          "blocks": [
+            {
+              "p": "本使用条款受泰王国法律管辖并依其解释。因本条款引起或与之相关的任何争议，应提交泰国法院专属管辖。"
+            }
+          ]
+        },
+        {
+          "heading": "10. 条款变更",
+          "blocks": [
+            {
+              "p": "本律所保留随时修改本使用条款的权利。修改将于发布至本页面后立即生效。在任何变更后继续使用本网站，即表示您接受修订后的条款。"
+            }
+          ]
+        },
+        {
+          "heading": "11. 联系我们",
+          "blocks": [
+            {
+              "p": "如您对本使用条款有任何疑问，请通过以下方式联系我们："
+            }
+          ]
+        }
+      ],
+      "contactLabels": {
+        "email": "电子邮件",
+        "phone": "电话"
+      }
+    }
+  }
+}

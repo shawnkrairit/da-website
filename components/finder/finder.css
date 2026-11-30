@@ -1,0 +1,38 @@
+/* Service finder (/start). Steps change through React view transitions; reduced motion is handled in globals.css. */
+
+.finder-q { font-size: clamp(2.125rem, 1.1rem + 5vw, 4.25rem); outline: none; }
+:lang(th) .finder-q { font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem); }
+/* a Thai service name fills its line before it wraps: balancing splits compound words */
+:lang(th) .finder-name { font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem); text-wrap: wrap; }
+:lang(zh-Hans) .finder-q { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem); }
+
+/* the photo of an answer fades in over the step's own photo while the answer is hovered or focused */
+.finder-layer { opacity: 0; transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1) 140ms; }
+.finder-layer[data-layer="base"] { opacity: 1; transition: none; }
+.finder:has([data-photo="0"]:focus-visible) [data-layer="0"],
+.finder:has([data-photo="1"]:focus-visible) [data-layer="1"],
+.finder:has([data-photo="2"]:focus-visible) [data-layer="2"],
+.finder:has([data-photo="3"]:focus-visible) [data-layer="3"] { opacity: 1; z-index: 1; transition-delay: 0s; }
+@media (hover: hover) and (pointer: fine) {
+  .finder:not([data-still]):has([data-photo="0"]:hover) [data-layer="0"],
+  .finder:not([data-still]):has([data-photo="1"]:hover) [data-layer="1"],
+  .finder:not([data-still]):has([data-photo="2"]:hover) [data-layer="2"],
+  .finder:not([data-still]):has([data-photo="3"]:hover) [data-layer="3"] { opacity: 1; z-index: 1; transition-delay: 0s; }
+}
+
+/* between steps: the old question leaves quickly, the new one slides in from the side it came from */
+@keyframes finder-out { to { opacity: 0; transform: translateX(var(--finder-x, 0)); } }
+@keyframes finder-in { from { opacity: 0; transform: translateX(var(--finder-x, 0)); } }
+::view-transition-old(.finder-next), ::view-transition-old(.finder-back), ::view-transition-old(.finder-fade) { animation: 110ms cubic-bezier(0.23, 1, 0.32, 1) both finder-out; }
+::view-transition-new(.finder-next), ::view-transition-new(.finder-back), ::view-transition-new(.finder-fade) { animation: 200ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both finder-in; }
+::view-transition-old(.finder-next) { --finder-x: -16px; }
+::view-transition-new(.finder-next) { --finder-x: 32px; }
+::view-transition-old(.finder-back) { --finder-x: 16px; }
+::view-transition-new(.finder-back) { --finder-x: -32px; }
+
+/* the chosen answer travels up to its line above the next question */
+::view-transition-group(.finder-answer) { animation-duration: 280ms; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); z-index: 2; }
+::view-transition-old(.finder-answer), ::view-transition-new(.finder-answer) { height: 100%; width: auto; animation-duration: 160ms; }
+
+::view-transition-group(.finder-photo) { animation: none; }
+::view-transition-old(.finder-photo), ::view-transition-new(.finder-photo) { animation-duration: 260ms; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
