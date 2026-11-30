@@ -1,20 +1,19 @@
-import type { Metadata } from "next";
-import { Noto_Sans_SC, Sarabun, Tinos } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Newsreader, Noto_Sans_SC, Sarabun } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import "./globals.css";
 
-// Brand Identity Guide: Times New Roman for English, Sarabun for Thai.
-// Tinos is the metric-compatible web fallback where Times New Roman is not installed.
+// Newsreader: editorial serif for headings (optical sizes). Sarabun: text and Thai.
 const sarabun = Sarabun({
   variable: "--font-sarabun",
   weight: ["400", "500", "600"],
   subsets: ["latin", "thai"],
 });
 
-const tinos = Tinos({
-  variable: "--font-tinos",
-  weight: "400",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+  axes: ["opsz"],
 });
 
 const noto_sans_sc = Noto_Sans_SC({
@@ -38,6 +37,9 @@ export const metadata: Metadata = {
   },
 };
 
+// viewport-fit=cover makes env(safe-area-inset-*) real on iPhones (used by the phone action bar)
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+
 const HTML_LANG: Record<string, string> = { en: "en", th: "th", cn: "zh-Hans" };
 
 export default async function RootLayout({
@@ -50,7 +52,7 @@ export default async function RootLayout({
   return (
     <html
       lang={HTML_LANG[locale] ?? "en"}
-      className={`light ${sarabun.variable} ${tinos.variable} ${noto_sans_sc.variable} h-full antialiased bg-paper`}
+      className={`light ${sarabun.variable} ${newsreader.variable} ${noto_sans_sc.variable} h-full antialiased bg-paper`}
     >
       <body className="min-h-full flex flex-col">
         {children}

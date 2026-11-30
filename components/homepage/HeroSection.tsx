@@ -1,74 +1,82 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
-
-const HEADLINE: Record<string, [string, string]> = {
-    en: ['Legal expertise', 'with a commercial edge'],
-    th: ['ความเชี่ยวชาญทางกฎหมาย', 'ที่ตอบโจทย์ธุรกิจ'],
-    cn: ['专业法律服务', '兼具商业洞察'],
-};
+import { Link } from "@/i18n/navigation";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { NEEDS, SERVICES, asLocale } from "@/data/services";
+import { CONTACT, telHref } from "@/data/contact";
 
 async function HeroSection() {
-    const [t, locale] = await Promise.all([
-        getTranslations('HomePage.heroSection'),
-        getLocale(),
-    ]);
-    const [line1, line2] = HEADLINE[locale] ?? HEADLINE.en;
-
-    const facts: [string, string][] = [
-        ['40', t('yearsOfPractice')],
-        ['80%+', t('multinational')],
-        ['11', t('asean_countries')],
-        ['20+', t('licensed_attorneys')],
-    ];
+    const [t, rawLocale] = await Promise.all([getTranslations('Site.hero'), getLocale()]);
+    const locale = asLocale(rawLocale);
+    const facts = [t('fact_founded'), t('fact_areas'), t('fact_langs'), t('fact_boi')];
 
     return (
-        <section className="relative overflow-hidden pb-[clamp(56px,7vw,104px)] pt-[clamp(56px,9vw,136px)]">
-            <div className="wrap relative">
-                {/* the brand guide's overlapping-circles mark */}
-                <svg
-                    aria-hidden
-                    viewBox="0 0 312 172"
-                    fill="none"
-                    stroke="currentColor"
-                    className="pointer-events-none absolute top-1/2 hidden h-auto w-[clamp(420px,44vw,720px)] -translate-y-[58%] text-brand opacity-90 lg:block"
-                    style={{ right: 'calc(-1 * var(--gut) - 150px)' }}
-                >
-                    <circle cx="86" cy="86" r="85" vectorEffect="non-scaling-stroke" strokeWidth="1.25" />
-                    <circle cx="226" cy="86" r="85" vectorEffect="non-scaling-stroke" strokeWidth="1.25" />
-                </svg>
+        <section className="pb-[clamp(48px,6vw,88px)] pt-[clamp(32px,4vw,56px)]">
+            <div className="wrap grid grid-cols-1 items-stretch gap-x-6 gap-y-10 lg:grid-cols-12">
+                <div className="flex flex-col lg:col-span-7 lg:py-6">
+                    <h1 className="max-w-[16ch] text-display">{t('title')}</h1>
+                    <p className="mt-[clamp(20px,2.5vw,32px)] max-w-[50ch] text-[clamp(1.125rem,1.05rem+0.3vw,1.3125rem)] leading-[1.55] text-ink-soft">
+                        {t('lead')}
+                    </p>
+                    <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <Link
+                            href="/contact#enquire"
+                            className="inline-flex min-h-12 items-center rounded-sm bg-brand px-6 font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-hover active:scale-[0.97]"
+                        >
+                            {t('cta')}
+                        </Link>
+                        <a href={telHref} className="inline-flex min-h-11 items-center font-medium tabular-nums underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">
+                            {CONTACT.phone}
+                        </a>
+                    </div>
 
-                <h1 className="relative max-w-[20ch] text-[clamp(2.5rem,1.1rem+5.4vw,5.25rem)]">
-                    {line1}<br />{line2}
-                </h1>
-
-                <p className="relative mt-[clamp(24px,3vw,40px)] max-w-[52ch] text-[clamp(1.125rem,1.05rem+0.3vw,1.25rem)] leading-[1.55] text-ink-soft">
-                    {t('description')}
-                </p>
-
-                <div className="relative mt-[clamp(28px,3vw,40px)] flex flex-wrap items-center gap-x-7 gap-y-3">
-                    <Link
-                        href="#practices"
-                        className="inline-flex min-h-12 items-center rounded-sm bg-brand px-6.5 font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.97]"
-                    >
-                        {t('explore_button')}
-                    </Link>
-                    <Link
-                        href="#contact"
-                        className="inline-flex min-h-11 items-center font-medium underline decoration-rule-strong decoration-1 underline-offset-[5px] transition-colors duration-150 hover:decoration-current"
-                    >
-                        {t('getintouch_button')}
-                    </Link>
+                    {/* need finder: plain-language starting points that lead straight to the right service */}
+                    <div className="mt-[clamp(28px,3vw,40px)] rounded-sm bg-tint p-5 sm:p-6">
+                        <h2 className="font-sans text-[1.0625rem] font-medium tracking-normal">{t('finder')}</h2>
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                            {NEEDS.map(n => {
+                                const s = SERVICES.find(x => x.key === n.service)!
+                                return (
+                                    <li key={n.service}>
+                                        <Link
+                                            href={`/expertise/${s.slug}`}
+                                            className="inline-flex min-h-11 items-center rounded-sm border border-rule-strong bg-paper px-4 text-[0.9375rem] font-medium transition-[border-color,background-color,color,scale] duration-150 hover:border-brand hover:bg-brand hover:text-white active:scale-[0.97]"
+                                        >
+                                            {n.label[locale]}
+                                        </Link>
+                                    </li>
+                                )
+                            })}
+                            <li>
+                                <Link href="/expertise" className="group inline-flex min-h-11 items-center gap-1.5 px-2 text-[0.9375rem] font-medium underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">
+                                    {t('finder_more')}
+                                    <ArrowRight size={16} strokeWidth={1.75} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                                </Link>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
-                <ul className="relative mt-[clamp(48px,7vw,96px)] flex flex-wrap gap-x-10 gap-y-1.5 border-t border-rule pt-5 text-[0.9375rem] text-ink-soft">
-                    <li className="font-medium text-ink">{t('eyebrow')}</li>
-                    {facts.map(([figure, label]) => (
-                        <li key={label}>
-                            <span className="font-medium tabular-nums text-ink">{figure}</span> {label}
-                        </li>
-                    ))}
-                </ul>
+                <div className="relative min-h-[320px] overflow-hidden rounded-sm lg:col-span-5 lg:min-h-0">
+                    <Image
+                        src="/images/laptop-notes.jpg"
+                        alt="Two people reviewing handwritten notes beside a laptop"
+                        fill
+                        priority
+                        sizes="(min-width: 1024px) 40vw, 100vw"
+                        className="object-cover object-[70%_center]"
+                    />
+                </div>
             </div>
+
+            <ul className="wrap mt-[clamp(28px,3.5vw,48px)] grid grid-cols-1 gap-x-6 border-t border-rule pt-5 text-[0.9375rem] text-ink-soft sm:grid-cols-2 lg:grid-cols-4">
+                {facts.map(f => (
+                    <li key={f} className="flex items-center gap-3 py-1.5">
+                        <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-gold" />
+                        {f}
+                    </li>
+                ))}
+            </ul>
         </section>
     );
 }

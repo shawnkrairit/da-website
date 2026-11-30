@@ -14,15 +14,15 @@ function SectionHeader({ title, description, as: Heading = 'h2' }: Props) {
             <Heading
                 className={
                     Heading === 'h1'
-                        ? 'text-[clamp(2.5rem,1.1rem+5.4vw,5.25rem)]'
-                        : 'text-[clamp(1.875rem,1.35rem+1.9vw,3rem)]'
+                        ? 'text-display'
+                        : 'text-h2'
                 }
             >
                 {title}
             </Heading>
 
             {description && (
-                <p className="max-w-[46ch] text-ink-soft [.on-dark_&]:text-on-dark-soft">
+                <p className="max-w-[40ch] text-lead text-ink-soft [.on-dark_&]:text-on-dark-soft">
                     {description}
                 </p>
             )}

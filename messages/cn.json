@@ -27,7 +27,7 @@
             "workingLang": "工作语言",
             "workingLang_content": "各类文件申报与提交均精通泰语及英语。",
             "boi": "泰投委 (BOI) 认证代理机构",
-            "boi_content" : "获授权可直接向泰国投资促进委员会提交长期居留 (LTR) 签证申请。"
+            "boi_content": "获授权可直接向泰国投资促进委员会提交长期居留 (LTR) 签证申请。"
         },
         "whatWeDoSection": {
             "eyebrow": "专业领域",
@@ -114,11 +114,129 @@
         "submit": "发送咨询",
         "submitting": "发送中…",
         "success": "您的咨询已发送，我们将尽快与您联系。",
-        "error": "出现错误，请重试或直接发送电子邮件联系我们。"
+        "error": "出现错误，请重试或直接发送电子邮件联系我们。",
+        "err_name": "请输入您的姓名。",
+        "err_email": "请输入有效的电子邮件地址。",
+        "err_area": "请选择业务领域。",
+        "err_message": "请用至少 10 个字符简述您的事项。",
+        "verify_first": "请等待上方的安全验证完成后再次发送。"
     },
     "NotFound": {
         "title": "页面未找到",
         "description": "您正在寻找的页面不存在或已被移动。",
         "back": "返回首页"
+    },
+    "Site": {
+        "skip": "跳至正文",
+        "menu_open": "打开菜单",
+        "menu_close": "关闭菜单",
+        "nav": {
+            "expertise": "专业领域",
+            "insights": "法律洞察",
+            "about": "关于我们",
+            "careers": "加入我们",
+            "contact": "联系我们",
+            "all_services": "全部服务",
+            "label": "主导航"
+        },
+        "hero": {
+            "title": "为国际企业提供泰国法律服务",
+            "lead": "由合伙人主导的曼谷律师事务所，为跨国企业及外国投资者提供知识产权、移民、公司法、诉讼及税务方面的法律服务。",
+            "finder": "常见咨询事项",
+            "finder_more": "查看全部服务",
+            "fact_founded": "1986 年创立于曼谷",
+            "fact_areas": "10 个业务领域",
+            "fact_langs": "英语、泰语及中文",
+            "fact_boi": "经 BOI 认证可办理 LTR 签证",
+            "cta": "开始咨询"
+        },
+        "explore": {
+            "title": "按情况划分的服务",
+            "lead": "选择与您情况最接近的类别，查看相应服务。",
+            "view": "查看该服务",
+            "includes": "包括"
+        },
+        "process": {
+            "title": "从咨询到正式委托",
+            "lead": "您联系我们之后的步骤。",
+            "s1_t": "您联系我们",
+            "s1_d": "通过表单、电话或电子邮件联系我们。简要说明及相关期限即可。",
+            "s2_t": "我们进行审阅",
+            "s2_d": "相关业务领域的律师会阅读您的咨询，并回复后续步骤及所需资料。",
+            "s3_t": "确定范围与费用",
+            "s3_d": "工作开始前，您将以书面形式收到工作范围、时间安排及收费方式。",
+            "s4_t": "我们办理您的事务",
+            "s4_d": "您的律师准备并提交所需文件，并以英语、泰语或中文向您通报进展。",
+            "cta": "开始咨询"
+        },
+        "proof": {
+            "title": "专业协会会员与 BOI 认证",
+            "lead": "我们的大部分工作服务于来自海外、进入泰国的企业和个人。",
+            "memberships": "会员资格",
+            "boi": "经 BOI 认证的代理机构，可直接向 BOI 提交 LTR 签证申请。"
+        },
+        "sectors": {
+            "title": "服务行业",
+            "lead": "我们在各行业中处理的监管机构、许可及合同事务。"
+        },
+        "insights": {
+            "title": "最新洞察",
+            "lead": "由我们律师撰写的泰国法律指南。",
+            "all": "全部文章",
+            "read": "阅读全文",
+            "filter_all": "全部主题",
+            "brief": "摘要",
+            "related": "更多文章",
+            "english_only": "本文仅提供英文版本。",
+            "back": "全部文章",
+            "author_role": "创始人兼管理合伙人",
+            "showing": "显示 {count} 篇文章"
+        },
+        "faq": {
+            "title": "常见问题"
+        },
+        "contact": {
+            "title": "发送咨询",
+            "lead": "相关业务领域的律师会阅读每一份咨询，并回复后续步骤。",
+            "call": "电话",
+            "email": "电子邮件",
+            "visit": "地址",
+            "maps": "在 Google 地图中打开",
+            "page_title": "联系我们",
+            "page_lead": "我们的办公室位于曼谷拉玛四世路 Charn Issara Tower I。欢迎致电、发送电子邮件或填写下方表单。",
+            "office": "办公室",
+            "hours_note": "来访前请先致电预约。",
+            "next": "后续步骤"
+        },
+        "service": {
+            "home": "首页",
+            "expertise": "专业领域",
+            "overview": "概述",
+            "handles": "服务内容",
+            "faqs": "客户常见问题",
+            "related": "相关服务",
+            "discuss": "开始咨询",
+            "enquire": "咨询此项服务",
+            "enquire_lead": "简要说明您的需求。表单已预选此项服务。",
+            "on_this_page": "本页内容",
+            "talk": "与律师交谈"
+        },
+        "expertise": {
+            "title": "我们的服务",
+            "lead": "10 个业务领域及公证认证服务，按您所处的情况分组。每个页面列出服务内容并解答常见问题。"
+        },
+        "mobile": {
+            "call": "电话",
+            "email": "邮件",
+            "enquire": "咨询"
+        },
+        "footer": {
+            "services": "服务",
+            "firm": "事务所",
+            "contact": "联系"
+        },
+        "breadcrumb": "导航路径",
+        "language": "语言",
+        "menu_label": "网站菜单"
     }
 }

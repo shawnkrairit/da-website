@@ -28,7 +28,7 @@
             "workingLang": "Working Languages",
             "workingLang_content": "Thai and English fluency across every filing and submission.",
             "boi": "BOI Certified Agency",
-            "boi_content" : "Authorised to submit LTR Visa applications directly to BOI."
+            "boi_content": "Authorised to submit LTR Visa applications directly to BOI."
         },
         "whatWeDoSection": {
             "eyebrow": "Expertise",
@@ -115,11 +115,129 @@
         "submit": "Send Enquiry",
         "submitting": "Sending…",
         "success": "Your enquiry has been sent. We will be in touch shortly.",
-        "error": "Something went wrong. Please try again or email us directly."
+        "error": "Something went wrong. Please try again or email us directly.",
+        "err_name": "Please enter your name.",
+        "err_email": "Please enter a valid email address.",
+        "err_area": "Please choose a practice area.",
+        "err_message": "Please describe your matter in at least 10 characters.",
+        "verify_first": "Please wait for the security check above to finish, then send again."
     },
     "NotFound": {
         "title": "Page Not Found",
         "description": "The page you are looking for doesn't exist or has been moved.",
         "back": "Back to Home"
+    },
+    "Site": {
+        "skip": "Skip to content",
+        "menu_open": "Open menu",
+        "menu_close": "Close menu",
+        "nav": {
+            "expertise": "Expertise",
+            "insights": "Insights",
+            "about": "About",
+            "careers": "Careers",
+            "contact": "Contact us",
+            "all_services": "All services",
+            "label": "Main"
+        },
+        "hero": {
+            "title": "Thai law for international business",
+            "lead": "A partner-led Bangkok law firm advising multinational companies and foreign investors on intellectual property, immigration, corporate law, litigation and tax.",
+            "finder": "Frequent enquiries",
+            "finder_more": "See all services",
+            "fact_founded": "Founded in Bangkok, 1986",
+            "fact_areas": "10 practice areas",
+            "fact_langs": "English, Thai and Chinese",
+            "fact_boi": "BOI-certified for LTR visa applications",
+            "cta": "Start an enquiry"
+        },
+        "explore": {
+            "title": "Services by situation",
+            "lead": "Choose the situation closest to yours to see the services that fit.",
+            "view": "View this service",
+            "includes": "Includes"
+        },
+        "process": {
+            "title": "From enquiry to engagement",
+            "lead": "What happens after you get in touch.",
+            "s1_t": "You get in touch",
+            "s1_d": "Use the enquiry form, call or email. A short description and any deadlines are enough to start.",
+            "s2_t": "We review it",
+            "s2_d": "A lawyer from the relevant practice reads your enquiry and replies with the next steps and what we need from you.",
+            "s3_t": "We agree scope and fees",
+            "s3_d": "Before any work begins you receive the scope, the timeline and the fee basis in writing.",
+            "s4_t": "We handle the matter",
+            "s4_d": "Your lawyer prepares and files what is needed and keeps you updated in English, Thai or Chinese.",
+            "cta": "Start an enquiry"
+        },
+        "proof": {
+            "title": "Memberships and BOI certification",
+            "lead": "Most of our work is for companies and people coming to Thailand from abroad.",
+            "memberships": "Memberships",
+            "boi": "BOI-certified agency, authorised to submit LTR visa applications directly to the BOI."
+        },
+        "sectors": {
+            "title": "Sectors we serve",
+            "lead": "The regulators, licences and contracts we deal with in each industry."
+        },
+        "insights": {
+            "title": "Latest insights",
+            "lead": "Guides to Thai law, written by our lawyers.",
+            "all": "All insights",
+            "read": "Read the article",
+            "filter_all": "All topics",
+            "brief": "In brief",
+            "related": "More insights",
+            "english_only": "This article is available in English.",
+            "back": "All insights",
+            "author_role": "Founder & Managing Partner",
+            "showing": "{count, plural, one {# article} other {# articles}} shown"
+        },
+        "faq": {
+            "title": "Frequently asked questions"
+        },
+        "contact": {
+            "title": "Send an enquiry",
+            "lead": "A lawyer from the relevant practice reads every enquiry and replies with the next steps.",
+            "call": "Call",
+            "email": "Email",
+            "visit": "Visit",
+            "maps": "Open in Google Maps",
+            "page_title": "Contact us",
+            "page_lead": "Our office is in Charn Issara Tower I on Rama IV Road, Bangkok. Call, email or send the form below.",
+            "office": "Office",
+            "hours_note": "Please call ahead before visiting.",
+            "next": "What happens next"
+        },
+        "service": {
+            "home": "Home",
+            "expertise": "Expertise",
+            "overview": "Overview",
+            "handles": "What we handle",
+            "faqs": "Questions clients ask",
+            "related": "Related services",
+            "discuss": "Start an enquiry",
+            "enquire": "Enquire about this service",
+            "enquire_lead": "Tell us briefly what you need. The form is set to this service.",
+            "on_this_page": "On this page",
+            "talk": "Talk to a lawyer"
+        },
+        "expertise": {
+            "title": "Our services",
+            "lead": "Ten practice areas plus notarial services, grouped by the situation you are in. Every page lists what we handle and answers common questions."
+        },
+        "mobile": {
+            "call": "Call",
+            "email": "Email",
+            "enquire": "Enquire"
+        },
+        "footer": {
+            "services": "Services",
+            "firm": "The firm",
+            "contact": "Contact"
+        },
+        "breadcrumb": "Breadcrumb",
+        "language": "Language",
+        "menu_label": "Site menu"
     }
 }

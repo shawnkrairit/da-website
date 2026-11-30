@@ -1,6 +1,6 @@
 'use client';
 
-import {Locale, useLocale} from 'next-intl';
+import {Locale, useLocale, useTranslations} from 'next-intl';
 import {useRouter, usePathname} from '@/i18n/navigation';
 
 const LOCALES: { code: Locale; label: string; lang: string }[] = [
@@ -11,11 +11,12 @@ const LOCALES: { code: Locale; label: string; lang: string }[] = [
 
 function LocaleSwitcher() {
     const locale = useLocale();
+    const t = useTranslations('Site');
     const router = useRouter();
     const pathname = usePathname();
 
     return (
-        <div role="group" aria-label="Language" className="flex items-center gap-0.5">
+        <div role="group" aria-label={t('language')} className="flex items-center gap-0.5">
             {LOCALES.map(({ code, label, lang }) => (
                 <button
                     key={code}
