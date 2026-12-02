@@ -1,7 +1,7 @@
 {
   "privacy-policy": {
     "en": {
-      "title": "Privacy Policy",
+      "title": "Privacy policy",
       "owner": "Dej-Udom & Associates",
       "updated": "Last updated: April 2026",
       "description": "How Dej-Udom & Associates collects, uses, and safeguards your personal information under the PDPA.",
@@ -15,7 +15,7 @@
           ]
         },
         {
-          "heading": "2. Information We Collect",
+          "heading": "2. Information we collect",
           "blocks": [
             {
               "label": "Information you provide directly:",
@@ -41,7 +41,7 @@
           ]
         },
         {
-          "heading": "3. How We Use Your Information",
+          "heading": "3. How we use your information",
           "blocks": [
             {
               "p": "We use the information we collect to:"
@@ -58,7 +58,7 @@
           ]
         },
         {
-          "heading": "4. Legal Basis for Processing",
+          "heading": "4. Legal basis for processing",
           "blocks": [
             {
               "p": "We process your personal data on the following bases:"
@@ -73,7 +73,7 @@
           ]
         },
         {
-          "heading": "5. Form Submissions and Security",
+          "heading": "5. Form submissions and security",
           "blocks": [
             {
               "p": "All form submissions on this website, including contact and career applications, are protected by an automated bot detection system to prevent abuse. For security and audit purposes, we collect the submitting party's IP address and User Agent at the time of submission. This data is retained for a limited period and is not used for marketing purposes."
@@ -81,7 +81,7 @@
           ]
         },
         {
-          "heading": "6. CV and Application Data",
+          "heading": "6. CV and application data",
           "blocks": [
             {
               "p": "CVs, resumes, and cover letters submitted through our Careers page are received by our recruitment team and used solely for the purpose of evaluating your application. Personal data contained in your application is retained for as long as the Firm determines is reasonably necessary for legitimate recruitment and human resources purposes, or as required to fulfil our obligations under applicable Thai law and regulations, including the PDPA. When personal data is no longer required for these purposes, it will be disposed of securely in accordance with our internal data management procedures."
@@ -97,7 +97,7 @@
           ]
         },
         {
-          "heading": "8. Third-Party Services",
+          "heading": "8. Third-party services",
           "blocks": [
             {
               "p": "We use the following third-party services which may process your data under their own privacy policies:"
@@ -113,7 +113,7 @@
           ]
         },
         {
-          "heading": "9. Data Retention",
+          "heading": "9. Data retention",
           "blocks": [
             {
               "p": "This data is retained for as long as necessary for the purposes described, or as required under applicable Thai law, and is not used for marketing purposes."
@@ -121,7 +121,7 @@
           ]
         },
         {
-          "heading": "10. Your Rights",
+          "heading": "10. Your rights",
           "blocks": [
             {
               "p": "Under the PDPA, you have the right to:"
@@ -432,13 +432,13 @@
   },
   "terms-of-use": {
     "en": {
-      "title": "Terms of Use",
+      "title": "Terms of use",
       "owner": "Dej-Udom & Associates",
       "updated": "Last updated: April 2026",
       "description": "Terms and conditions governing your use of the Dej-Udom & Associates website, contact form, and careers application.",
       "sections": [
         {
-          "heading": "1. Acceptance of Terms",
+          "heading": "1. Acceptance of terms",
           "blocks": [
             {
               "p": "By accessing or using the Dej-Udom & Associates website (\"the Site\"), you agree to be bound by these Terms of Use. If you do not agree, please discontinue use of the Site immediately. These terms apply to all visitors, users, and anyone who interacts with the Site."
@@ -446,7 +446,7 @@
           ]
         },
         {
-          "heading": "2. Nature of the Site",
+          "heading": "2. Nature of the site",
           "blocks": [
             {
               "p": "This Site is operated by Dej-Udom & Associates (\"the Firm\") as an informational and contact resource. The content published here is for general information purposes only and does not constitute legal advice. No attorney-client relationship is formed by visiting this Site or submitting an enquiry through our contact form."
@@ -454,7 +454,7 @@
           ]
         },
         {
-          "heading": "3. Contact Form",
+          "heading": "3. Contact form",
           "blocks": [
             {
               "p": "Our Site provides a contact form for individuals and organisations to submit general enquiries. By submitting the form, you acknowledge and agree that:"
@@ -471,7 +471,7 @@
           ]
         },
         {
-          "heading": "4. Careers Application",
+          "heading": "4. Careers application",
           "blocks": [
             {
               "p": "Our Site includes a careers section where candidates may submit job applications. By submitting an application, you acknowledge and agree that:"
@@ -488,7 +488,7 @@
           ]
         },
         {
-          "heading": "5. Intellectual Property",
+          "heading": "5. Intellectual property",
           "blocks": [
             {
               "p": "All content on this Site, including text, images, logos, and layout, is the property of Dej-Udom & Associates or its licensors and is protected under applicable intellectual property laws. You may not reproduce, distribute, or use any content from this Site without prior written permission from the Firm."
@@ -504,7 +504,7 @@
           ]
         },
         {
-          "heading": "7. Limitation of Liability",
+          "heading": "7. Limitation of liability",
           "blocks": [
             {
               "p": "To the fullest extent permitted by applicable law, Dej-Udom & Associates shall not be liable for any indirect, incidental, or consequential damages arising from your use of, or inability to use, this Site or any content herein."
@@ -512,7 +512,7 @@
           ]
         },
         {
-          "heading": "8. Third-Party Links",
+          "heading": "8. Third-party links",
           "blocks": [
             {
               "p": "This Site may contain links to third-party websites. These links are provided for convenience only. The Firm does not endorse, control, or accept responsibility for the content or practices of any linked third-party site."
@@ -520,7 +520,7 @@
           ]
         },
         {
-          "heading": "9. Governing Law",
+          "heading": "9. Governing law",
           "blocks": [
             {
               "p": "These Terms of Use are governed by and construed in accordance with the laws of the Kingdom of Thailand. Any disputes arising under or in connection with these terms shall be subject to the exclusive jurisdiction of the Thai courts."
@@ -528,7 +528,7 @@
           ]
         },
         {
-          "heading": "10. Changes to These Terms",
+          "heading": "10. Changes to these terms",
           "blocks": [
             {
               "p": "We reserve the right to amend these Terms of Use at any time. Changes will take effect upon posting to this page. Continued use of the Site following any changes constitutes your acceptance of the revised terms."

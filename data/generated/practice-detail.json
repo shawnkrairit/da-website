@@ -1,30 +1,30 @@
 {
  "ip": {
-  "title": "Intellectual Property",
+  "title": "Intellectual property",
   "overview": "Dej-Udom & Associates' intellectual property practice covers both prosecution and enforcement. Our IP division handles trademark applications and prosecutes infringement actions through the Central Intellectual Property and International Trade Court (IP&IT Court).\n\nThe Department of Intellectual Property (DIP), under the Ministry of Commerce, administers Thailand's trademark, patent and copyright laws.",
   "services": [
    {
-    "name": "Trademark Registration & Prosecution",
+    "name": "Trademark registration & prosecution",
     "detail": "Filing, prosecution, and maintenance of trademark applications before the DIP. Opposition and cancellation proceedings. Madrid Protocol designations."
    },
    {
-    "name": "Patent & Design Protection",
+    "name": "Patent & design protection",
     "detail": "Invention patents, petty patents, and industrial design patents. Patent prosecution, office action responses, and annuity management."
    },
    {
-    "name": "Copyright Protection",
+    "name": "Copyright protection",
     "detail": "Recordation of copyright at the DIP. Software licensing and digital content protection."
    },
    {
-    "name": "Trade Secret & Confidential Information",
+    "name": "Trade secret & confidential information",
     "detail": "Trade secret protection programmes, NDA drafting and enforcement, employee invention policies."
    },
    {
-    "name": "IP Enforcement & Litigation",
+    "name": "IP enforcement & litigation",
     "detail": "Civil and criminal enforcement through the IP&IT Court. Customs recordation and border measures. Complaints to the Economic Crime Suppression Division (ECD) and the Department of Special Investigation (DSI)."
    },
    {
-    "name": "IP Licensing & Commercialisation",
+    "name": "IP licensing & commercialisation",
     "detail": "Licence agreements, technology transfer agreements, franchise agreements, and royalty structuring."
    }
   ],
@@ -56,31 +56,31 @@
   ]
  },
  "immigration": {
-  "title": "Immigration & Work Permits",
+  "title": "Immigration & work permits",
   "overview": "Dej-Udom & Associates has an immigration department that prepares and files visa and work permit applications with the Immigration Bureau, the Department of Employment and, for BOI-promoted companies, the One-Stop Service Centre (OSSC).\n\nThai immigration law and the law on the employment of foreign nationals impose layered requirements upon foreign nationals seeking to live and work in the Kingdom.",
   "services": [
    {
-    "name": "Non-Immigrant B Visa",
+    "name": "Non-immigrant B visa",
     "detail": "Applications, extensions, and annual renewals for business-purpose entry and stay. Filings with Thai consulates abroad and Immigration Division 1."
    },
    {
-    "name": "Work Permit Applications",
+    "name": "Work permit applications",
     "detail": "New applications, renewals, and amendments through the Department of Employment and e-WP online system."
    },
    {
-    "name": "BOI & OSSC Processing",
+    "name": "BOI & OSSC processing",
     "detail": "Filings for Board of Investment promoted companies at the government's one-stop service centre."
    },
    {
-    "name": "Long-Term Resident (LTR) Visa",
+    "name": "Long-term resident (LTR) visa",
     "detail": "Qualification assessment and application support for the 10-year LTR visa under the four qualifying categories."
    },
    {
-    "name": "Destination Thailand Visa (DTV)",
+    "name": "Destination Thailand visa (DTV)",
     "detail": "Applications for digital nomads and remote workers under the DTV programme introduced in 2024."
    },
    {
-    "name": "90-Day Reporting & Re-Entry Permits",
+    "name": "90-day reporting & re-entry permits",
     "detail": "Ongoing compliance management including TM.47 notifications, single and multiple re-entry permits, and address change notifications."
    }
   ],
@@ -116,27 +116,27 @@
   "overview": "Dej-Udom & Associates advises on Thai corporate law: market entry structures, company formation, governance, and mergers and acquisitions.\nForeign investment in Thailand operates within a regulatory framework shaped by the Civil and Commercial Code, the Foreign Business Act B.E. 2542, and sector-specific legislation.",
   "services": [
    {
-    "name": "Company Incorporation",
+    "name": "Company incorporation",
     "detail": "Formation of private limited companies, partnerships, and representative offices. Shareholder agreements and regulatory filings."
    },
    {
-    "name": "Foreign Business Licence (FBL)",
+    "name": "Foreign business licence (FBL)",
     "detail": "Applications under Lists 2 and 3 of the Foreign Business Act. Strategic analysis including Treaty of Amity route."
    },
    {
-    "name": "Mergers & Acquisitions",
+    "name": "Mergers & acquisitions",
     "detail": "Buy-side and sell-side advisory, legal due diligence, share and asset purchase agreements."
    },
    {
-    "name": "Joint Ventures",
+    "name": "Joint ventures",
     "detail": "JV structuring, negotiation, documentation. Shareholder agreements with deadlock resolution and exit mechanisms."
    },
    {
-    "name": "Corporate Governance & Compliance",
+    "name": "Corporate governance & compliance",
     "detail": "Board governance advisory, statutory compliance, anti-corruption policies, and whistleblower frameworks."
    },
    {
-    "name": "Corporate Restructuring",
+    "name": "Corporate restructuring",
     "detail": "Group restructuring, demergers, amalgamations and mergers, dissolution and liquidation proceedings."
    }
   ],
@@ -164,31 +164,31 @@
   ]
  },
  "litigation": {
-  "title": "Litigation, Mediation & ADR",
+  "title": "Litigation, mediation & ADR",
   "overview": "Dej-Udom & Associates handles court proceedings, arbitration and mediation in Thailand.\nThe Thai Courts of Justice have three tiers: courts of first instance, courts of appeal and the Supreme Court (Dika Court). They include specialised courts such as the IP&IT Court, Labour Court and Tax Court. Administrative cases go to the Administrative Courts, which are a separate system. Arbitration is governed mainly by the Arbitration Act B.E. 2545 (2002).",
   "services": [
    {
-    "name": "Commercial Litigation",
+    "name": "Commercial litigation",
     "detail": "Contract disputes, shareholder disputes, director liability, and debt recovery."
    },
    {
-    "name": "International Arbitration",
+    "name": "International arbitration",
     "detail": "International arbitration under institutional and ad hoc rules. Applications to enforce foreign awards under the New York Convention."
    },
    {
-    "name": "Domestic Arbitration",
+    "name": "Domestic arbitration",
     "detail": "Thai Arbitration Institute proceedings and ad hoc arbitration."
    },
    {
-    "name": "IP Litigation",
+    "name": "IP litigation",
     "detail": "Infringement actions before the IP&IT Court. Criminal prosecution of IP infringement."
    },
    {
-    "name": "Employment Disputes",
+    "name": "Employment disputes",
     "detail": "Unfair dismissal, severance disputes, and non-compete enforcement before the Labour Court."
    },
    {
-    "name": "Mediation & Negotiation",
+    "name": "Mediation & negotiation",
     "detail": "Court-annexed and private mediation. Multi-party dispute resolution."
    }
   ],
@@ -216,7 +216,7 @@
   ]
  },
  "notarial": {
-  "title": "Notarial Services",
+  "title": "Notarial services",
   "overview": "Certification of copies, signatures, powers of attorney and sworn statements.",
   "services": [],
   "faqs": [],
@@ -238,31 +238,31 @@
   ]
  },
  "employment": {
-  "title": "Employment & Labour Law",
+  "title": "Employment & labour law",
   "overview": "Dej-Udom & Associates advises employers on structuring employment relationships, drafting contracts, compliance, termination and post-employment restrictions.\nThai employment law is principally governed by the Labour Protection Act B.E. 2541 (1998), as amended, together with the Labour Relations Act, Social Security Act, and related legislation. Thai employment law gives employees a range of statutory protections.",
   "services": [
    {
-    "name": "Employment Contracts & Policies",
+    "name": "Employment contracts & policies",
     "detail": "Employment contracts, work rules, handbooks, and HR policy manuals. Bilingual Thai-English documentation."
    },
    {
-    "name": "Termination & Severance",
+    "name": "Termination & severance",
     "detail": "Lawful termination procedures, statutory severance calculation, and termination without severance under Section 119."
    },
    {
-    "name": "Labour Disputes & Litigation",
+    "name": "Labour disputes & litigation",
     "detail": "Representation before the Labour Court in unfair dismissal and wage disputes."
    },
    {
-    "name": "Social Security & Provident Fund",
+    "name": "Social security & provident fund",
     "detail": "SSF registration, workmen's compensation, and provident fund matters."
    },
    {
-    "name": "Non-Compete & Confidentiality",
+    "name": "Non-compete & confidentiality",
     "detail": "Drafting and enforcement of non-competition agreements under Thai Supreme Court jurisprudence."
    },
    {
-    "name": "Workforce Restructuring",
+    "name": "Workforce restructuring",
     "detail": "Redundancy programmes, mass termination, business transfers, and Section 75 notices of temporary business suspension."
    }
   ],
@@ -290,31 +290,31 @@
   ]
  },
  "pdpa": {
-  "title": "Data Privacy & PDPA",
+  "title": "Data privacy & PDPA",
   "overview": "Dej-Udom & Associates advises on the PDPA, from gap analysis to breach response.\nThailand's PDPA B.E. 2562 (2019), fully applicable since 1 June 2022, sets obligations for data controllers and processors, gives data subjects enforceable rights, and provides for administrative fines of up to THB 5 million depending on the provision, criminal penalties and civil liability. The PDPC has issued subordinate rules on matters including breach notification, DPO appointment and cross-border transfers.",
   "services": [
    {
-    "name": "PDPA Compliance Programme Design",
+    "name": "PDPA compliance programme design",
     "detail": "Gap analysis, compliance roadmaps, privacy policies, ROPA, and lawful basis assessments."
    },
    {
-    "name": "Data Protection Officer (DPO) Advice",
+    "name": "Data protection officer (DPO) advice",
     "detail": "Advice on appointing a data protection officer (DPO) and on the DPO's duties."
    },
    {
-    "name": "Data Breach Response",
+    "name": "Data breach response",
     "detail": "Incident response planning, breach notification to the PDPC Office, and remediation programmes."
    },
    {
-    "name": "Cross-Border Data Transfer",
+    "name": "Cross-border data transfer",
     "detail": "Transfer mechanism assessment including adequacy, BCRs, and standard contractual clauses."
    },
    {
-    "name": "Privacy Impact Assessment",
+    "name": "Privacy impact assessment",
     "detail": "DPIAs for high-risk processing, legitimate interest assessments, and balancing tests."
    },
    {
-    "name": "PDPA Training & Awareness",
+    "name": "PDPA training & awareness",
     "detail": "Organisation-wide training, department workshops, and board-level governance briefings."
    }
   ],
@@ -346,27 +346,27 @@
   "overview": "Dej-Udom & Associates advises on Thai tax law and on Thailand's double taxation agreements.\nThailand levies corporate income tax at a standard rate of 20%, personal income tax up to 35%, VAT at a reduced rate of 7% until 30 September 2027, specific business tax, and stamp duty. Under Revenue Department Instructions Por.161/2566 and Por.162/2566, foreign-source income that arises from 1 January 2024, in a year when an individual is a Thai tax resident, is assessable in the year it is brought into Thailand, subject to exemptions and tax treaties. Income that arose before that date is outside this rule.",
   "services": [
    {
-    "name": "Corporate Tax Planning",
+    "name": "Corporate tax planning",
     "detail": "Corporate tax structuring, profit repatriation, BOI incentives, and PE risk management."
    },
    {
-    "name": "Transfer Pricing",
+    "name": "Transfer pricing",
     "detail": "Documentation, arm's length analysis, advance pricing agreements, and defence of assessments."
    },
    {
-    "name": "International Tax & Treaty Planning",
+    "name": "International tax & treaty planning",
     "detail": "Cross-border structuring under Thailand's double tax agreements, withholding tax analysis, and holding structures."
    },
    {
-    "name": "Tax Disputes & Controversy",
+    "name": "Tax disputes & controversy",
     "detail": "Assessment appeals, Tax Court litigation, and negotiated settlements."
    },
    {
-    "name": "VAT & Indirect Taxes",
+    "name": "VAT & indirect taxes",
     "detail": "VAT compliance, specific business tax, customs duty, and excise matters."
    },
    {
-    "name": "Personal Tax & Expatriate Tax",
+    "name": "Personal tax & expatriate tax",
     "detail": "Residency analysis, 2024 foreign income rules, and expatriate compensation structuring."
    }
   ],
@@ -394,31 +394,31 @@
   ]
  },
  "realestate": {
-  "title": "Real Estate & Property",
+  "title": "Real estate & property",
   "overview": "Dej-Udom & Associates advises on property transactions in Thailand.\nThailand's property law, anchored by the Land Code B.E. 2497, Condominium Act B.E. 2522, and the Civil and Commercial Code, restricts foreign land ownership while providing defined investment pathways. In Decision No. 4655/2566 the Supreme Court held, on its facts, that promises made with a 30-year lease to renew it for two further 30-year terms, with the rent paid in advance, were void as an evasion of the 30-year limit. Acquiring land as a nominee for a foreigner is an offence under the Land Code.",
   "services": [
    {
-    "name": "Condominium Acquisition",
+    "name": "Condominium acquisition",
     "detail": "Foreign freehold within the 49% quota, evidence of purchase funds, and Land Department registration."
    },
    {
-    "name": "Leasehold Structuring",
+    "name": "Leasehold structuring",
     "detail": "Long-term leases after Supreme Court Decision No. 4655/2566, commercial leases, and renewal strategies."
    },
    {
-    "name": "Property Due Diligence",
+    "name": "Property due diligence",
     "detail": "Title search, encumbrances, zoning, environmental assessments, and building permits."
    },
    {
-    "name": "Commercial Property",
+    "name": "Commercial property",
     "detail": "Office and retail leases, industrial property, and logistics facility structuring."
    },
    {
-    "name": "Construction & Development",
+    "name": "Construction & development",
     "detail": "Construction contracts, EIA compliance, permits, and project finance."
    },
    {
-    "name": "Property Disputes",
+    "name": "Property disputes",
     "detail": "Boundary disputes, lease termination, construction defects, and Land Department proceedings."
    }
   ],
@@ -446,19 +446,19 @@
   ]
  },
  "banking": {
-  "title": "Banking & Finance",
+  "title": "Banking & finance",
   "overview": "Dej-Udom & Associates advises on regulatory compliance, transactions, and market entry at the intersection of financial regulation, corporate law, and foreign investment.\nThailand's financial services are supervised mainly by three regulators: the Bank of Thailand (BOT), the Securities and Exchange Commission (SEC), and the Office of Insurance Commission (OIC). Changes since 2024 include virtual banks, the BOT's testing of Programmable Payment in a regulatory sandbox, and closer document checks on foreign currency inflows.",
   "services": [
    {
-    "name": "Foreign Exchange & Capital Controls",
+    "name": "Foreign exchange & capital controls",
     "detail": "BOT exchange control rules, foreign currency transaction evidence, and capital repatriation documentation."
    },
    {
-    "name": "Project & Structured Finance",
+    "name": "Project & structured finance",
     "detail": "Project finance documentation, security packages, and syndicated lending."
    },
    {
-    "name": "Lending & Security",
+    "name": "Lending & security",
     "detail": "Loan documentation, mortgages, pledges, security under the Business Security Act, and enforcement."
    }
   ],
@@ -482,31 +482,31 @@
   ]
  },
  "boi": {
-  "title": "BOI & Investment Promotion",
+  "title": "BOI & investment promotion",
   "overview": "Dej-Udom & Associates advises on each stage of BOI promotion: analysis before the application, the application itself, and compliance after promotion.\nThe BOI, under the Investment Promotion Act B.E. 2520, may grant a corporate income tax exemption whose length depends on the activity and the BOI's decision, import duty exemptions, permission to own land, and processing at the One-Stop Service Centre (OSSC). Full foreign ownership is possible for activities in Lists 2 and 3 of the Foreign Business Act, unless another law or the BOI sets a limit. Activities fall into groups A1+, A1 to A4 and B, with additional incentives for eligible EEC projects.",
   "services": [
    {
-    "name": "BOI Application Strategy",
+    "name": "BOI application strategy",
     "detail": "Feasibility analysis, activity classification, review of the incentives available, and business plan preparation."
    },
    {
-    "name": "BOI Applications",
+    "name": "BOI applications",
     "detail": "Application preparation, supporting documents, and replies to the BOI's questions."
    },
    {
-    "name": "Post-Promotion Compliance",
+    "name": "Post-promotion compliance",
     "detail": "Progress and annual reports to the BOI, CIT exemption management, import duties, and machine lists."
    },
    {
-    "name": "OSSC Immigration Services",
+    "name": "OSSC immigration services",
     "detail": "Work permit and visa filings at the One-Stop Service Centre."
    },
    {
-    "name": "EEC & Special Zone Incentives",
+    "name": "EEC & special zone incentives",
     "detail": "Enhanced incentives for Eastern Economic Corridor and special economic zones."
    },
    {
-    "name": "BOI Audit Defence & Amendment",
+    "name": "BOI audit defence & amendment",
     "detail": "Audit defence, condition amendments, activity scope changes, and disputes."
    }
   ],

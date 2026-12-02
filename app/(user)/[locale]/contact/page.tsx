@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import Breadcrumb from "@/components/global/Breadcrumb";
 import AddressText from "@/components/contact/AddressText";
@@ -12,8 +12,10 @@ import SaveContact from "@/components/contact/SaveContact";
 import { AttentionTo, type Person } from "@/components/form/Attention";
 import FinderLink from "@/components/finder/FinderLink";
 import Process from "@/components/homepage/Process";
+import PaymentNotice from "@/components/contact/PaymentNotice";
 import TalkToUs, { EmailText } from "@/components/homepage/TalkToUs";
-import { CONTACT, mapsHref, plainAddress, telHref } from "@/data/contact";
+import { CONTACT, MESSAGING, SOCIAL, mapsHref, plainAddress, telHref } from "@/data/contact";
+import { DEPARTMENT_MAILBOXES } from "@/data/mailboxes";
 import { PEOPLE, personName } from "@/data/people";
 import type { LocaleKey } from "@/data/practices";
 import { SERVICES, asLocale } from "@/data/services";
@@ -76,22 +78,40 @@ export default async function ContactPage({ params, searchParams }: Props) {
                             </a>
                             <CopyButton text={CONTACT.email} label={t('card.copy_email')} target="contact-email" />
                         </p>
-                        <p className="mt-1 flex flex-wrap items-center gap-x-3">
-                            <span className="text-ink-soft">{t('contact.ltr_label')}</span>
-                            <span className="inline-flex items-center gap-2">
-                                <a id="contact-ltr" href={`mailto:${CONTACT.ltrEmail}`} className={`${latin} inline-flex min-h-11 items-center ${quiet}`}>{CONTACT.ltrEmail}</a>
-                                <CopyButton text={CONTACT.ltrEmail} label={t('card.copy_ltr')} target="contact-ltr" />
-                            </span>
-                        </p>
+                        {MESSAGING.length > 0 && (
+                            <p className="mt-1 flex flex-wrap items-center gap-x-3">
+                                <span className="text-ink-soft">{t('social.message')}</span>
+                                {MESSAGING.map(x => <a key={x.key} href={x.href} target="_blank" rel="noopener" className={`${latin} inline-flex min-h-11 items-center gap-1.5 font-medium ${quiet}`}>{x.label}<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden /></a>)}
+                            </p>
+                        )}
+                        {/* each department's own mailbox (data/mailboxes.ts) */}
+                        <details className="group mt-3 max-w-[40rem] border-y border-rule">
+                            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+                                {t('contact.departments')}
+                                <ChevronDown size={18} strokeWidth={1.5} aria-hidden className="shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                            </summary>
+                            <dl className="pb-2">
+                                {DEPARTMENT_MAILBOXES.map((m, i) => (
+                                    <div key={m.email} className="grid grid-cols-1 items-center gap-x-4 border-t border-rule py-1 sm:grid-cols-[minmax(0,15rem)_1fr]">
+                                        <dt className="pt-2 text-[0.9375rem] text-ink-soft sm:pt-0">{m.label[locale]}</dt>
+                                        <dd className="flex items-center justify-between gap-2">
+                                            <a id={`contact-dept-${i}`} href={`mailto:${m.email}`} className={`${latin} inline-flex min-h-11 min-w-0 items-center [overflow-wrap:anywhere] ${quiet}`}>{m.email}</a>
+                                            <CopyButton text={m.email} label={`${t('card.copy_email')}: ${m.label[locale]}`} target={`contact-dept-${i}`} />
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </details>
 
+                        <p className="mt-3"><Link href="/urgent" className="inline-flex min-h-11 items-center gap-2 font-medium text-brand underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">{t('urgent.link')}<ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link></p>
                         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
                             <a href="#enquire" className="btn inline-flex min-h-12 items-center rounded-sm bg-brand px-6 font-medium text-white hover:bg-brand-hover">{t('contact.title')}</a>
                             <SaveContact className="inline-flex min-h-12 items-center gap-2.5 rounded-sm border border-rule-strong px-5 font-medium transition-colors duration-150 hover:border-brand lg:hidden" />
-                            {CONTACT.linkedin && (
-                                <a href={CONTACT.linkedin} target="_blank" rel="noopener" className={`inline-flex min-h-12 items-center gap-1.5 font-medium ${quiet}`}>
-                                    LinkedIn<ArrowUpRight size={18} strokeWidth={1.5} aria-hidden />
+                            {SOCIAL.map(x => (
+                                <a key={x.label} href={x.href} target="_blank" rel="noopener" className={`inline-flex min-h-12 items-center gap-1.5 font-medium ${quiet}`}>
+                                    {x.label}<ArrowUpRight size={18} strokeWidth={1.5} aria-hidden />
                                 </a>
-                            )}
+                            ))}
                         </div>
 
                         <div className="mt-7 grid grid-cols-1 gap-x-10 gap-y-7 border-t border-rule-strong pt-5 sm:grid-cols-2">
@@ -110,6 +130,8 @@ export default async function ContactPage({ params, searchParams }: Props) {
                                 <p className="mt-1 text-[0.9375rem] text-ink-soft">{t('call.holiday')}{locale === 'cn' ? '' : ' '}{t('contact.hours_note')}</p>
                             </div>
                         </div>
+
+                        <PaymentNotice className="mt-6" />
 
                         {/* the address a taxi driver or courier can read */}
                         {locale !== 'th' && (

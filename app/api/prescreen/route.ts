@@ -2,6 +2,7 @@ import { isEmail } from '@/lib/email-rule'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { verifyTurnstile } from '@/lib/turnstile'
+import { mailboxOf } from '@/components/prescreen/recordText'
 import { deliverEnquiry } from '@/lib/enquiries'
 import { answerText, prescreenBySlug, validate, visibleAnswers, visibleSteps } from '@/data/prescreens'
 
@@ -63,6 +64,6 @@ export async function POST(req: NextRequest) {
         }
     }
 
-    const delivered = await deliverEnquiry({ source: 'prescreen', subject: `Prescreen: ${p.title.en} from ${contact.name}`, replyTo: contact.email, lines })
+    const delivered = await deliverEnquiry({ source: 'prescreen', to: mailboxOf(p), subject: `Prescreen: ${p.title.en} from ${contact.name}`, replyTo: contact.email, lines })
     return NextResponse.json({ ok: true, delivered })
 }

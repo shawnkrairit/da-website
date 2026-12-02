@@ -96,7 +96,7 @@ function ContactForm({ areas, defaultArea }: Props) {
         setFocus,
         setValue,
         formState: { errors },
-    } = useForm<FormData>({ mode: 'onTouched', defaultValues: { contactMethod: 'email' } })
+    } = useForm<FormData>({ mode: 'onTouched', defaultValues: { contactMethod: 'email', practiceArea: defaultArea ?? '' } })
 
     // the script can be blocked without any error event (some networks hold the request open)
     useEffect(() => {
@@ -114,6 +114,10 @@ function ContactForm({ areas, defaultArea }: Props) {
     }
 
     const methodField = register('contactMethod')
+    // the chosen service's mailbox: the draft goes there, and the form says so
+    const area = useWatch({ control, name: 'practiceArea' })
+    const chosen = areas.find(a => a.label === area)
+    const mailbox = chosen?.email ?? CONTACT.email
     const phoneNeeded = useWatch({ control, name: 'contactMethod' }) === 'phone'
     // arrow keys move between the radios, so only a tap or click sends focus on to the phone field
     const byPointer = useRef(false)
@@ -142,7 +146,7 @@ function ContactForm({ areas, defaultArea }: Props) {
                 body: JSON.stringify({
                     name: data.name.trim(), company: data.company, email: data.email.trim(), phone: data.phone,
                     contactMethod: data.contactMethod, practiceArea: serviceOf(data.practiceArea), message: data.message,
-                    attention: person?.slug, consent: data.consent, cfToken,
+                    service: areas.find(a => a.label === data.practiceArea)?.key, attention: person?.slug, consent: data.consent, cfToken,
                 }),
             })
             if (!res.ok) throw new Error()
@@ -189,7 +193,7 @@ function ContactForm({ areas, defaultArea }: Props) {
                 DRAFT_NOTICE.en,
             )
         }
-        return { to: CONTACT.email, subject: serviceOf(d.practiceArea ?? ''), body: body.join('\r\n') }
+        return { to: areas.find(a => a.label === d.practiceArea)?.email ?? CONTACT.email, subject: serviceOf(d.practiceArea ?? ''), body: body.join('\r\n') }
     }
 
     const optional = <span className="font-normal text-ink-soft">{locale === 'cn' ? `（${t('optional')}）` : `(${t('optional')})`}</span>
@@ -290,7 +294,7 @@ function ContactForm({ areas, defaultArea }: Props) {
                                             aria-labelledby={ids.areaLabel}
                                             aria-required
                                             aria-invalid={!!errors.practiceArea}
-                                            aria-describedby={errors.practiceArea ? `${ids.area}-err` : undefined}
+                                            aria-describedby={[errors.practiceArea && `${ids.area}-err`, chosen && `${ids.area}-to`].filter(Boolean).join(' ') || undefined}
                                             className={selectTriggerCls}
                                         >
                                             <SelectValue placeholder={t('practiceAreaPlaceholder')} />
@@ -304,6 +308,8 @@ function ContactForm({ areas, defaultArea }: Props) {
                                 )}
                             />
                             <FieldError id={`${ids.area}-err`} errors={[errors.practiceArea]} />
+                            {/* where the chosen service's enquiries go: its department's mailbox */}
+                            {chosen && <p id={`${ids.area}-to`} className="text-[0.8125rem] leading-snug text-ink-soft [overflow-wrap:anywhere]">{t('goes_to', { email: mailbox })}</p>}
                         </Field>
                         <fieldset>
                             <legend className={`${labelCls} leading-snug`}>{t('contactMethod')}</legend>
@@ -411,7 +417,7 @@ function ContactForm({ areas, defaultArea }: Props) {
                         <p role="status" className="text-[0.9375rem] text-emerald">{t('success')}</p>
                     )}
                     {(status === 'blocked' || status === 'undelivered' || status === 'error') && (
-                        <NotSent key={attempt} reason={status} control={control} draftOf={draftOf} />
+                        <NotSent key={attempt} reason={status} control={control} draftOf={draftOf} mailbox={mailbox} />
                     )}
                 </FieldGroup>
             </form>
@@ -420,7 +426,7 @@ function ContactForm({ areas, defaultArea }: Props) {
 }
 
 /** The enquiry has not gone: why, and what they wrote as an email draft that follows any further change. */
-function NotSent({ reason, control, draftOf }: { reason: NotSentReason; control: Control<FormData>; draftOf: (d: Partial<FormData>) => Draft }) {
+function NotSent({ reason, control, draftOf, mailbox }: { reason: NotSentReason; control: Control<FormData>; draftOf: (d: Partial<FormData>) => Draft; mailbox: string }) {
     const t = useTranslations('ContactForm')
     const locale = asLocale(useLocale())
     const draft = draftOf(useWatch({ control }))
@@ -429,7 +435,7 @@ function NotSent({ reason, control, draftOf }: { reason: NotSentReason; control:
     useEffect(() => { title.current?.focus() }, [])
 
     const values = {
-        email: CONTACT.email,
+        email: mailbox,
         phone: CONTACT.phoneDisplay[locale],
         tel: telLink,
         mail: nowrap,
@@ -445,7 +451,7 @@ function NotSent({ reason, control, draftOf }: { reason: NotSentReason; control:
                 labels={{
                     open: t('preview_draft'),
                     copy: t('draft_copy'),
-                    copied: t.rich('draft_copied', { email: CONTACT.email, mail: nowrap }),
+                    copied: t.rich('draft_copied', { email: mailbox, mail: nowrap }),
                     long: t('draft_long'),
                     byHand: t('draft_by_hand'),
                 }}

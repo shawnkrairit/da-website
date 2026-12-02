@@ -42,7 +42,7 @@ export default async function JsonLd({ locale: raw }: { locale: string }) {
                 itemOffered: { '@type': 'Service' as const, name: s.title[locale], url: `${BASE_URL}/${locale}/expertise/${s.slug}` },
             })),
         },
-        sameAs: [CONTACT.linkedin],
+        sameAs: [CONTACT.linkedin, CONTACT.facebook, CONTACT.instagram],
     }
 
     const website: WithContext<WebSite> = {

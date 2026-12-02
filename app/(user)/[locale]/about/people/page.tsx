@@ -9,7 +9,8 @@ import { PEOPLE_PHOTOS } from '@/components/people/photos'
 import { searchKey } from '@/components/people/search'
 import s from '@/components/people/people.module.css'
 import { FOUNDER, FOUNDER_PORTRAIT } from '@/data/founder'
-import { GROUP_ORDER, GROUP_SERVICE, GROUP_TITLES, RANKS, peopleIn, personName, rankLabel, shownTitle } from '@/data/people'
+import { GROUP_ORDER, GROUP_SERVICE, GROUP_TITLES, TIERS, peopleIn, personName, shownTitle, tierLabel, tierOf } from '@/data/people'
+import { PROFILES } from '@/data/profiles'
 import { SERVICES, asLocale } from '@/data/services'
 import { Link, getPathname } from '@/i18n/navigation'
 import { metadataFor, pageTitle } from '@/lib/seo'
@@ -21,6 +22,12 @@ type Props = {
 const FOUNDER_SLUG = 'dej-udom-krairit'
 
 const HTML_LANG = { en: 'en', th: 'th', cn: 'zh-Hans' } as const
+/** What a visitor may type for a language, besides its name in the three languages of the site. */
+const LANGUAGE_WORDS: Record<string, string[]> = {
+    Mandarin: ['Chinese', 'จีน', '中文', '汉语', '普通话'],
+    English: ['อังกฤษ', '英文'],
+    Thai: ['ภาษาไทย', '泰文'],
+}
 const scriptOf = (name: string) => /[ก-๛]/.test(name) ? 'th' : /[\u4e00-\u9fff]/.test(name) ? 'cn' : 'en'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -44,18 +51,23 @@ export default async function PeoplePage({ params }: Props) {
             enquireHref,
             serviceHref: service && `/expertise/${service.slug}`,
             ...(key !== 'executive' && PEOPLE_PHOTOS[key]),
-            tiers: RANKS.filter(r => peopleIn(key).some(p => p.rank === r)).map(r => ({ key: r, label: rankLabel(r, peopleIn(key).filter(p => p.rank === r).length, locale) })),
+            tiers: TIERS.filter(r => peopleIn(key).some(p => tierOf(p, key) === r)).map(r => ({ key: r, label: tierLabel(r, peopleIn(key).filter(p => tierOf(p, key) === r).length, locale) })),
             people: peopleIn(key).map(p => {
                 const name = personName(p, locale)
+                const languages = PROFILES[p.slug]?.languages ?? []
                 return {
                     slug: p.slug,
                     name,
                     // a name in another script than the page is marked, so it is read and shaped correctly
                     nameLang: scriptOf(name) === locale ? undefined : HTML_LANG[scriptOf(name)],
                     title: shownTitle(p, locale),
-                    rank: p.rank,
+                    rank: tierOf(p, key),
+                    elsewhere: p.group !== key || undefined,
                     href: p.href ?? `/about/people/${p.slug}`,
                     keys: [p.name, p.nameTh ?? ''].filter(Boolean).map(searchKey),
+                    // the working languages are found by the same field, in any of their names
+                    languageKeys: languages.flatMap(l => [l.en, l.th, l.cn, ...(LANGUAGE_WORDS[l.en] ?? [])]).map(searchKey),
+                    languages: languages.map(l => l[locale]),
                     founder: p.slug === FOUNDER_SLUG,
                 }
             }),

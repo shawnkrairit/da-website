@@ -46,7 +46,7 @@ export const SECTORS: Sector[] = [
         key: 'lifesciences',
         content: {
             en: {
-                name: 'Life Sciences & Healthcare',
+                name: 'Life sciences & healthcare',
                 detail: 'Thai FDA registration, clinical trial agreements and patent protection.',
             },
             th: {
@@ -63,7 +63,7 @@ export const SECTORS: Sector[] = [
         key: 'energy',
         content: {
             en: {
-                name: 'Energy & Infrastructure',
+                name: 'Energy & infrastructure',
                 detail: 'Power purchase agreements, renewable energy licences, EPC contracts and concessions under Thai law.',
             },
             th: {
@@ -80,7 +80,7 @@ export const SECTORS: Sector[] = [
         key: 'technology',
         content: {
             en: {
-                name: 'Technology & Digital',
+                name: 'Technology & digital',
                 detail: 'PDPA compliance, software licensing, SaaS agreements, digital platform rules, and intellectual property.',
             },
             th: {
@@ -97,7 +97,7 @@ export const SECTORS: Sector[] = [
         key: 'consumer',
         content: {
             en: {
-                name: 'Consumer & Retail',
+                name: 'Consumer & retail',
                 detail: 'Trademark portfolios, franchise and distribution agreements, product labelling, and consumer protection rules.',
             },
             th: {
@@ -114,7 +114,7 @@ export const SECTORS: Sector[] = [
         key: 'financial',
         content: {
             en: {
-                name: 'Financial Services',
+                name: 'Financial services',
                 detail: 'Loan and security documents, licensing requirements and AML compliance.',
             },
             th: {
@@ -131,7 +131,7 @@ export const SECTORS: Sector[] = [
         key: 'trade',
         content: {
             en: {
-                name: 'International Trade',
+                name: 'International trade',
                 detail: 'Customs rules, trade compliance and free trade agreements.',
             },
             th: {

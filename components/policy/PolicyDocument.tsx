@@ -55,7 +55,7 @@ export default async function PolicyDocument({ slug }: { slug: PolicySlug }) {
                 </div>
 
                 <article className="min-w-0 lg:col-span-8">
-                    {SHOW_SOURCE_NOTE && <p className={`mb-6 text-[0.9375rem] text-ink-soft lg:mb-8 ${s.noPrint}`}>{t('note')}</p>}
+                    {SHOW_SOURCE_NOTE && <p className={`mb-6 text-[0.9375rem] text-ink-soft lg:mb-8 ${s.noPrint}`}>{t(slug === 'privacy-policy' ? 'note_privacy' : 'note')}</p>}
                     {sections.map(({ id, n, title, blocks }) => (
                         <section key={id} id={id} aria-labelledby={`${id}-title`} className={s.section}>
                             <span aria-hidden className={s.rule} />

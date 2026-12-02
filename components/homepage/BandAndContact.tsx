@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/motion/Reveal";
-import { CONTACT, telHref } from "@/data/contact";
+import { CONTACT, telHref, MESSAGING, SOCIAL } from "@/data/contact";
 import { asLocale } from "@/data/services";
 import s from "./ContactBand.module.css";
 
@@ -35,7 +35,7 @@ export async function ContactBand() {
                     </div>
                     <p className="flex flex-wrap gap-x-7">
                         <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a>
-                        <a href={CONTACT.linkedin} target="_blank" rel="noopener" className={link}>LinkedIn</a>
+                        {[...MESSAGING, ...SOCIAL].map(x => <a key={x.label} href={x.href} target="_blank" rel="noopener" className={link}>{x.label}</a>)}
                     </p>
                 </Reveal>
             </div>

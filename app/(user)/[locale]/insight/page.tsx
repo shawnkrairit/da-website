@@ -73,13 +73,14 @@ export default async function InsightsPage({ params, searchParams }: Props) {
                 </div>
                 {newest && <InsightFeature article={newest} locale={locale} />}
             </section>
-            {/* a list, its topics and its filter once there is something to choose from */}
-            {rows.length > 1 ? <section className="pb-[clamp(72px,9vw,128px)] pt-[clamp(56px,6vw,88px)] lg:pt-[clamp(120px,10vw,152px)]">
+            {/* every article, with its topics and a search */}
+            {newest && <section aria-labelledby="all-articles" className="pb-[clamp(72px,9vw,128px)] pt-[clamp(56px,6vw,88px)] lg:pt-[clamp(120px,10vw,152px)]">
                 <div className="wrap">
+                    <h2 id="all-articles" className="section-rule mb-[clamp(24px,3vw,44px)] text-h2">{t('insights.all')}</h2>
                     {topic && <noscript><p className="mb-8"><Link href="/insight" className="inline-flex min-h-11 items-center font-medium underline underline-offset-[5px]">{t('insights.all')}</Link></p></noscript>}
                     <InsightLedger rows={rows} topics={topics} featured={articlePath(newest)} />
                 </div>
-            </section> : <div className="h-[clamp(56px,6vw,88px)] lg:h-[clamp(120px,10vw,152px)]" />}
+            </section>}
             <LibraryBand />
             <ConnectBand />
         </>

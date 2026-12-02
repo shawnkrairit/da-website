@@ -106,7 +106,6 @@ export default async function ArticlePage({ params }: Props) {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
             <div aria-hidden className={s.progress} />
 
-            <p lang="en" className={s.paperName}>{SITE_NAME}</p>
             <div className={s.hero}>
                 <ViewTransition name={photoName(a)} share="photo" default="none">
                     <div className={s.photo}>

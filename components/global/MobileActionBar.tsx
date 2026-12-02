@@ -12,7 +12,7 @@ const QUIET = ['/about', '/about/founder']
 const PERSON = '/about/people/'
 
 /** Fixed bar on phones so calling, emailing or enquiring is always one tap away. Hidden inside prescreens and on QUIET pages. */
-function MobileActionBar() {
+function MobileActionBar({ mailboxes }: { mailboxes: Record<string, string> }) {
     const t = useTranslations('Site.mobile')
     const pathname = usePathname()
     if (pathname.startsWith('/prescreen/') || pathname.startsWith(PERSON) || QUIET.includes(pathname)) return null
@@ -26,7 +26,7 @@ function MobileActionBar() {
         <nav aria-label={t('label')} data-action-bar style={{ viewTransitionName: 'action-bar' }} className="action-bar fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper lg:hidden">
             <div className="flex">
                 <a href={telHref} className={`${cls} active:bg-tint`}><Phone size={20} strokeWidth={1.5} aria-hidden />{t('call')}</a>
-                <a href={`mailto:${CONTACT.email}`} className={`${cls} border-x border-rule active:bg-tint`}><Mail size={20} strokeWidth={1.5} aria-hidden />{t('email')}</a>
+                <a href={`mailto:${mailboxes[pathname] ?? CONTACT.email}`} className={`${cls} border-x border-rule active:bg-tint`}><Mail size={20} strokeWidth={1.5} aria-hidden />{t('email')}</a>
                 <SectionLink {...form} className={`${cls} bg-brand text-white active:bg-brand-hover`}><MessageSquareText size={20} strokeWidth={1.5} aria-hidden />{t(careers ? 'apply' : 'enquire')}</SectionLink>
             </div>
         </nav>

@@ -78,6 +78,7 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-    // under a language every address comes through here, also one with a dot in it; elsewhere a dot means a file
-    matcher: ["/((?!_next|_vercel|.*\\..*).*)", "/(en|th|cn)/:path*"],
+    // under a language every address comes through here, also one with a dot in it; elsewhere a dot means a file.
+    // /api/ is left out: the proxy passes it on anyway, and here it would cut a request body at 10 MB (documents, app/api/documents)
+    matcher: ["/((?!api/|_next|_vercel|.*\\..*).*)", "/(en|th|cn)/:path*"],
 };

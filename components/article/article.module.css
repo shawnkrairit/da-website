@@ -162,12 +162,9 @@
 }
 @media (prefers-reduced-motion: reduce) { .index a::before, .nextLink svg, .fold summary svg { transition: none; } }
 
-/* on paper: the firm's name, the title, the points, the text and where it came from */
-.paperName { display: none; }
+/* on paper (under the site's letterhead): the title, the points, the text and where it came from */
 @media print {
   .photo, .sheetBack, .brass, .rail, .people, .progress, .hero::before, .notice, .pull, .sheet nav { display: none; }
-  :global(body):has(.page) :global(footer) { display: none; }
-  .paperName { display: block; font-size: 11pt; font-weight: 500; color: var(--color-brand); padding-bottom: 8pt; border-bottom: 1.5pt solid var(--color-gold); margin-bottom: 18pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .hero, .reading, .text { display: block; padding: 0; }
   .sheet { padding: 0; }
   .title { margin-top: 0; font-size: 24pt; } .sub { font-size: 14pt; } .meta, .by { margin-top: 8pt; font-size: 10pt; } .standfirst { margin-top: 12pt; max-width: none; font-size: 12.5pt; } .by { max-width: none; }
@@ -179,5 +176,7 @@
   .period { margin-top: 10pt; } .value { font-size: 20pt; } .what { font-size: 11pt; } .figureNote { margin-top: 10pt; } .track { margin-bottom: 4pt; }
   .bar { height: 5pt; margin-top: 4pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .notes { margin-top: 20pt; padding-top: 10pt; font-size: 9.5pt; line-height: 1.45; break-inside: avoid; } .notes dd + dt { margin-top: 8pt; } .notes dd { max-width: none; }
+  /* the printed source line under the page gives the address */
+  .notes dd:last-child { display: none; }
   .page *, .page *::before { animation: none !important; }
 }

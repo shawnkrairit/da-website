@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { prepareForPrescreen } from "@/data/checklists";
 import Breadcrumb from "@/components/global/Breadcrumb";
 import PrescreenFlow from "@/components/prescreen/PrescreenFlow";
 import { mailboxOf } from "@/components/prescreen/recordText";
@@ -54,6 +56,13 @@ export default async function PrescreenPage({ params, searchParams }: Props) {
                         <h1 className="text-title">{p.title[locale]}</h1>
                         <p className="mt-2.5 max-w-[68ch] text-ink-soft">{p.intro[locale]}</p>
                         <p className="mt-1.5 text-[0.9375rem] text-ink-soft">{t('prescreen.meta_time')} · {t('prescreen.meta_docs')} · {t('prescreen.meta_advice')}</p>
+                        {/* the documents for the application itself, by category */}
+                        {(() => {
+                            const prep = prepareForPrescreen(p.slug)
+                            return prep && (
+                                <p className="mt-1"><Link href={`/prepare/${prep.slug}`} className="inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">{prep.msg === 'ltr' ? t('prepare.link') : t(`prepare.${prep.msg}_title`)}<ArrowRight size={16} strokeWidth={1.5} aria-hidden /></Link></p>
+                            )
+                        })()}
                         {/* verified facts, each from an official source; closed so the first question stays in view */}
                         {p.facts && (
                             <details className="group mt-1">

@@ -65,7 +65,7 @@ export function buildIndex(locale: LocaleKey): SearchRecord[] {
         })),
         { type: 'page', href: LIBRARY_URL, title: LIBRARY_NAME, note: LIBRARY_NOTE[locale], alias: LIBRARY_TERMS, lang: locale === 'en' ? undefined : 'en' },
         // the people the People page lists, each at their own page: the name, the title and the department
-        ...GROUP_ORDER.flatMap(g => peopleIn(g).map((p): SearchRecord => {
+        ...GROUP_ORDER.flatMap(g => peopleIn(g).filter(p => p.group === g).map((p): SearchRecord => {
             const title = personName(p, locale)
             return {
                 type: 'page', href: p.href ?? `/about/people/${p.slug}`, title, note: [shownTitle(p, locale), GROUP_TITLES[g][locale]].filter(Boolean).join(locale === 'cn' ? '，' : locale === 'th' ? ' ' : ', '),

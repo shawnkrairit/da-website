@@ -10,7 +10,10 @@ import { Link } from '@/i18n/navigation'
 import s from './people.module.css'
 import { searchKey } from './search'
 
-export type PersonView = { slug: string; name: string; nameLang?: 'th' | 'en' | 'zh-Hans'; title?: string; rank?: string; href: string; keys: string[]; founder?: boolean }
+export type PersonView = { slug: string; name: string; nameLang?: 'th' | 'en' | 'zh-Hans'; title?: string; rank?: string; href: string; keys: string[]; languageKeys: string[]; languages: string[]; founder?: boolean; /** also listed in their own department, which keeps the anchor */ elsewhere?: true }
+
+/** Language buttons show once this many people have their working languages recorded. */
+const LANGUAGES_SHOWN_FROM = 3
 export type GroupView = {
     key: string
     title: string
@@ -83,7 +86,7 @@ export default function PeopleDirectory({ groups, action, portrait, photo, headi
 
     const q = searchKey(query)
     const inDept = (key: string) => !dept || dept === key
-    const hit = (p: PersonView) => !q || p.keys.some(k => k.includes(q))
+    const hit = (p: PersonView) => !q || p.keys.some(k => k.includes(q)) || p.languageKeys.some(k => k.startsWith(q) && q.length > 1)
     const on = (g: GroupView, p: PersonView) => inDept(g.key) && hit(p)
     const found = groups.flatMap(g => g.people.filter(p => on(g, p)))
 
@@ -185,6 +188,11 @@ export default function PeopleDirectory({ groups, action, portrait, photo, headi
         : dept ? t('status_dept', { department: groups.find(g => g.key === dept)?.title ?? '' }) : ''
 
     const all = [{ key: '', title: t('all') }, ...groups.map(g => ({ key: g.key, title: g.title }))]
+    // the languages people work in, the most widely spoken first; shown only when enough people have them recorded
+    const everyone = groups.flatMap(g => g.people)
+    const spoken = everyone.filter(p => p.languages.length).length >= LANGUAGES_SHOWN_FROM
+        ? [...new Set(everyone.flatMap(p => p.languages))].sort((a, b) => everyone.filter(p => p.languages.includes(b)).length - everyone.filter(p => p.languages.includes(a)).length)
+        : []
 
     return (
         <div className={s.root} data-find={q || undefined}>
@@ -221,8 +229,8 @@ export default function PeopleDirectory({ groups, action, portrait, photo, headi
                             value={query}
                             onChange={e => type(e.target.value)}
                             onKeyDown={e => { if (e.key === 'Escape' && query) { e.preventDefault(); type('') } }}
-                            aria-label={t('find')}
-                            placeholder={t('find')}
+                            aria-label={t(spoken.length ? 'find_lang' : 'find')}
+                            placeholder={t(spoken.length ? 'find_lang' : 'find')}
                             autoComplete="off"
                             spellCheck={false}
                             enterKeyHint="search"
@@ -240,6 +248,14 @@ export default function PeopleDirectory({ groups, action, portrait, photo, headi
                         )}
                     </div>
                 </div>
+                {spoken.length > 0 && (
+                    <div role="group" aria-label={t('speaks')} className={`wrap ${s.langs}`}>
+                        <span aria-hidden>{t('speaks')}</span>
+                        {spoken.map(l => (
+                            <button key={l} type="button" aria-pressed={query === l} onClick={() => type(query === l ? '' : l)} className={s.lang}>{l}</button>
+                        ))}
+                    </div>
+                )}
                 <p role="status" className="sr-only">{status}</p>
             </form>
 
@@ -355,7 +371,7 @@ function Row({ person: p, on, arrived, query, className }: { person: PersonView;
     const t = useTranslations('Site.people')
     const comma = useLocale() === 'cn' ? '，' : ', '
     return (
-        <li id={p.slug} data-off={!on || undefined} data-arrived={arrived === p.slug || undefined} className={`${s.row} ${className ?? ''}`}>
+        <li id={p.elsewhere ? undefined : p.slug} data-off={!on || undefined} data-arrived={arrived === p.slug || undefined} className={`${s.row} ${className ?? ''}`}>
             <div className={s.fold}>
                 <Link href={p.href} className={s.link}>
                     <span lang={p.nameLang} className={s.name}>

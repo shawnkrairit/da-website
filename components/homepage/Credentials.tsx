@@ -24,7 +24,7 @@ const MEMBERSHIPS: Item[] = [
 async function Credentials() {
     const [t, rawLocale] = await Promise.all([getTranslations('Site.proof'), getLocale()]);
     const locale = asLocale(rawLocale);
-    const name = "block text-[1.0625rem] font-medium leading-[1.4] sm:text-[1.1875rem]";
+    const name = "block text-[1.0625rem] font-medium leading-[1.4] sm:text-[1.1875rem] lg:whitespace-nowrap";
     const gloss = "block text-[0.9375rem] leading-[1.45] text-ink-soft sm:mt-1";
 
     return (
@@ -36,7 +36,7 @@ async function Credentials() {
                 </p>
                 <div className="lg:-mt-1">
                     <h2 id="memberships" className="text-[0.9375rem] font-normal leading-[1.5] tracking-normal text-ink-soft">{t('memberships')}</h2>
-                    <ul aria-labelledby="memberships" className="mt-3 border-t border-rule sm:grid sm:grid-cols-3 sm:gap-x-6 sm:gap-y-5 sm:pt-4 lg:grid-cols-[1.25fr_1fr_1.5fr_1fr_0.9fr]">
+                    <ul aria-labelledby="memberships" className="mt-3 border-t border-rule sm:grid sm:grid-cols-3 sm:gap-x-6 sm:gap-y-5 sm:pt-4 lg:grid-cols-[1.15fr_1fr_1.3fr_1fr_0.8fr]">
                         {MEMBERSHIPS.map(m => (
                             <li key={m.name.en} className="max-sm:grid max-sm:grid-cols-[9.25rem_1fr] max-sm:items-baseline max-sm:gap-x-3 max-sm:border-b max-sm:border-rule max-sm:py-2.5 max-sm:last:border-b-0 max-sm:last:pb-0">
                                 <span className={name}>{m.name[locale]}</span>

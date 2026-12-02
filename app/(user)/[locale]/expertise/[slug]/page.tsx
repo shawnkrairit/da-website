@@ -17,6 +17,7 @@ import { FAQ_LINKS, SERVICES, asLocale, serviceBySlug } from "@/data/services";
 import { TRUST } from "@/data/trust";
 import { metadataFor } from "@/lib/seo";
 import { prescreensForService } from "@/data/prescreens";
+import { prepareForPrescreen } from "@/data/checklists";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -104,6 +105,9 @@ export default async function ServicePage({ params }: Props) {
                                 </li>
                             ))}
                         </ul>
+                        {prescreens.map(ps => prepareForPrescreen(ps.slug)).filter(p => p !== undefined).map(p => (
+                            <p key={p.slug} className={css.prepare}><Link href={`/prepare/${p.slug}`}>{p.msg === 'ltr' ? t('prepare.link') : t(`prepare.${p.msg}_title`)}<ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link></p>
+                        ))}
                     </div>
                 </section>
             )}

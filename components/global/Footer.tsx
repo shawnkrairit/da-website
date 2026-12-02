@@ -6,7 +6,7 @@ import AddressText from "@/components/contact/AddressText";
 import SaveContact from "@/components/contact/SaveContact";
 import LibraryLink from "@/components/library/LibraryLink";
 import { GROUPS, SERVICES, asLocale } from "@/data/services";
-import { CONTACT, telHref } from "@/data/contact";
+import { CONTACT, telHref, MESSAGING, SOCIAL } from "@/data/contact";
 
 /** Lines marked data-reach are hidden by globals.css on pages whose closing band already shows them (data-connect). */
 async function Footer() {
@@ -37,8 +37,13 @@ async function Footer() {
                         <p className={`${descriptor ? 'mt-3' : 'mt-5'} max-w-[36ch] text-[0.9375rem] text-on-dark-soft [overflow-wrap:anywhere] [text-wrap:balance] [:lang(zh-Hans)_&]:break-keep`}><AddressText locale={locale} /></p>
                         <div className="mt-3 flex flex-wrap gap-x-6 md:mt-4 md:flex-col">
                             <a data-reach href={telHref} className={`${linkCls} whitespace-nowrap tabular-nums`}>{CONTACT.phoneDisplay[locale]}</a>
+                            <Link href="/urgent" className={linkCls}>{t('urgent.title')}</Link>
                             <a data-reach href={`mailto:${CONTACT.email}`} className={`${linkCls} whitespace-nowrap`}>{CONTACT.email}</a>
-                            <a data-reach href={CONTACT.linkedin} target="_blank" rel="noopener" className={`${linkCls} gap-1.5`}>LinkedIn<ArrowUpRight size={15} strokeWidth={1.75} aria-hidden /></a>
+                            {[MESSAGING, SOCIAL].filter(g => g.length > 0).map(g => (
+                                <span key={g[0].label} data-reach className="contents md:flex md:flex-wrap md:gap-x-5">
+                                    {g.map(x => <a key={x.label} href={x.href} target="_blank" rel="noopener" className={`${linkCls} gap-1.5`}>{x.label}<ArrowUpRight size={15} strokeWidth={1.75} aria-hidden /></a>)}
+                                </span>
+                            ))}
                             <span data-reach-card className="flex"><SaveContact withIcon={false} className={linkCls} /></span>
                         </div>
                     </div>
@@ -69,6 +74,7 @@ async function Footer() {
                 {/* legal: the independence statement has a line of its own, then copyright and links, so no language has to squeeze */}
                 <div className="mt-[clamp(28px,5vw,64px)] border-t border-rule-on-dark pt-5 text-[0.8125rem] leading-[1.6] text-on-dark-soft">
                     <p className="[text-wrap:pretty]">{t('legal.footer_note')}</p>
+                    <p className="mt-1 [text-wrap:pretty]"><Link href="/legal#payments" className="underline decoration-white/30 underline-offset-4 hover:text-white">{t('pay.short')}</Link></p>
                     <div className="mt-1 flex flex-wrap items-center justify-between gap-x-8">
                         <p className="max-md:order-last max-md:py-2">{t('footer.copyright', { year })}</p>
                         {/* on a phone the three Thai links do not fit one row: two columns, as in the lists above */}

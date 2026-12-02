@@ -94,7 +94,8 @@ function InsightLedger({ rows, topics, featured }: Props) {
     const words = fold(query).split(/\s+/).filter(Boolean);
     const byWord = rows.filter(r => words.every(w => holds(texts.get(r.href) ?? '', w)));
     const filtered = topic !== '' || words.length > 0;
-    const found = filtered ? byWord.filter(r => !topic || r.topics.includes(topic)) : rows.filter(r => r.href !== featured);
+    // unfiltered, the article shown large above is left out, unless it is the only one
+    const found = filtered ? byWord.filter(r => !topic || r.topics.includes(topic)) : rows.length > 1 ? rows.filter(r => r.href !== featured) : rows;
     const total = filtered ? found.length : rows.length;
     const years = [...new Set(found.map(r => r.year))];
     const rest = Math.min(STEP, found.length - shown);

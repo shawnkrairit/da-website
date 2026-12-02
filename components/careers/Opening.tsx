@@ -26,7 +26,7 @@ export default async function Opening() {
                             <span className="hero-fade" style={{ '--step': -3 } as CSSProperties}>{t('h1_b')}</span>
                         </h1>
                         <div className="hero-fade mt-[clamp(14px,2.6svh,28px)]" style={{ '--step': -1 } as CSSProperties}>
-                            <p className="max-w-[40ch] text-balance text-[clamp(1.0625rem,1rem+0.3vw,1.25rem)] leading-[1.5] text-ink-soft lg:max-w-[34ch]">{t('hero_sub')}</p>
+                            <p className="max-w-[40ch] text-balance text-[clamp(1.0625rem,1rem+0.3vw,1.25rem)] leading-[1.5] text-ink-soft lg:max-w-[48ch]">{t('hero_sub')}</p>
                             <div className="mt-[clamp(16px,2.6svh,28px)] flex flex-wrap items-center gap-x-6 gap-y-2">
                                 <a href="#apply" className="btn inline-flex min-h-13 items-center rounded-sm bg-brand px-7 font-medium text-white hover:bg-brand-hover">{t('cta_apply')}</a>
                                 <Link href="/about/people" className="inline-flex min-h-11 items-center font-medium underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">{t('cta_people')}</Link>

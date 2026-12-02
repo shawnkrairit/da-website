@@ -8,8 +8,8 @@ import type { LocaleKey } from './practices'
  * Rules these follow, on purpose:
  * - They gather facts and route the enquiry. They do not give legal advice, and only the
  *   LTR prescreen gives an indication, from criteria checked against the BOI's own text.
- * - No identity numbers, no uploads, no amounts beyond ranges. Documents come later,
- *   through the firm, once it has confirmed it can act.
+ * - No identity numbers, no uploads, no amounts beyond ranges. Documents are sent from a checklist
+ *   page (/prepare/*), with their own consent (Shawn Krairit, 2 December 2026), or later through the firm.
  * - No sensitive personal data (PDPA section 26: criminal record, health, race, religion,
  *   biometrics). The forms hold no explicit consent for it, so it is never asked here, and every
  *   multi-line box says what to leave out. Health cover is asked by type only, never health itself.

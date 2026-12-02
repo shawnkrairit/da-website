@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { PEOPLE } from '@/data/people'
 import { MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
 import { isEmail } from '@/lib/email-rule'
+import { mailboxFor } from '@/data/mailboxes'
 import { verifyTurnstile } from '@/lib/turnstile'
 import { deliverEnquiry } from '@/lib/enquiries'
 
@@ -14,6 +15,8 @@ const schema = z.object({
     phone:        z.string().trim().refine(v => !v || isPhone(v), 'Invalid phone number').optional(),
     contactMethod: z.enum(['email', 'phone']).default('email'),
     practiceArea: z.string().min(1, 'Please select a practice area'),
+    /** the service's key; it decides the mailbox */
+    service:      z.string().max(40).optional(),
     message:      z.string().trim().min(MESSAGE_MIN, `Message must be at least ${MESSAGE_MIN} characters`),
     /** a person on the People page, by slug; anything else is ignored */
     attention:    z.string().optional(),
@@ -49,6 +52,7 @@ export async function POST(req: NextRequest) {
     // ── Delivery: one shared channel for the contact form and the prescreens (see lib/enquiries.ts)
     const delivered = await deliverEnquiry({
         source: 'contact-form',
+        to: mailboxFor(data.service),
         subject: `New enquiry from ${data.name}: ${data.practiceArea}`,
         replyTo: data.email,
         lines: [

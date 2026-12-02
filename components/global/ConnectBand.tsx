@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import AddressText from '@/components/contact/AddressText'
 import SaveContact from '@/components/contact/SaveContact'
 import { RevealItem, Stagger } from '@/components/motion/Reveal'
-import { CONTACT, mapsHref, telHref } from '@/data/contact'
+import { CONTACT, MESSAGING, SOCIAL, mapsHref, telHref } from '@/data/contact'
 import { asLocale } from '@/data/services'
 import { Link } from '@/i18n/navigation'
 
@@ -16,10 +16,10 @@ import { Link } from '@/i18n/navigation'
 export default async function ConnectBand({ title, quiet = false }: { title?: string; quiet?: boolean }) {
     const [t, raw] = await Promise.all([getTranslations('Site'), getLocale()])
     const locale = asLocale(raw)
-    const rows = [
+    const rows: { label: string; value: string; href: string; out?: boolean; small?: boolean }[] = [
         { label: t('connect.call'), value: CONTACT.phoneDisplay[locale], href: telHref },
         { label: t('connect.email'), value: CONTACT.email, href: `mailto:${CONTACT.email}` },
-        { label: 'LinkedIn', value: CONTACT.firmName.en, href: CONTACT.linkedin, out: true },
+        ...MESSAGING.map(x => ({ label: x.label, value: t('social.message'), href: x.href, out: true })),
         { label: t('connect.visit'), value: CONTACT.address[locale], href: mapsHref, out: true, small: true },
     ]
 
@@ -56,7 +56,12 @@ export default async function ConnectBand({ title, quiet = false }: { title?: st
                         </RevealItem>
                     ))}
                 </Stagger>
-                <SaveContact className="mt-6 inline-flex min-h-11 items-center gap-2 underline decoration-rule-strong underline-offset-[5px] hover:decoration-current" />
+                <p className="mt-6 flex flex-wrap items-center gap-x-7">
+                    <SaveContact className="inline-flex min-h-11 items-center gap-2 underline decoration-rule-strong underline-offset-[5px] hover:decoration-current" />
+                    {SOCIAL.map(x => (
+                        <a key={x.label} href={x.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">{x.label}<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden /></a>
+                    ))}
+                </p>
             </div>
         </section>
     )

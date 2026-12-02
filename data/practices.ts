@@ -28,7 +28,7 @@ export const PRACTICES: Practice[] = [
         icon: Plane,
         content: {
             en: {
-                title: 'Immigration & Work Permits',
+                title: 'Immigration & work permits',
                 description: 'Visas, work permits, LTR Visa, BOI & OSSC processing, 90-day reporting and re-entry permits for foreign nationals in Thailand.',
             },
             th: {
@@ -46,7 +46,7 @@ export const PRACTICES: Practice[] = [
         icon: Fingerprint,
         content: {
             en: {
-                title: 'Intellectual Property',
+                title: 'Intellectual property',
                 description: 'Trademarks, patents, copyright and trade secrets: registration, enforcement, licensing and portfolio management.',
             },
             th: {
@@ -82,7 +82,7 @@ export const PRACTICES: Practice[] = [
         icon: Scale,
         content: {
             en: {
-                title: 'Litigation, Mediation & ADR',
+                title: 'Litigation, mediation & ADR',
                 description: 'Commercial litigation across Thai courts, domestic and international arbitration, and structured mediation.',
             },
             th: {
@@ -100,7 +100,7 @@ export const PRACTICES: Practice[] = [
         icon: Users,
         content: {
             en: {
-                title: 'Employment & Labour Law',
+                title: 'Employment & labour law',
                 description: 'Employment contracts, termination & severance, Labour Court litigation, non-compete enforcement and workforce restructuring.',
             },
             th: {
@@ -118,7 +118,7 @@ export const PRACTICES: Practice[] = [
         icon: ShieldCheck,
         content: {
             en: {
-                title: 'Data Privacy & PDPA',
+                title: 'Data privacy & PDPA',
                 description: 'PDPA compliance programmes, DPO appointment advice, breach response, cross-border data transfers and privacy impact assessments.',
             },
             th: {
@@ -154,7 +154,7 @@ export const PRACTICES: Practice[] = [
         icon: Building,
         content: {
             en: {
-                title: 'Real Estate & Property',
+                title: 'Real estate & property',
                 description: 'Condominium acquisition, leasehold structuring, property due diligence, commercial property and construction matters.',
             },
             th: {
@@ -172,7 +172,7 @@ export const PRACTICES: Practice[] = [
         icon: Landmark,
         content: {
             en: {
-                title: 'Banking & Finance',
+                title: 'Banking & finance',
                 description: 'Loan and security documentation, enforcement of loan debts, and financial regulation.',
             },
             th: {
@@ -190,7 +190,7 @@ export const PRACTICES: Practice[] = [
         icon: TrendingUp,
         content: {
             en: {
-                title: 'BOI & Investment Promotion',
+                title: 'BOI & investment promotion',
                 description: 'BOI application strategy, post-promotion compliance, OSSC immigration, EEC & special zone incentives and audit defence.',
             },
             th: {

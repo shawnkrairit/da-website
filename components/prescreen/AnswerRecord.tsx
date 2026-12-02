@@ -2,11 +2,11 @@
 
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Check, Copy, Printer } from 'lucide-react'
 import type { Answers, L, Outcome, Prescreen } from '@/data/prescreens'
 import { CONTACT } from '@/data/contact'
+import Letterhead from '@/components/global/Letterhead'
 import { copyText } from '@/lib/mailto'
 import { plain } from '@/lib/plain'
 import { answersText, mailboxOf, recordRows, resultLines } from './recordText'
@@ -19,11 +19,9 @@ const COPIED_FOR = 2500
 
 /** On paper the sheet is the whole page; the browser's own print command gives the same result as the button. */
 const PRINT_CSS = `
-@page answers { margin: 16mm; }
 @media print {
   body:has(> [data-answer-sheet]) { display: block !important; }
   body:has(> [data-answer-sheet]) > :not([data-answer-sheet]) { display: none !important; }
-  [data-answer-sheet] { page: answers; }
 }`
 
 /** Copy to the clipboard; when the browser refuses, the caller shows the text to copy by hand. */
@@ -137,15 +135,8 @@ function Sheet({ title, mailbox, note, source, foot, locale, children }: { title
     return (
         <div data-answer-sheet className="hidden bg-paper text-[0.875rem] leading-[1.5] text-ink print:block">
             <style>{PRINT_CSS}</style>
-            <div className="flex items-end justify-between gap-8 border-b-2 border-brand pb-4">
-                <Image src="/dejudom-associates-logo-ink.png" width={216} height={44} alt={CONTACT.firmName[locale]} loading="eager" unoptimized className="h-10 w-auto" />
-                <p className="text-right tabular-nums">
-                    {/* the logo is in English only */}
-                    {CONTACT.firmName[locale] !== CONTACT.firmName.en && <>{CONTACT.firmName[locale]}<br /></>}
-                    {CONTACT.phoneDisplay[locale]}<br />{mailbox}
-                </p>
-            </div>
-            <h1 className="mt-6 text-[1.625rem]">{title}</h1>
+            <Letterhead locale={locale} email={mailbox} />
+            <h1 className="text-[1.625rem]">{title}</h1>
             {note && <p className="mt-1">{note}</p>}
             {children}
             <div className="mt-7 break-inside-avoid border-t border-rule-strong pt-3 text-[0.8125rem]">

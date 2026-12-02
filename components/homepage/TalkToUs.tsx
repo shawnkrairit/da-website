@@ -6,8 +6,12 @@ import CopyButton from "@/components/contact/CopyButton";
 import LocalHours from "@/components/contact/LocalHours";
 import { CONTACT, mapsHref, plainAddress, telHref } from "@/data/contact";
 import { practiceAreaFor, practiceAreas } from "@/data/departments";
+import { EXTRA_MAILBOX, mailboxFor } from "@/data/mailboxes";
 import { SERVICES, asLocale } from "@/data/services";
+import PaymentNotice from "@/components/contact/PaymentNotice";
 import ContactForm from "../form/ContactForm";
+import { Link } from "@/i18n/navigation";
+import { ArrowRight } from "lucide-react";
 
 type Props = {
     title?: string
@@ -20,8 +24,8 @@ type Props = {
 }
 
 /** The email address, allowed to wrap only after the @ (never inside "dej-udom" or the domain). */
-export function EmailText() {
-    const [user, domain] = CONTACT.email.split('@')
+export function EmailText({ email = CONTACT.email }: { email?: string }) {
+    const [user, domain] = email.split('@')
     return (
         <span>
             <span className="whitespace-nowrap">{user}@</span><wbr /><span className="whitespace-nowrap">{domain}</span>
@@ -35,6 +39,9 @@ async function TalkToUs({ title, lead, defaultDepartment, headingLevel = 'h2', c
     const locale = asLocale(rawLocale)
     const Heading = headingLevel
     const defaultArea = practiceAreaFor(defaultDepartment, locale)
+    const serviceKey = SERVICES.find(s => s.department === defaultDepartment)?.key
+    const mailbox = mailboxFor(serviceKey)
+    const extra = serviceKey ? EXTRA_MAILBOX[serviceKey] : undefined
     const row = "relative grid grid-cols-1 items-baseline gap-x-4 border-b border-rule py-4 pr-12 sm:grid-cols-[4.5rem_1fr]"
     const label = "text-[0.9375rem] text-ink-soft"
     const value = "inline-flex min-h-11 items-center font-heading text-[1.375rem] leading-snug underline decoration-transparent decoration-1 underline-offset-[5px] transition-colors duration-150 hover:decoration-current"
@@ -67,10 +74,19 @@ async function TalkToUs({ title, lead, defaultDepartment, headingLevel = 'h2', c
                                 <div className={row}>
                                     <dt className={label}>{t('contact.email')}</dt>
                                     <dd>
-                                        <a id="enquire-email" href={`mailto:${CONTACT.email}`} className={value}><EmailText /></a>
-                                        <span className={copy}><CopyButton text={CONTACT.email} label={t('card.copy_email')} target="enquire-email" /></span>
+                                        <a id="enquire-email" href={`mailto:${mailbox}`} className={value}><EmailText email={mailbox} /></a>
+                                        <span className={copy}><CopyButton text={mailbox} label={t('card.copy_email')} target="enquire-email" /></span>
                                     </dd>
                                 </div>
+                                {extra && (
+                                    <div className={row}>
+                                        <dt className={label}>{extra.label[locale]}</dt>
+                                        <dd>
+                                            <a id="enquire-email-2" href={`mailto:${extra.email}`} className={value}><EmailText email={extra.email} /></a>
+                                            <span className={copy}><CopyButton text={extra.email} label={`${t('card.copy_email')}: ${extra.label[locale]}`} target="enquire-email-2" /></span>
+                                        </dd>
+                                    </div>
+                                )}
                                 <div className={row}>
                                     <dt className={label}>{t('contact.visit')}</dt>
                                     <dd>
@@ -80,6 +96,10 @@ async function TalkToUs({ title, lead, defaultDepartment, headingLevel = 'h2', c
                                 </div>
                             </dl>
                             <CallWindow topic={SERVICES.find(s => s.department === defaultDepartment)?.title} className="border-b border-rule" />
+                            {(serviceKey === 'litigation' || serviceKey === 'immigration') && (
+                                <p className="mt-4"><Link href="/urgent" className="inline-flex min-h-11 items-center gap-2 font-medium text-brand underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">{t('urgent.link')}<ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link></p>
+                            )}
+                            <PaymentNotice className="mt-6" />
                         </>
                     )}
                 </div>

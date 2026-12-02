@@ -179,7 +179,7 @@ const LINES: Record<string, Localised> = {
 }
 
 const NOTARIAL = {
-    title: { en: 'Notarial Services', th: 'บริการรับรองเอกสาร', cn: '律师文件认证服务' },
+    title: { en: 'Notarial services', th: 'บริการรับรองเอกสาร', cn: '律师文件认证服务' },
     summary: {
         en: 'Certification of copies, signatures, powers of attorney and sworn statements for use in Thailand and abroad.',
         th: 'การรับรองสำเนาเอกสาร ลายมือชื่อ หนังสือมอบอำนาจ และบันทึกถ้อยคำภายใต้คำสาบาน เพื่อใช้ในประเทศไทยและต่างประเทศ',

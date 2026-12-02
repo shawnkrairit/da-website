@@ -241,3 +241,8 @@
     .band { background: none; }
     .window { clip-path: none; }
 }
+
+/* a link under the prescreens: the documents for the application itself */
+.prepare { margin-top: 20px; }
+.prepare a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.4); text-underline-offset: 5px; }
+.prepare a:hover { text-decoration-color: currentColor; }

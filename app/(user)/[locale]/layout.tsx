@@ -8,6 +8,10 @@ import HistoryFix from '@/components/global/HistoryFix';
 import Footer from '@/components/global/Footer';
 import MobileActionBar from '@/components/global/MobileActionBar';
 import JsonLd from '@/components/global/JsonLd';
+import Letterhead from '@/components/global/Letterhead';
+import PrintSource from '@/components/global/PrintSource';
+import { mailboxFor } from '@/data/mailboxes';
+import { SERVICES, asLocale } from '@/data/services';
 import { siteMenu } from '@/lib/menu';
 import { openGraphFor, SITE_URL, twitterFor } from '@/lib/seo';
 
@@ -37,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** Text only server components read. Everything else goes to the browser, so keep nothing here that a page must not say. */
-const SERVER_ONLY = ['about', 'legal', 'policy', 'contact', 'founder', 'sectors', 'footer', 'expertise', 'connect', 'service', 'proof', 'profile', 'library', 'article'];
+const SERVER_ONLY = ['about', 'legal', 'policy', 'contact', 'founder', 'sectors', 'footer', 'expertise', 'connect', 'service', 'proof', 'profile', 'library', 'article', 'pay', 'prepare'];
 
 function clientMessages(all: Record<string, unknown>) {
     const site = Object.fromEntries(Object.entries(all.Site as Record<string, unknown>).filter(([k]) => !SERVER_ONLY.includes(k)));
@@ -60,12 +64,14 @@ export default async function LocaleLayout({ children, params }: Props) {
                 <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-100 focus:rounded-sm focus:bg-brand focus:px-4 focus:py-2.5 focus:text-white">
                     {tSite('skip')}
                 </a>
+                <Letterhead locale={asLocale(locale)} />
                 <Header menu={siteMenu(locale)} />
                 <main id="main" className="flex-1">
                     {children}
                 </main>
                 <Footer />
-                <MobileActionBar />
+                <PrintSource note={tSite('service.general_info')} />
+                <MobileActionBar mailboxes={Object.fromEntries(SERVICES.map(s => [`/expertise/${s.slug}`, mailboxFor(s.key)]))} />
             </div>
         </NextIntlClientProvider>
     );

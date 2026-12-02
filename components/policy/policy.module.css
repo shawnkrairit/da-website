@@ -63,7 +63,6 @@
 @media (hover: hover) and (pointer: fine) { .phone:hover { color: var(--color-brand); } }
 
 @media print {
-  @page { size: A4; margin: 20mm 18mm; }
   .hero { background: none; color: #000; min-height: 0; }
   .hero * { color: #000; }
   .hero .photo, .hero .shade, .hero .tint, .hero .tabs { display: none; }

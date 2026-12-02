@@ -104,6 +104,26 @@ export const SECTOR_TERMS: Record<string, string[]> = {
 /** The pages that are not a service, prescreen or article. `terms` as above. */
 export const PAGES: { href: string; title: L; terms: string[] }[] = [
     {
+        href: '/prepare/work-permit',
+        title: { en: 'Work permit: what to prepare', th: 'ใบอนุญาตทำงาน: เอกสารที่ต้องเตรียม', cn: '工作许可：需准备的文件' },
+        terms: ['work permit documents', 'work permit checklist', 'WP.46', 'บต.25', 'บต.46', 'medical certificate', 'เอกสารใบอนุญาตทำงาน', 'ต่ออายุใบอนุญาตทำงาน', '工作许可文件', '工作证'],
+    },
+    {
+        href: '/prepare/company-set-up',
+        title: { en: 'Company set-up: what to prepare', th: 'จัดตั้งบริษัท: เอกสารที่ต้องเตรียม', cn: '设立公司：需准备的文件' },
+        terms: ['company registration documents', 'register a company', 'DBD Biz Regist', 'memorandum of association', 'promoters', 'จดทะเบียนบริษัท', 'เอกสารจัดตั้งบริษัท', 'หนังสือบริคณห์สนธิ', '注册公司', '公司注册文件'],
+    },
+    {
+        href: '/prepare/trademark-registration',
+        title: { en: 'Trademark registration: what to prepare', th: 'จดทะเบียนเครื่องหมายการค้า: เอกสารที่ต้องเตรียม', cn: '商标注册：需准备的文件' },
+        terms: ['trademark documents', 'trademark application', 'power of attorney trademark', 'priority claim', 'จดเครื่องหมายการค้า', 'เอกสารจดทะเบียนเครื่องหมายการค้า', 'ก.01', '商标申请文件', '注册商标'],
+    },
+    {
+        href: '/urgent',
+        title: { en: 'Urgent matter?', th: 'มีเรื่องเร่งด่วน?', cn: '有紧急事务？' },
+        terms: ['urgent', 'emergency', 'arrest', 'detained', 'police', 'court date', 'summons', 'overstay', 'deadline', 'ด่วน', 'ฉุกเฉิน', 'ถูกจับ', 'หมายเรียก', 'อยู่เกินกำหนด', '紧急', '被捕', '传票', '逾期居留'],
+    },
+    {
         href: '/start',
         title: { en: 'Find the right service', th: 'ค้นหาบริการที่ตรงกับเรื่องของคุณ', cn: '查找对应的服务' },
         terms: ['not sure', 'help', 'start', 'ไม่แน่ใจ', 'เริ่มต้น', '不确定', '帮助'],

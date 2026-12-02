@@ -51,7 +51,8 @@
         "draft_long": "您的咨询已复制，请粘贴到打开的邮件中。",
         "draft_by_hand": "无法自动复制。请选中下方文字后复制。",
         "attention": "收件人：<n>{name}</n>",
-        "attention_remove": "移除"
+        "attention_remove": "移除",
+        "goes_to": "此咨询将发送至 {email}。"
     },
     "NotFound": {
         "title": "页面未找到",
@@ -108,7 +109,7 @@
             "english_only": "本文仅提供英文版本。",
             "showing": "显示 {count} 篇文章",
             "filter_label": "按主题筛选",
-            "word_label": "按关键词筛选",
+            "word_label": "搜索文章",
             "clear": "清除筛选",
             "none": "没有符合条件的文章。",
             "more": "再显示 {count} 篇",
@@ -128,11 +129,11 @@
             "hours_label": "办公时间",
             "hours": "周一至周五 09:00⁠–⁠18:00（曼谷时间）",
             "photo_alt": "曼谷写字楼之间的高架轨道列车",
-            "ltr_label": "LTR 签证咨询",
             "taxi": "出示给出租车司机",
             "photo_caption": "曼谷街景",
             "jobs": "求职申请",
-            "jobs_link": "前往“加入我们”"
+            "jobs_link": "前往“加入我们”",
+            "departments": "各部门邮箱"
         },
         "service": {
             "home": "首页",
@@ -218,7 +219,6 @@
             "step_only": "第 {n} 步",
             "last_step": "核对并提交",
             "last_step_result": "结果与您的信息",
-            "kept": "您之前的回答保存在此浏览器标签页中。联系信息不会被保存。",
             "start_again": "重新开始",
             "check_answers": "核对您的 {n} 项回答",
             "check_met": "似乎符合",
@@ -387,7 +387,6 @@
         },
         "card": {
             "copy_email": "复制邮箱",
-            "copy_ltr": "复制 LTR 签证邮箱",
             "copy_phone": "复制电话",
             "copy_address": "复制地址",
             "copy_thai": "复制泰文地址",
@@ -454,7 +453,8 @@
             "contents": "目录",
             "documents": "法律文件",
             "print": "打印或保存为 PDF",
-            "note": "预览版：文本与 dejudomlaw.com 于 2026 年 4 月公布的内容一致。"
+            "note": "预览版：文本与 dejudomlaw.com 于 2026 年 4 月公布的内容一致。",
+            "note_privacy": "预览版：文本与 dejudomlaw.com 于 2026 年 4 月公布的内容一致，并于 2026 年 12 月新增第 7 条（通过网站发送的文件）。"
         },
         "founder": {
             "line": "1986 年于曼谷<nb>创立</nb> <nb>Dej-Udom & Associates</nb>。",
@@ -485,7 +485,9 @@
             "show_all": "显示全部姓名",
             "status_found": "找到：{names}",
             "status_dept": "正在显示：{department}",
-            "profile": "查看简介"
+            "profile": "查看简介",
+            "find_lang": "查找姓名或语言",
+            "speaks": "工作语言"
         },
         "profile": {
             "description": "{name}，{department}，Dej-Udom & Associates（泰国曼谷律师事务所）：个人简介与联系方式。",
@@ -533,6 +535,114 @@
             "since": "此后法律可能已有变化。",
             "authors": "作者",
             "ask": "咨询此主题"
+        },
+        "letterhead": {
+            "source": "打印自 {address}"
+        },
+        "pay": {
+            "body": "本所发票不载明银行账户信息。每次转账前，请致电 <tel>{phone}</tel> 核实付款指示，即使电子邮件看似由本所发出。",
+            "more": "查看完整规定",
+            "short": "转账前，请致电本所核实付款指示。"
+        },
+        "prepare": {
+            "title": "LTR 签证：需准备的文件",
+            "crumb": "需准备的文件",
+            "lead": "按申请类别列出泰国投资促进委员会（BOI）要求的文件。准备好后可逐项添加文件，并在本页发送给我们，或打印清单。",
+            "english_only": "BOI 仅以英文发布这些清单。",
+            "category": "您的类别",
+            "pick_one": "以下任选其一",
+            "pick_more": "以下一项或多项",
+            "pick_all": "以下全部",
+            "later": "可稍后提交，届时先以已签署的 Document Request Acknowledgement Form 代替。",
+            "progress": "已添加 {done}/{total} 项",
+            "saved": "文件仅保留在本页面，直至您发送。按下发送前不会发送任何信息。",
+            "clear": "删除所有文件",
+            "print": "打印或保存为 PDF",
+            "next_title": "不确定属于哪一类？",
+            "prescreen": "开始 LTR 预审问卷",
+            "source": "来源：BOI LTR 签证中心《所需文件》（Required Documents），{asOf} 版。已于 {checked} 与 BOI 网站核对。",
+            "official": "BOI 官方清单",
+            "not_advice": "一般信息，不构成法律意见。所需文件视您的具体情况而定。",
+            "link": "LTR 签证：需准备的文件",
+            "next_generic": "不确定哪些适用于您？",
+            "official_generic": "官方清单",
+            "english_items": "本页清单以英文列出。",
+            "wp_title": "工作许可：需准备的文件",
+            "wp_lead": "泰国就业厅要求的文件，适用于首次申请或续签工作许可。准备好后可逐项添加文件，并在本页发送给我们，或打印清单。",
+            "wp_source": "来源：泰国就业厅 บต.25 表格所附文件清单（{asOf} 扫描版）及《政府公报》所载表格。核对日期：{checked}。",
+            "co_title": "设立公司：需准备的文件",
+            "co_lead": "泰国商业发展厅注册私人有限公司所要求的信息和文件。准备好后可逐项添加文件，并在本页发送给我们，或打印清单。",
+            "co_source": "来源：泰国商业发展厅 {asOf} DBD Biz Regist 注册规章（含修订）、中央合伙及公司注册处命令，以及 2026 年 10 月 6 日版指南。核对日期：{checked}。",
+            "tm_title": "商标注册：需准备的文件",
+            "tm_lead": "泰国知识产权厅对商标注册申请所要求的信息和文件。准备好后可逐项添加文件，并在本页发送给我们，或打印清单。",
+            "tm_source": "来源：泰国知识产权厅 {asOf} 版公众指南、有关申请的部长条例及 ก.01 表格。核对日期：{checked}。"
+        },
+        "social": {
+            "message": "给我们发消息"
+        },
+        "urgent": {
+            "title": "有紧急事务？",
+            "lead": "请致电本所，说明事情紧急，并告知截止日期或发生的情况。",
+            "call": "致电",
+            "status_open": "本所现正办公，至曼谷时间 {end}。",
+            "status_closed": "本所现已下班，将于曼谷时间 {start} 开始办公。",
+            "after_title": "非办公时间",
+            "after_body": "请发送电子邮件至 <mail>{email}</mail>，写明您的电话号码、发生的情况及相关截止日期，并在本所办公时间致电。",
+            "message_too": "或通过以下方式给我们发消息：",
+            "prepare_title": "请准备好",
+            "prepare_lead": "以便我们在第一次通话中了解您的事务。在我们确认可以为您提供服务之前，请勿发送文件。",
+            "s1_t": "法院开庭日期或法院截止期限",
+            "s1_1": "法院的通知书或传票",
+            "s1_2": "法院名称和案号",
+            "s1_3": "其中写明的所有日期",
+            "s2_t": "有人被警方或移民局扣留",
+            "s2_1": "护照上的全名及国籍",
+            "s2_2": "被扣留的地点",
+            "s2_3": "发生的时间，以及收到的任何文件",
+            "s3_t": "签证或居留许可即将到期或已经到期",
+            "s3_1": "护照，含签证及最近一次入境章",
+            "s3_2": "居留许可的截止日期",
+            "s3_3": "移民局的任何通知",
+            "s4_t": "政府部门或对方来函中的截止期限",
+            "s4_1": "来函本身",
+            "s4_2": "发件人及来函日期",
+            "s4_3": "其中规定的截止期限",
+            "note": "致电本身不构成律师与委托人关系。该关系仅在您接受本所书面委托条款后成立。",
+            "not_urgent": "不紧急？发送咨询",
+            "link": "有紧急事务？应如何处理"
+        },
+        "upload": {
+            "add": "添加文件",
+            "add_more": "继续添加",
+            "files_for": "{item} 的文件",
+            "remove": "删除 {name}",
+            "err_type": "无法发送 {name}。请使用 PDF、JPEG、PNG 或 HEIC 文件。",
+            "err_size": "{name} 超过 {mb} MB。",
+            "err_count": "每次最多可发送 {n} 个文件。",
+            "err_total": "文件总大小不能超过 {mb} MB。",
+            "go_send": "发送给我们",
+            "title": "发送您的文件",
+            "lead": "请填写您的姓名和需求，然后发送已添加的文件。",
+            "count": "{n} 个文件待发送，共 {size}。",
+            "count_none": "尚未添加文件。请在上方清单中添加。",
+            "missing": "清单上还有 {n} 项尚未添加文件。您可以先发送已有的文件。",
+            "err_none": "请在上方清单中至少添加一个文件。",
+            "message": "您的咨询",
+            "message_placeholder": "您希望我们如何处理这些文件？",
+            "consent": "本人同意 Dej-Udom & Associates 使用上述信息及本人发送的文件（包括其中的健康信息或其他敏感个人信息），以确认能否为本人提供服务并回复本人。本人可随时通过电子邮件 <mail>{email}</mail> 撤回同意。请参阅<policy>隐私政策</policy>。",
+            "err_consent": "请勾选此项后再发送文件。",
+            "send": "发送文件",
+            "sending": "正在发送… {pct}%",
+            "terms": "发送文件本身不构成律师与委托人关系。仅在双方书面确认工作范围和费用后，我们才会开始工作。",
+            "sent": "谢谢您，{name}。我们已收到您的文件，将尽快与您联系。",
+            "preview_title": "此预览版尚不能将文件送达本所",
+            "preview_body": "本所尚未收到您的文件。请发送电子邮件至 <mail>{email}</mail>，或致电 <tel>{phone}</tel>。",
+            "not_sent": "您的文件尚未发送",
+            "blocked_body": "安全验证未能加载。请将文件通过电子邮件发送至 <mail>{email}</mail>，或致电 <tel>{phone}</tel>。",
+            "error_body": "出现错误。请重试，或将文件通过电子邮件发送至 <mail>{email}</mail>。",
+            "too_large_body": "文件总大小超出本页可发送的上限。请分批发送，或通过电子邮件发送至 <mail>{email}</mail>。",
+            "type_body": "其中一个文件不是 PDF、JPEG、PNG 或 HEIC 格式，因此未发送任何文件。请删除该文件后重新发送，或通过电子邮件发送至 <mail>{email}</mail>。",
+            "keep": "如您未成为本所客户，我们将在收到您的文件后 {days} 天内将其删除。"
         }
     }
 }

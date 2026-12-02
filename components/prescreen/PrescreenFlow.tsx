@@ -41,26 +41,11 @@ function reachable(p: Prescreen, a: Answers, target: number) {
     return gap === -1 ? last : gap
 }
 
-/** Answers and step only: contact details are never stored. */
+/**
+ * Every prescreen starts at its first question (Shawn Krairit, 2 December 2026): nothing is kept between visits.
+ * An earlier version kept answers in the tab under this key; they are cleared on arrival.
+ */
 const storageKey = (slug: string) => `prescreen:${slug}`
-
-function load(slug: string): { answers: Answers; step: number } | null {
-    try {
-        const raw = JSON.parse(sessionStorage.getItem(storageKey(slug)) ?? 'null')
-        if (!raw || typeof raw.answers !== 'object' || raw.answers === null || !Number.isInteger(raw.step)) return null
-        const answers: Answers = {}
-        // a question that has since been removed is not carried on
-        const known = new Set(prescreenBySlug(slug)?.steps.flatMap(s => s.questions.map(q => q.id)))
-        for (const [k, v] of Object.entries(raw.answers)) {
-            if (known.has(k) && (typeof v === 'string' || (Array.isArray(v) && v.every(x => typeof x === 'string')))) answers[k] = v as string | string[]
-        }
-        return { answers, step: raw.step }
-    } catch { return null }
-}
-
-function save(slug: string, answers: Answers, step: number) {
-    try { sessionStorage.setItem(storageKey(slug), JSON.stringify({ answers, step })) } catch { /* storage unavailable: carry on without it */ }
-}
 
 function forget(slug: string) {
     try { sessionStorage.removeItem(storageKey(slug)) } catch { /* nothing to clear */ }
@@ -132,8 +117,6 @@ function PrescreenFlow({ slug }: { slug: string }) {
     const [consent, setConsent] = useState({ data: false, notAdvice: false })
     // fields that failed the last attempt to send; each clears as soon as it is changed
     const [flagged, setFlagged] = useState<string[]>([])
-    // answers were restored from this browser tab
-    const [kept, setKept] = useState(false)
     // "Start again" was used: the notice stays until the next step, the old answers (in memory only) until the next answer
     const [cleared, setCleared] = useState(false)
     const [undo, setUndo] = useState<{ answers: Answers; contact: typeof NO_CONTACT; consent: typeof consent; step: number } | null>(null)
@@ -153,7 +136,6 @@ function PrescreenFlow({ slug }: { slug: string }) {
     const noticeRef = useRef<HTMLParagraphElement>(null)
     const formRef = useRef<HTMLFormElement>(null)
     const early = useRef<Answers>({})
-    const restored = useRef(false)
     const focusNext = useRef<string | null>(null)
     const fallbackRef = useRef<HTMLDivElement>(null)
     const sendRef = useRef<HTMLButtonElement>(null)
@@ -175,7 +157,6 @@ function PrescreenFlow({ slug }: { slug: string }) {
 
     const move = (to: number) => {
         setMissing([])
-        setKept(false)
         setCleared(false)
         setUndo(null)
         setCommitted(answers)
@@ -190,38 +171,37 @@ function PrescreenFlow({ slug }: { slug: string }) {
         if (Object.keys(early.current).length) queueMicrotask(() => setAnswers(a => ({ ...early.current, ...a })))
     }, [slug, uid])
 
-    // restore an unfinished prescreen after mount (never during render, so the server markup matches)
+    // every visit starts at the first question: clear what an earlier version kept, and after a reload in the
+    // middle, make this history entry step 0 again so Back leaves the page instead of walking through empty steps
     useEffect(() => {
-        const id = window.setTimeout(() => {
-            restored.current = true
-            const saved = load(slug)
-            const form = prescreenBySlug(slug)
-            if (!form) return
-            if (!saved) {
-                if (Object.keys(early.current).length) save(slug, early.current, 0)
-                return
-            }
-            const answers = { ...saved.answers, ...early.current }
-            const to = reachable(form, answers, saved.step)
-            shownView.current = to // restoring is not a move: no focus, no scroll
-            setAnswers(answers)
-            setCommitted(answers)
-            setNav({ step: to, dir: 0 })
-            setKept(true)
-            pushSteps(slug, historyStep(slug), to)
-            // a reload keeps the old scroll position: bring the notice at the top of the card back into view
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-                const card = cardRef.current
-                if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' })
-            }))
-        }, 0)
-        return () => window.clearTimeout(id)
+        forget(slug)
+        if (historyStep(slug) > 0) window.history.replaceState({ ...(window.history.state ?? {}), prescreen: slug, prescreenStep: 0 }, '')
     }, [slug])
 
+    // a page the browser kept for its Back button comes back as it was left: start it again from the first question
     useEffect(() => {
-        if (!restored.current || status === 'sent' || Object.keys(answers).length === 0) return
-        save(slug, answers, step)
-    }, [slug, answers, step, status])
+        const onShow = (e: PageTransitionEvent) => {
+            if (!e.persisted) return
+            setAnswers({})
+            setCommitted({})
+            setContact(NO_CONTACT)
+            setConsent({ data: false, notAdvice: false })
+            setFlagged([])
+            setMissing([])
+            setEditing(false)
+            setOpenReview(false)
+            setUndo(null)
+            setCleared(false)
+            setCfToken(null)
+            setStatus('idle')
+            shownView.current = 0
+            setNav({ step: 0, dir: 0 })
+            formRef.current?.reset()
+            if (historyStep(slug) > 0) window.history.replaceState({ ...(window.history.state ?? {}), prescreen: slug, prescreenStep: 0 }, '')
+        }
+        window.addEventListener('pageshow', onShow)
+        return () => window.removeEventListener('pageshow', onShow)
+    }, [slug])
 
     // browser Back and Forward move between steps
     useEffect(() => {
@@ -229,7 +209,6 @@ function PrescreenFlow({ slug }: { slug: string }) {
         const onPop = () => {
             const to = reachable(p, answers, historyStep(slug))
             setMissing([])
-            setKept(false)
             setCommitted(answers)
             if (to >= visibleSteps(p, answers).length) setEditing(false)
             setNav(n => (n.step === to ? n : { step: to, dir: to > n.step ? 1 : -1 }))
@@ -321,7 +300,6 @@ function PrescreenFlow({ slug }: { slug: string }) {
         setFlagged([])
         setMissing([])
         setEditing(false)
-        setKept(false)
         setOpenReview(false)
         setCfToken(null)
         setStatus('idle')
@@ -491,12 +469,6 @@ function PrescreenFlow({ slug }: { slug: string }) {
                 {/* method="post": even a native submit can never put answers into the web address */}
                 {/* autoComplete off: the browser does not bring back answers that "Start again" cleared */}
                 <form ref={formRef} method="post" noValidate autoComplete="off" onSubmit={e => { e.preventDefault(); if (onDetails) submit(); else next() }}>
-                    {/* what was kept from earlier; the live region is always there so the notice is announced */}
-                    <div className={kept ? 'mb-5 rounded-sm bg-tint px-4 py-3' : undefined}>
-                        <p role="status">{kept ? t('kept') : ''}</p>
-                        {kept && <button type="button" onClick={restart} className={`${linkCls} inline-flex min-h-11 cursor-pointer items-center`}>{t('start_again')}</button>}
-                    </div>
-
                     {cleared && (
                         <div className="mb-5 flex flex-wrap items-center gap-x-3 rounded-sm bg-tint px-4 py-3">
                             <p ref={noticeRef} tabIndex={-1} className="outline-none">{t('cleared')}</p>

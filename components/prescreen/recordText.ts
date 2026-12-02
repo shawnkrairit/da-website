@@ -1,5 +1,5 @@
 import { answerText, visibleSteps, type Answers, type L, type Outcome, type Prescreen } from '@/data/prescreens'
-import { CONTACT } from '@/data/contact'
+import { mailboxFor } from '@/data/mailboxes'
 import { DRAFT_NOTICE, type Draft } from '@/lib/mailto'
 import { plain } from '@/lib/plain'
 
@@ -34,7 +34,7 @@ export function answersText(p: Prescreen, answers: Answers, locale: Locale, blan
 }
 
 /** Where this form's emails go. */
-export const mailboxOf = (p: Prescreen) => p.email ?? CONTACT.email
+export const mailboxOf = (p: Prescreen) => p.email ?? mailboxFor(p.service)
 
 /**
  * The email draft: the title, the answers and the notice. A Chinese draft carries the English text below it,

@@ -51,7 +51,8 @@
         "draft_long": "Your enquiry is copied. Paste it into the email that opens.",
         "draft_by_hand": "Copying did not work here. Select the text below and copy it.",
         "attention": "For the attention of <n>{name}</n>",
-        "attention_remove": "Remove"
+        "attention_remove": "Remove",
+        "goes_to": "This enquiry goes to {email}."
     },
     "NotFound": {
         "title": "Page not found",
@@ -108,7 +109,7 @@
             "english_only": "This article is available in English.",
             "showing": "{count, plural, one {# article} other {# articles}} shown",
             "filter_label": "Filter by topic",
-            "word_label": "Filter by word",
+            "word_label": "Search articles",
             "clear": "Clear filters",
             "none": "No articles match.",
             "more": "Show {count} more",
@@ -128,11 +129,11 @@
             "hours_label": "Office hours",
             "hours": "Monday–Friday, 09:00⁠–⁠18:00 (Bangkok)",
             "photo_alt": "A train on an elevated line between office towers in Bangkok",
-            "ltr_label": "LTR visa enquiries",
             "taxi": "For your taxi driver",
             "photo_caption": "A street in Bangkok",
             "jobs": "Applying for a job?",
-            "jobs_link": "See Careers"
+            "jobs_link": "See careers",
+            "departments": "Department emails"
         },
         "service": {
             "home": "Home",
@@ -218,7 +219,6 @@
             "step_only": "Step {n}",
             "last_step": "Review and send",
             "last_step_result": "Result and details",
-            "kept": "We kept your earlier answers in this browser tab. Contact details are not stored.",
             "start_again": "Start again",
             "check_answers": "Check your {n, plural, one {# answer} other {# answers}}",
             "check_met": "Appears met",
@@ -387,7 +387,6 @@
         },
         "card": {
             "copy_email": "Copy email",
-            "copy_ltr": "Copy LTR visa email",
             "copy_phone": "Copy phone",
             "copy_address": "Copy address",
             "copy_thai": "Copy the address in Thai",
@@ -454,7 +453,8 @@
             "contents": "Contents",
             "documents": "Legal documents",
             "print": "Print or save as PDF",
-            "note": "Preview: text as published on dejudomlaw.com, April 2026."
+            "note": "Preview: text as published on dejudomlaw.com, April 2026.",
+            "note_privacy": "Preview: text as published on dejudomlaw.com in April 2026, with section 7 on documents sent from the website added in December 2026."
         },
         "founder": {
             "line": "Established the practice of <nb>Dej-Udom & Associates</nb> in Bangkok in 1986.",
@@ -485,7 +485,9 @@
             "show_all": "Show all names",
             "status_found": "Found: {names}",
             "status_dept": "Showing {department}",
-            "profile": "Profile"
+            "profile": "Profile",
+            "find_lang": "Find a name or a language",
+            "speaks": "Works in"
         },
         "profile": {
             "description": "{name}, {department}, Dej-Udom & Associates, Bangkok: biography and contact details.",
@@ -533,6 +535,114 @@
             "since": "The law may have changed since.",
             "authors": "Authors",
             "ask": "Ask about this subject"
+        },
+        "letterhead": {
+            "source": "Printed from {address}"
+        },
+        "pay": {
+            "body": "Our invoices do not show bank details. Before any transfer, call <tel>{phone}</tel> to confirm the payment instructions, even when an email seems to come from us.",
+            "more": "The full rule",
+            "short": "Before you transfer money, confirm the payment instructions with us by phone."
+        },
+        "prepare": {
+            "title": "LTR visa: what to prepare",
+            "crumb": "What to prepare",
+            "lead": "The documents the BOI asks for, by category. Add each one as you gather it and send them to us from this page, or print the list.",
+            "english_only": "The BOI publishes these lists in English only.",
+            "category": "Your category",
+            "pick_one": "One of these",
+            "pick_more": "One or more of these",
+            "pick_all": "All of these",
+            "later": "You may file this later, with a signed Document Request Acknowledgement Form in its place.",
+            "progress": "{done} of {total} added",
+            "saved": "Files stay on this page until you send them. Nothing is sent before you press Send.",
+            "clear": "Remove all files",
+            "print": "Print or save as PDF",
+            "next_title": "Not sure of your category?",
+            "prescreen": "Start the LTR prescreen",
+            "source": "Source: BOI LTR Visa Unit, Required Documents, as of {asOf}. Checked against the BOI website on {checked}.",
+            "official": "The BOI's lists",
+            "not_advice": "General information, not legal advice. The documents you need depend on your case.",
+            "link": "LTR visa: what to prepare",
+            "next_generic": "Not sure what applies to you?",
+            "official_generic": "The official list",
+            "english_items": "",
+            "wp_title": "Work permit: what to prepare",
+            "wp_lead": "The documents the Department of Employment asks for, for a first permit or a renewal. Add each one as you gather it and send them to us from this page, or print the list.",
+            "wp_source": "Source: Department of Employment, its checklist for form บต.25 (scan of {asOf}) and the form published in the Royal Gazette. Checked on {checked}.",
+            "co_title": "Company set-up: what to prepare",
+            "co_lead": "The information and documents the Department of Business Development asks for to register a private limited company. Add each document as you gather it and send them to us from this page, or print the list.",
+            "co_source": "Source: Department of Business Development, its DBD Biz Regist regulation of {asOf} as amended, the orders of its Central Registration Office, and its guide of 6 October 2026. Checked on {checked}.",
+            "tm_title": "Trademark registration: what to prepare",
+            "tm_lead": "The information and documents the Department of Intellectual Property asks for with a trademark application. Add each document as you gather it and send them to us from this page, or print the list.",
+            "tm_source": "Source: Department of Intellectual Property, its citizen's guide of {asOf}, the ministerial regulation on applications and form ก.01. Checked on {checked}."
+        },
+        "social": {
+            "message": "Message us"
+        },
+        "urgent": {
+            "title": "Urgent matter?",
+            "lead": "Call the office. Say that it is urgent, and give the deadline or tell us what has happened.",
+            "call": "Call",
+            "status_open": "The office is open now, until {end} Bangkok time.",
+            "status_closed": "The office is closed now. It opens {start}, Bangkok time.",
+            "after_title": "Outside office hours",
+            "after_body": "Email <mail>{email}</mail> with your phone number, what has happened and any deadline, and call when the office opens.",
+            "message_too": "Or message us:",
+            "prepare_title": "What to have ready",
+            "prepare_lead": "It helps us understand your matter on the first call. Please do not send documents until we have confirmed that we can act for you.",
+            "s1_t": "A court date or a court deadline",
+            "s1_1": "The letter or summons from the court",
+            "s1_2": "The name of the court and the case number",
+            "s1_3": "Every date it gives",
+            "s2_t": "Someone is held by the police or by Immigration",
+            "s2_1": "Their full name as in their passport, and their nationality",
+            "s2_2": "Where they are held",
+            "s2_3": "When it happened, and any paper they were given",
+            "s3_t": "A visa or permission to stay that is ending or has ended",
+            "s3_1": "The passport, with the visa and the latest entry stamp",
+            "s3_2": "The date the permission to stay ends, or ended",
+            "s3_3": "Any notice from Immigration",
+            "s4_t": "A deadline in a letter from a government office or another party",
+            "s4_1": "The letter itself",
+            "s4_2": "Who sent it, and its date",
+            "s4_3": "The deadline it gives",
+            "note": "A call does not by itself create a lawyer–client relationship. That begins only when you accept our written engagement terms.",
+            "not_urgent": "Not urgent? Send an enquiry",
+            "link": "Urgent matter? What to do"
+        },
+        "upload": {
+            "add": "Add file",
+            "add_more": "Add more",
+            "files_for": "Files for {item}",
+            "remove": "Remove {name}",
+            "err_type": "{name} cannot be sent. Please use a PDF, JPEG, PNG or HEIC file.",
+            "err_size": "{name} is larger than {mb} MB.",
+            "err_count": "You can send up to {n} files at a time.",
+            "err_total": "Together the files can be up to {mb} MB.",
+            "go_send": "Send them to us",
+            "title": "Send your documents",
+            "lead": "Tell us who you are and what you need, then send the files you have added.",
+            "count": "{n, plural, one {# file} other {# files}} ready to send, {size}.",
+            "count_none": "No files added yet. Add them on the list above.",
+            "missing": "No file yet for {n, plural, one {# item} other {# items}} on the list. You can send what you have now.",
+            "err_none": "Please add at least one file on the list above.",
+            "message": "Your enquiry",
+            "message_placeholder": "What would you like us to do with these documents?",
+            "consent": "I consent to Dej-Udom & Associates using these details and the documents I send, including any health or other sensitive personal information in them, to check whether it can act for me and to reply. I may withdraw this consent at any time by email to <mail>{email}</mail>. See the <policy>privacy policy</policy>.",
+            "err_consent": "Please tick this box to send your documents.",
+            "send": "Send documents",
+            "sending": "Sending… {pct}%",
+            "terms": "Sending documents does not by itself make us your lawyers. Work starts only after we agree the scope and fee in writing.",
+            "sent": "Thank you, {name}. We have your documents and will get back to you shortly.",
+            "preview_title": "This preview does not send documents yet",
+            "preview_body": "Your documents have not reached the firm. Please email them to <mail>{email}</mail> or call <tel>{phone}</tel>.",
+            "not_sent": "Your documents have not been sent",
+            "blocked_body": "The security check did not load here. Please email your documents to <mail>{email}</mail> or call <tel>{phone}</tel>.",
+            "error_body": "Something went wrong. Please try again, or email your documents to <mail>{email}</mail>.",
+            "too_large_body": "Together the files are too large to send here. Please send fewer at a time, or email them to <mail>{email}</mail>.",
+            "type_body": "One of the files is not a PDF, JPEG, PNG or HEIC file, so nothing was sent. Please remove it and send again, or email your documents to <mail>{email}</mail>.",
+            "keep": "Unless you become our client, we delete your documents within {days} days of receiving them."
         }
     }
 }

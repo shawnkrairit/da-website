@@ -387,10 +387,31 @@ main:has([data-connect]) ~ footer [data-reach], main:has([data-connect="card"]) 
 @media (max-height: 500px) { .action-bar { display: none; } }
 @media (max-width: 1023px) and (min-height: 501px) { html { scroll-padding-bottom: calc(56px + env(safe-area-inset-bottom)); } }
 
-/* print: nothing is hidden by the reveal system, and the bars do not print */
+/* ── Print: every page and record under the same letterhead (components/global/Letterhead.tsx), on A4.
+   The menu, the phone bar, the closing contact band and the footer stay on screen: the letterhead carries them. */
+.letterhead, .print-source { display: none; }
 @media print {
+  @page { size: A4; margin: 14mm 16mm 16mm; }
   .reveal-armed { opacity: 1 !important; transform: none !important; }
-  header, .action-bar { display: none !important; }
+  header.sticky, .action-bar, .preview-tag, [data-connect], body footer { display: none !important; }
+  .letterhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 24pt; padding-bottom: 9pt; margin-bottom: 18pt; border-bottom: 1.5pt solid var(--color-brand); color: #000; font-size: 8.5pt; line-height: 1.45; break-inside: avoid; }
+  .letterhead img { height: 32pt; width: auto; }
+  .letterhead p { text-align: right; max-width: 62%; }
+  .letterhead span { display: block; }
+  .letterhead [lang="th"] { font-family: var(--font-plex-thai), var(--font-plex), sans-serif; font-weight: 500; }
+  .print-source { display: block; margin-top: 18pt; padding-top: 7pt; border-top: 0.75pt solid var(--color-rule-strong); color: #333; font-size: 8.5pt; line-height: 1.45; break-inside: avoid; }
+  .print-source span { display: block; }
+  /* paper has no dark grounds: text set white on a photo or on green prints in ink, and shades and backdrops go */
+  .on-dark, .on-dark *, .on-photo, .on-photo * { color: #000 !important; }
+  .hero-shade, .hero-photo { display: none !important; }
+  /* the home opening sits under the see-through menu on screen; on paper it follows the letterhead */
+  main > section.on-photo:first-child { margin-top: 0 !important; min-height: 0 !important; }
+  main > section.on-photo:first-child .hero-inner { padding-block: 0 12pt !important; }
+  /* service tiles: the panel's words, without the photo or the hover layout */
+  .tile { height: auto !important; aspect-ratio: auto !important; }
+  .tile-photo, .tile-base { display: none !important; }
+  .tile-panel { position: static !important; transform: none !important; max-height: none !important; }
+  .tile-summary { display: block !important; }
 }
 
 /* native disclosures open and close smoothly where the browser supports it */

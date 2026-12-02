@@ -43,7 +43,7 @@
 .serviceText { display: block; min-width: 0; transition: transform 500ms var(--ease-out); }
 .serviceName { display: block; font-size: clamp(1.375rem, 1rem + 1.15vw, 2.25rem); line-height: 1.16; letter-spacing: -0.018em; text-wrap: balance; }
 :lang(th) .serviceName, :lang(zh-Hans) .serviceName { font-size: clamp(1.25rem, 1rem + 0.85vw, 1.875rem); line-height: 1.4; letter-spacing: 0; }
-.serviceLine { display: none; margin-top: 5px; text-wrap: balance; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-soft); }
+.serviceLine { display: none; margin-top: 5px; text-wrap: pretty; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-soft); }
 :lang(zh-Hans) .serviceLine { word-break: keep-all; overflow-wrap: anywhere; }
 .arrow { transition: transform 420ms var(--ease-out); }
 .service:focus-visible::after { transform: none; }
