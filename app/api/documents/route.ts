@@ -25,8 +25,12 @@ const fields = z.object({
 const fail = (status: number, error: string) => NextResponse.json({ error }, { status })
 
 export async function POST(req: NextRequest) {
-    // refuse an oversized request before reading it; the multipart wrapping adds a little to the files
-    if (Number(req.headers.get('content-length') ?? 0) > MAX_TOTAL + 1024 * 1024) return fail(413, 'too_large')
+    // refuse an oversized request before reading it; the multipart wrapping adds a little to the files.
+    // A request that does not state its length (chunked) is refused too: the server holds the whole form in memory,
+    // and only a stated length lets it say no first. Browsers always state it for a form they send.
+    const length = Number(req.headers.get('content-length'))
+    if (!Number.isFinite(length) || length <= 0) return fail(411, 'length')
+    if (length > MAX_TOTAL + 1024 * 1024) return fail(413, 'too_large')
 
     let form: FormData
     try { form = await req.formData() } catch { return fail(400, 'invalid') }
