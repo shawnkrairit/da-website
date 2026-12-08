@@ -12,5 +12,5 @@ export function generateStaticParams() {
 
 export async function GET(_: Request, { params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params
-    return Response.json(buildIndex(asLocale(locale)), { headers: { 'X-Robots-Tag': 'noindex' } })
+    return Response.json(await buildIndex(asLocale(locale)), { headers: { 'X-Robots-Tag': 'noindex' } })
 }

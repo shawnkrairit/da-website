@@ -112,6 +112,7 @@ export default function SendDocuments({ checklist, category, mailbox, files, mis
         if (v.phone.trim()) body.set('phone', v.phone.trim())
         body.set('message', v.message.trim())
         body.set('consent', 'true')
+        body.set('locale', locale)
         body.set('cfToken', cfToken)
         for (const x of files) body.append(`f:${x.id}`, x.file, x.file.name)
 

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { PEOPLE } from '@/data/people'
+import { getContent } from '@/lib/content'
 import { MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
 import { isEmail } from '@/lib/email-rule'
 import { mailboxFor } from '@/data/mailboxes'
@@ -23,6 +23,8 @@ const schema = z.object({
     /** the box above Send must be ticked */
     consent:      z.literal(true, 'Consent is needed'),
     cfToken:      z.string().min(1, 'Missing Turnstile token'),
+    /** the page's language, for the reply that says the enquiry arrived */
+    locale:       z.enum(['en', 'th', 'cn']).optional(),
 }).refine(d => d.contactMethod !== 'phone' || !!d.phone, {
     path: ['phone'],
     message: 'A phone number is needed for contact by phone',
@@ -42,7 +44,7 @@ export async function POST(req: NextRequest) {
     }
 
     const { cfToken, ...data } = result.data
-    const person = PEOPLE.find(p => p.slug === data.attention)
+    const person = (await getContent()).people.find(p => p.slug === data.attention)
 
     // ── Turnstile verification
     if (!await verifyTurnstile(cfToken)) {
@@ -52,6 +54,11 @@ export async function POST(req: NextRequest) {
     // ── Delivery: one shared channel for the contact form and the prescreens (see lib/enquiries.ts)
     const delivered = await deliverEnquiry({
         source: 'contact-form',
+        kind: `Contact form: ${data.practiceArea}`,
+        name: data.name,
+        phone: data.phone || undefined,
+        locale: data.locale,
+        route: `contact:${data.service || 'none'}`,
         to: mailboxFor(data.service),
         subject: `New enquiry from ${data.name}: ${data.practiceArea}`,
         replyTo: data.email,

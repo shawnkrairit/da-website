@@ -367,6 +367,7 @@ function Header({ menu }: { menu: SiteMenu }) {
                             <SectionLink path="/contact" id="enquire" prefetch={open ? null : false} className="btn inline-flex min-h-12 items-center rounded-sm bg-brand px-6 font-medium text-white hover:bg-brand-hover">{t('v3.cta_enquire')}</SectionLink>
                             <a href={telHref} className="inline-flex min-h-12 items-center gap-2 px-2 font-medium tabular-nums"><Phone size={16} strokeWidth={1.75} aria-hidden />{CONTACT.phoneDisplay[locale]}</a>
                         </div>
+                        <Link href="/urgent" prefetch={open ? null : false} className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium underline decoration-gold underline-offset-[5px]">{t('urgent.link')}<ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link>
                         <div className="mt-6"><LocaleSwitcher /></div>
                     </div>
                 </nav>

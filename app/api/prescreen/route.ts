@@ -64,6 +64,6 @@ export async function POST(req: NextRequest) {
         }
     }
 
-    const delivered = await deliverEnquiry({ source: 'prescreen', to: mailboxOf(p), subject: `Prescreen: ${p.title.en} from ${contact.name}`, replyTo: contact.email, lines })
+    const delivered = await deliverEnquiry({ source: 'prescreen', kind: `Prescreen: ${p.title.en}`, name: contact.name, phone: contact.phone || undefined, locale, route: `prescreen:${p.key}`, to: mailboxOf(p), subject: `Prescreen: ${p.title.en} from ${contact.name}`, replyTo: contact.email, lines })
     return NextResponse.json({ ok: true, delivered })
 }

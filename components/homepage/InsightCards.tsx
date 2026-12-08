@@ -6,12 +6,13 @@ import { Link } from "@/i18n/navigation";
 import ArticleTitle from "@/components/insights/ArticleTitle";
 import LibraryLink from "@/components/library/LibraryLink";
 import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
-import { ARTICLES, articleDate, articlePath, articlePhoto, photoName, wordsLang, type Article } from "@/data/articles";
+import { getContent } from "@/lib/content";
+import { articleDate, articlePath, articlePhoto, photoName, wordsLang, type Article } from "@/data/articles";
 import { SERVICES, asLocale } from "@/data/services";
 
 /** The newest article, then the newest two on other topics. */
-function pick(): [Article | undefined, Article[]] {
-    const [lead, ...rest] = ARTICLES;
+function pick(articles: Article[]): [Article | undefined, Article[]] {
+    const [lead, ...rest] = articles;
     const topics = new Set(lead?.topics.slice(0, 1));
     const others = rest.filter(a => {
         if (topics.has(a.topics[0])) return false;
@@ -25,7 +26,7 @@ function pick(): [Article | undefined, Article[]] {
 async function InsightCards() {
     const [t, rawLocale] = await Promise.all([getTranslations('Site'), getLocale()]);
     const locale = asLocale(rawLocale);
-    const [lead, others] = pick();
+    const [lead, others] = pick((await getContent()).articles);
     if (!lead) return null;
     const lang = wordsLang(locale);
     const alone = others.length === 0;

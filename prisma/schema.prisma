@@ -18,6 +18,21 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  /// admin: everything, the team and settings. head: their departments, and assigns work. staff: their departments
+  role          String    @default("staff")
+  /// department keys (lib/desk.ts); an admin sees all of them
+  departments   String[]  @default([])
+  /// may publish insights on the website; an admin always may (chosen by an admin on the Team page)
+  publishInsights Boolean @default(false)
+  /// false: cannot sign in (turned off on the Team page); nothing they did is deleted
+  active        Boolean   @default(true)
+  /// a password the admin made: they choose their own at the next sign-in
+  mustChangePassword Boolean @default(false)
+  /// set at each sign-in; kept when sessions are ended (sign-in turned off, new temporary password)
+  lastSignInAt  DateTime?
+  assigned      Enquiry[]      @relation("assigned")
+  notes         EnquiryNote[]
+  events        EnquiryEvent[]
 
   @@unique([email])
   @@map("user")
@@ -157,4 +172,198 @@ model InsightDepartment {
 
   @@id([insightId, departmentId])
   @@map("insight_department")
+}
+
+/// Everything sent from the website: the contact form, a prescreen, or documents from a checklist page
+model Enquiry {
+  id           String         @id @default(uuid())
+  /// shown as DA-00012
+  number       Int            @unique @default(autoincrement())
+  /// contact-form | prescreen | documents
+  source       String
+  /// what it is, as the firm reads it: "Prescreen: LTR visa"
+  kind         String
+  /// department key (lib/desk.ts)
+  department   String
+  /// the department mailbox it belongs to
+  mailbox      String
+  name         String
+  email        String
+  phone        String?
+  /// the language the sender used: en | th | cn
+  locale       String         @default("en")
+  subject      String
+  body         String
+  /// new | open | done
+  status       String         @default("new")
+  assignedToId String?
+  assignedTo   User?          @relation("assigned", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  files        EnquiryFile[]
+  notes        EnquiryNote[]
+  emails       EmailLog[]
+  events       EnquiryEvent[]
+
+  @@index([status, department])
+  @@index([createdAt])
+  @@map("enquiry")
+}
+
+/// A document sent with an enquiry. Kept in private storage and deleted on deleteAt unless the sender became a client
+model EnquiryFile {
+  id         String    @id @default(uuid())
+  enquiryId  String
+  enquiry    Enquiry   @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  /// the checklist item: "Personal documents › Passport"
+  item       String
+  name       String
+  type       String
+  size       Int
+  /// where the file is kept; null once it is deleted
+  storageKey String?
+  deleteAt   DateTime
+  /// the sender became a client and the file moved to the client file
+  keptAt     DateTime?
+  deletedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([enquiryId])
+  @@index([deleteAt])
+  @@map("enquiry_file")
+}
+
+/// A note the team writes on an enquiry; the sender never sees it
+model EnquiryNote {
+  id        String   @id @default(uuid())
+  enquiryId String
+  enquiry   Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  authorId  String?
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  text      String
+  createdAt DateTime @default(now())
+
+  @@index([enquiryId])
+  @@map("enquiry_note")
+}
+
+/// Every automatic email: to whom, what it said, and whether it went
+model EmailLog {
+  id        String   @id @default(uuid())
+  enquiryId String
+  enquiry   Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  /// department | acknowledgement
+  kind      String
+  /// the addresses, comma-separated
+  to        String
+  /// addresses that got a copy, comma-separated
+  cc        String?
+  subject   String
+  body      String
+  /// sent | not-sent | failed
+  status    String
+  detail    String?
+  createdAt DateTime @default(now())
+
+  @@index([enquiryId])
+  @@map("email_log")
+}
+
+/// Who did what to an enquiry: opened it, assigned it, changed its status, downloaded a file
+model EnquiryEvent {
+  id        String   @id @default(uuid())
+  enquiryId String
+  enquiry   Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  what      String
+  createdAt DateTime @default(now())
+
+  @@index([enquiryId])
+  @@map("enquiry_event")
+}
+
+/// A person on the website's People pages. `published` is what the website shows; `draft` holds edits not yet
+/// published. Both are { person, profile } as in data/people.ts and data/profiles.ts (lib/content.ts reads them).
+model WebPerson {
+  slug          String    @id
+  /// the firm's order of rank: the People page lists people in this order
+  order         Int
+  published     Json?
+  draft         Json?
+  /// taken off the website, kept here
+  hidden        Boolean   @default(false)
+  updatedAt     DateTime  @updatedAt
+  updatedBy     String?
+  publishedAt   DateTime?
+  publishedBy   String?
+
+  @@map("web_person")
+}
+
+/// An article on the Insights pages, as data/articles.ts describes one. Same draft and publish as WebPerson.
+model WebInsight {
+  slug          String    @id
+  published     Json?
+  draft         Json?
+  hidden        Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  updatedBy     String?
+  publishedAt   DateTime?
+  publishedBy   String?
+
+  @@map("web_insight")
+}
+
+/// Every save, publish and hide on people and insights: who, what, when
+model ContentChange {
+  id        String   @id @default(uuid())
+  /// person | insight
+  kind      String
+  slug      String
+  userName  String
+  what      String
+  createdAt DateTime @default(now())
+
+  @@index([kind, slug])
+  @@map("content_change")
+}
+
+/// A department of the back office: its Inbox, the addresses its emails go to, and its name for the sender.
+/// Edited on the "Who gets emails" page; first filled from lib/desk.ts.
+model DeskDepartment {
+  key        String   @id
+  name       String
+  /// the name the sender reads in the note we send them, by language: { en, th, cn }
+  senderName Json
+  /// every enquiry email goes to these addresses
+  sendTo     String[]
+  /// and a copy to these
+  copyTo     String[] @default([])
+  order      Int
+  updatedAt  DateTime @updatedAt
+  updatedBy  String?
+
+  @@map("desk_department")
+}
+
+/// Which department each part of the website sends to: "contact:corporate", "contact:none", "prescreen:ltr", "documents:company".
+model DeskRoute {
+  source     String   @id
+  department String
+  updatedAt  DateTime @updatedAt
+  updatedBy  String?
+
+  @@map("desk_route")
+}
+
+/// One setting of the back office, e.g. whether the sender gets the automatic note.
+model DeskSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+
+  @@map("desk_setting")
 }

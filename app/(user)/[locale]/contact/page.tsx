@@ -16,7 +16,8 @@ import PaymentNotice from "@/components/contact/PaymentNotice";
 import TalkToUs, { EmailText } from "@/components/homepage/TalkToUs";
 import { CONTACT, MESSAGING, SOCIAL, mapsHref, plainAddress, telHref } from "@/data/contact";
 import { DEPARTMENT_MAILBOXES } from "@/data/mailboxes";
-import { PEOPLE, personName } from "@/data/people";
+import { personName, type Person as Listed } from "@/data/people";
+import { getContent } from "@/lib/content";
 import type { LocaleKey } from "@/data/practices";
 import { SERVICES, asLocale } from "@/data/services";
 import { metadataFor, pageTitle } from "@/lib/seo";
@@ -28,8 +29,8 @@ type Props = {
 };
 
 /** The person in ?to=, as the visitor's language addresses them; anything that is not a name on the People page is ignored. */
-function attention(slug: string | string[] | undefined, locale: LocaleKey): Person | null {
-    const p = PEOPLE.find(x => x.slug === slug);
+function attention(people: Listed[], slug: string | string[] | undefined, locale: LocaleKey): Person | null {
+    const p = people.find(x => x.slug === slug);
     if (!p) return null;
     const name = personName(p, locale);
     // a Thai letter opens with คุณ, except before an academic title
@@ -54,6 +55,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
     const service = SERVICES.find(s => s.key === serviceKey);
     const locale = asLocale(raw);
     const t = await getTranslations('Site');
+    const { people } = await getContent();
     const address = plainAddress(locale);
 
     return (
@@ -167,7 +169,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
                 </div>
             </section>
 
-            <AttentionTo person={attention(to, locale)}>
+            <AttentionTo person={attention(people, to, locale)}>
             <TalkToUs headingLevel="h2" defaultDepartment={service?.department}>
                 <FinderLink />
                 <Link href="/careers" className="group flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-rule py-3">

@@ -19,7 +19,7 @@ const QUICK_LABEL: Record<string, L> = {
  * The header hides its own logo until this one has scrolled under it (Header looks for data-hero-mark).
  */
 async function HeroSection() {
-    const [t, rawLocale] = await Promise.all([getTranslations('Site.v3'), getLocale()]);
+    const [t, tu, rawLocale] = await Promise.all([getTranslations('Site.v3'), getTranslations('Site.urgent'), getLocale()]);
     const locale = asLocale(rawLocale);
     const name = CONTACT.firmName[locale];
 
@@ -53,6 +53,12 @@ async function HeroSection() {
                             className="inline-flex min-h-12 items-center font-medium text-white underline decoration-white/50 decoration-1 underline-offset-[6px] transition-[background-color,border-color,scale] duration-150 max-sm:self-start sm:min-h-13 sm:rounded-sm sm:border sm:border-white/60 sm:px-7 sm:no-underline sm:hover:border-white sm:hover:bg-white/10 sm:active:scale-[0.97]"
                         >
                             {t('cta_about')}
+                        </Link>
+                    </HeroFade>
+                    {/* someone with a deadline or a detention: one tap from the first screen */}
+                    <HeroFade step={5} className="mt-1 sm:mt-4">
+                        <Link href="/urgent" className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-white underline decoration-gold underline-offset-[5px] transition-colors duration-150 hover:decoration-white">
+                            <span aria-hidden className="size-2 shrink-0 rounded-full bg-gold" />{tu('link')}
                         </Link>
                     </HeroFade>
                 </div>

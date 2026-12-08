@@ -246,7 +246,9 @@
             "preview_title": "此预览版尚不能将咨询送达本所",
             "preview_body": "本所尚未收到您的回答。请发送电子邮件至 <mail>{email}</mail>，或致电 <tel>{phone}</tel>。",
             "send_firm": "将回答发送给本所",
-            "long": "您的回答已复制，请粘贴到打开的邮件中。"
+            "long": "您的回答已复制，请粘贴到打开的邮件中。",
+            "prepare_next": "下一步：需准备的文件",
+            "prepare_next_body": "政府部门要求的文件，每项均可添加文件并发送给我们。"
         },
         "legal": {
             "title": "法律声明",
@@ -642,7 +644,13 @@
             "error_body": "出现错误。请重试，或将文件通过电子邮件发送至 <mail>{email}</mail>。",
             "too_large_body": "文件总大小超出本页可发送的上限。请分批发送，或通过电子邮件发送至 <mail>{email}</mail>。",
             "type_body": "其中一个文件不是 PDF、JPEG、PNG 或 HEIC 格式，因此未发送任何文件。请删除该文件后重新发送，或通过电子邮件发送至 <mail>{email}</mail>。",
-            "keep": "如您未成为本所客户，我们将在收到您的文件后 {days} 天内将其删除。"
+            "keep": "如您未成为本所客户，我们将在收到您的文件后 {days} 天内将其删除。",
+            "leave": "您有尚未发送的文件。确定离开此页面并放弃这些文件吗？",
+            "leave_stay": "留在此页",
+            "leave_go": "离开并放弃文件",
+            "bar_label": "待发送的文件",
+            "bar_count": "{n} 个文件待发送",
+            "bar_send": "发送"
         }
     }
 }

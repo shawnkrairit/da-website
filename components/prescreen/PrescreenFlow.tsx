@@ -3,11 +3,12 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Turnstile, useTurnstile } from 'react-turnstile'
-import { Check, ChevronDown, CircleHelp, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, CircleHelp, X } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from '@/i18n/navigation'
 import { answerText, prescreenBySlug, validate, visibleAnswers, visibleSteps, type Answers, type Outcome, type Prescreen, type Question, type Step } from '@/data/prescreens'
 import { asLocale } from '@/lib/locale'
+import { prepareHref } from '@/data/checklists/pages'
 import { CONTACT, telHref } from '@/data/contact'
 import { isEmail } from '@/lib/email-rule'
 import DraftActions, { nowrap } from '@/components/form/DraftActions'
@@ -411,6 +412,7 @@ function PrescreenFlow({ slug }: { slug: string }) {
                     {t.rich('preview_body', { email: draft.to, phone: CONTACT.phoneDisplay[locale], tel: telLink, mail: nowrap })}
                 </p>
                 <DraftActions draft={draft} text={draft.body} labels={{ open: t('email_answers'), copied: t('copied'), long: t('long'), byHand: t('copy_by_hand') }} />
+                <PrepareNext slug={slug} answers={answers} />
                 <div className="mt-8 border-t border-rule pt-6">{record}</div>
             </div>
             </div>
@@ -431,6 +433,7 @@ function PrescreenFlow({ slug }: { slug: string }) {
                     </ul>
                 )}
                 <p className="mt-4">{t('sent_to', { email: contact.email })}</p>
+                <PrepareNext slug={slug} answers={answers} />
                 <div className="mt-8 border-t border-rule pt-6">{record}</div>
                 <NextSteps firstStep={firstStep} />
             </div>
@@ -659,6 +662,21 @@ const CHECK_ICON = {
     met: { Icon: Check, cls: 'bg-brand text-white' },
     check: { Icon: CircleHelp, cls: 'border border-rule-strong bg-paper text-ink' },
     not: { Icon: X, cls: 'bg-[#8a5a1f] text-white' },
+}
+
+/** After the prescreen: the checklist of documents for the application itself, on the visitor's own category where it has one. */
+function PrepareNext({ slug, answers }: { slug: string; answers: Answers }) {
+    const t = useTranslations('Site.prescreen')
+    const href = prepareHref(slug, answers)
+    if (!href) return null
+    return (
+        <div className="mt-8 border-t-2 border-gold bg-tint p-5">
+            <Link href={href} className="inline-flex min-h-11 items-center gap-2 text-[1.0625rem] font-medium underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">
+                {t('prepare_next')}<ArrowRight size={18} strokeWidth={1.5} aria-hidden />
+            </Link>
+            <p className="mt-1 max-w-[60ch] text-[0.9375rem] text-ink-soft">{t('prepare_next_body')}</p>
+        </div>
+    )
 }
 
 function Indication({ outcome, locale, source }: { outcome: Outcome; locale: Locale; source?: string }) {

@@ -13,7 +13,8 @@ import ArticleTitle from '@/components/insights/ArticleTitle'
 import { RevealItem, Stagger } from '@/components/motion/Reveal'
 import { keepNames } from '@/components/service/keep'
 import { articleBySlug, articleDate, articlePath, articlePhoto, closingPhoto, minutesToRead, photoName, wordsLang, type Block } from '@/data/articles'
-import { PEOPLE, personName, shownTitle } from '@/data/people'
+import { personName, shownTitle } from '@/data/people'
+import { getContent } from '@/lib/content'
 import { SERVICES, asLocale } from '@/data/services'
 import { Link } from '@/i18n/navigation'
 import { metadataFor, pageTitle, pageUrl, SITE_NAME, SITE_URL } from '@/lib/seo'
@@ -22,7 +23,7 @@ type Props = { params: Promise<{ locale: string; slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale, slug } = await params
-    const a = articleBySlug(slug)
+    const a = articleBySlug(slug, (await getContent()).articles)
     if (!a) return {}
     return metadataFor(locale, articlePath(a), { title: pageTitle(locale, a.title), description: a.takeaways[0] })
 }
@@ -32,14 +33,15 @@ const ADDRESS = 'article-address'
 /** One article: its photograph and title, the points to take away, the text beside its index, and who wrote it. */
 export default async function ArticlePage({ params }: Props) {
     const { locale: raw, slug } = await params
-    const a = articleBySlug(slug)
+    const content = await getContent()
+    const a = articleBySlug(slug, content.articles)
     if (!a) notFound()
     const locale = asLocale(raw)
     const t = await getTranslations('Site')
 
     const lang = wordsLang(locale)
     const service = SERVICES.find(x => x.key === a.topics[0])
-    const authors = a.authors.map(id => PEOPLE.find(p => p.slug === id)).filter(p => p !== undefined)
+    const authors = a.authors.map(id => content.people.find(p => p.slug === id)).filter(p => p !== undefined)
     const url = pageUrl(raw, articlePath(a))
     const date = articleDate(a, locale)
     // a title in two parts is set in two sizes

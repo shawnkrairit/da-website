@@ -1,6 +1,6 @@
 import { CONTACT, plainAddress } from '@/data/contact'
-import { PEOPLE, shownTitle } from '@/data/people'
-import { PROFILES } from '@/data/profiles'
+import { shownTitle } from '@/data/people'
+import { getContent } from '@/lib/content'
 import { asLocale } from '@/data/services'
 import { SITE_URL } from '@/lib/seo'
 
@@ -10,8 +10,9 @@ const esc = (v: string) => v.replace(/[\;,]/g, m => `\\${m}`)
 /** /contact/people/<slug>-<locale>.vcf: one person's contact card, as their page shows it. */
 export async function GET(_: Request, { params }: { params: Promise<{ card: string }> }) {
     const [, slug, raw] = /^([a-z-]+)-(en|th|cn)\.vcf$/.exec((await params).card) ?? []
-    const person = PEOPLE.find(p => p.slug === slug)
-    const profile = slug ? PROFILES[slug] : undefined
+    const { people, profiles } = await getContent()
+    const person = people.find(p => p.slug === slug)
+    const profile = slug ? profiles[slug] : undefined
     if (!person || !profile) return new Response('Not found', { status: 404 })
     const locale = asLocale(raw)
     const name = (locale === 'th' && person.nameTh) || person.name

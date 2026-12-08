@@ -14,8 +14,9 @@ import s from '@/components/people/profile.module.css'
 import { keepNames } from '@/components/service/keep'
 import { articleDate, articlePath, articlesBy, wordsLang } from '@/data/articles'
 import { CONTACT, telHref } from '@/data/contact'
-import { GROUP_SERVICE, GROUP_TITLES, PEOPLE, peopleIn, personName, shownTitle } from '@/data/people'
-import { DEPARTMENT_LINES, PROFILES } from '@/data/profiles'
+import { GROUP_SERVICE, GROUP_TITLES, peopleIn, personName, shownTitle } from '@/data/people'
+import { DEPARTMENT_LINES } from '@/data/profiles'
+import { getContent } from '@/lib/content'
 import { SERVICES, asLocale } from '@/data/services'
 import { Link } from '@/i18n/navigation'
 import { metadataFor, pageTitle, pageUrl, SITE_NAME, SITE_URL } from '@/lib/seo'
@@ -25,10 +26,11 @@ type Props = { params: Promise<{ locale: string; slug: string }> }
 /** Articles shown before the rest fold away. */
 const SHOWN = 4
 
-const find = (slug: string) => {
-    const person = PEOPLE.find(p => p.slug === slug)
-    const profile = PROFILES[slug]
-    return person && profile ? { person, profile } : null
+const find = async (slug: string) => {
+    const content = await getContent()
+    const person = content.people.find(p => p.slug === slug && !p.href)
+    const profile = content.profiles[slug]
+    return person && profile ? { person, profile, content } : null
 }
 
 /** How many columns a line of a name takes: Thai marks above and below the line take none. */
@@ -36,7 +38,7 @@ const width = (word: string) => [...new Intl.Segmenter('th', { granularity: 'gra
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale: raw, slug } = await params
-    const found = find(slug)
+    const found = await find(slug)
     if (!found) return {}
     const locale = asLocale(raw)
     const t = await getTranslations({ locale: raw, namespace: 'Site.profile' })
@@ -50,9 +52,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** One person: the name beside their department's photograph, how to reach them, and what they work on. */
 export default async function ProfilePage({ params }: Props) {
     const { locale: raw, slug } = await params
-    const found = find(slug)
+    const found = await find(slug)
     if (!found) notFound()
-    const { person, profile } = found
+    const { person, profile, content } = found
     const locale = asLocale(raw)
     const t = await getTranslations('Site')
 
@@ -66,8 +68,8 @@ export default async function ProfilePage({ params }: Props) {
     const photo = PEOPLE_PHOTOS[person.group]
     const line = profile.line ? DEPARTMENT_LINES[profile.line] : { href: telHref, display: CONTACT.phoneDisplay }
     const service = GROUP_SERVICE[person.group]
-    const articles = articlesBy(slug)
-    const others = peopleIn(person.group).filter(p => p.slug !== slug)
+    const articles = articlesBy(slug, content.articles)
+    const others = peopleIn(person.group, content.people).filter(p => p.slug !== slug)
     const facts = ([['education', profile.education], ['admissions', profile.admissions], ['languages', profile.languages]] as const).filter(([, v]) => v.length > 0)
     const [lead, ...rest] = profile.bio
     const mail = `mailto:${profile.email}`

@@ -33,18 +33,7 @@ export const CHECKLISTS: Record<string, SendableChecklist> = {
 /** The checklists from Thai official sources, by key. */
 export const BI_CHECKLISTS: Record<string, BiChecklist> = { 'work-permit': WORK_PERMIT, company: COMPANY, trademark: TRADEMARK }
 
-/**
- * The "what to prepare" pages: each one's address, the prescreen it belongs to, the service it sits under,
- * and the prefix of its messages (Site.prepare.<msg>_title, _lead, _source). The LTR page has its own route.
- */
-export const PREPARE_PAGES = [
-    { slug: 'ltr-visa', prescreen: 'ltr-visa', checklist: 'ltr', service: 'immigration', msg: 'ltr', image: '/images/v3/suvarnabhumi-concourse.jpg' },
-    { slug: 'work-permit', prescreen: 'work-permit', checklist: 'work-permit', service: 'immigration', msg: 'wp', image: '/images/v3/office-lobby.jpg' },
-    { slug: 'company-set-up', prescreen: 'company-set-up', checklist: 'company', service: 'corporate', msg: 'co', image: '/images/v3/bangkok-spiral-wide.jpg' },
-    { slug: 'trademark-registration', prescreen: 'trademark-registration', checklist: 'trademark', service: 'ip', msg: 'tm', image: '/images/v3/brand-design.jpg' },
-] as const
-export type PreparePage = (typeof PREPARE_PAGES)[number]
-export const prepareForPrescreen = (prescreen: string) => PREPARE_PAGES.find(p => p.prescreen === prescreen)
+export { PREPARE_PAGES, prepareForPrescreen, type PreparePage } from './pages'
 
 /** The item an upload belongs to, by its "group:item" id, with the names the firm reads; none for information items. */
 export function itemOf(list: SendableChecklist, category: string, id: string) {

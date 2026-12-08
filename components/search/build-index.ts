@@ -1,4 +1,5 @@
-import { ARTICLES, articleDate, articlePath, wordsLang } from '@/data/articles'
+import { articleDate, articlePath, wordsLang } from '@/data/articles'
+import { getContent } from '@/lib/content'
 import { GROUP_ORDER, GROUP_TITLES, peopleIn, personName, shownTitle } from '@/data/people'
 import { LIBRARY_NAME, LIBRARY_NOTE, LIBRARY_TERMS, LIBRARY_URL } from '@/data/library'
 import { PRESCREENS } from '@/data/prescreens'
@@ -17,7 +18,8 @@ const wordsFor = (title: string) => TITLE_WORDS.flatMap(([word, words]) => (new 
  * Everything the search can find, in one language. Titles of the other two languages go in as
  * aliases, so "trademark" works on the Thai page. Questions are indexed without their answers.
  */
-export function buildIndex(locale: LocaleKey): SearchRecord[] {
+export async function buildIndex(locale: LocaleKey): Promise<SearchRecord[]> {
+    const { articles: ARTICLES, people } = await getContent()
     const others = LOCALES.filter(l => l !== locale)
     const services = GROUPS.flatMap(g => servicesInGroup(g.key))
     const detail = services.flatMap(s => {
@@ -65,7 +67,7 @@ export function buildIndex(locale: LocaleKey): SearchRecord[] {
         })),
         { type: 'page', href: LIBRARY_URL, title: LIBRARY_NAME, note: LIBRARY_NOTE[locale], alias: LIBRARY_TERMS, lang: locale === 'en' ? undefined : 'en' },
         // the people the People page lists, each at their own page: the name, the title and the department
-        ...GROUP_ORDER.flatMap(g => peopleIn(g).filter(p => p.group === g).map((p): SearchRecord => {
+        ...GROUP_ORDER.flatMap(g => peopleIn(g, people).filter(p => p.group === g).map((p): SearchRecord => {
             const title = personName(p, locale)
             return {
                 type: 'page', href: p.href ?? `/about/people/${p.slug}`, title, note: [shownTitle(p, locale), GROUP_TITLES[g][locale]].filter(Boolean).join(locale === 'cn' ? '，' : locale === 'th' ? ' ' : ', '),

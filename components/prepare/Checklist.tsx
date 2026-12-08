@@ -2,7 +2,8 @@
 
 import { Check, Clock, FileText, Paperclip, Printer, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import ConfirmPanel from '@/components/global/ConfirmPanel'
 import type { CheckGroup } from '@/data/checklists/ltr'
 import { ACCEPT, MAX_FILE, MAX_FILE_MB, MAX_FILES, MAX_TOTAL, MAX_TOTAL_MB, fileSize, looksAllowed } from '@/lib/documents'
 import SendDocuments, { type Chosen } from './SendDocuments'
@@ -84,6 +85,42 @@ export default function Checklist({ checklist, mailbox, categories, initial, ite
         setFiles(prev => ({ ...prev, [current.key]: { ...prev[current.key], [id]: (prev[current.key]?.[id] ?? []).filter((_, k) => k !== n) } }))
     }
     const clear = () => { setFiles(prev => ({ ...prev, [current.key]: {} })); setProblems({}) }
+
+    // files live only in this page: before it is left, closed or reloaded with files not yet sent, ask first.
+    // A link within the same page (#send, another category) keeps them, and so do tel: and mailto:.
+    const pending = Object.values(files).some(byItem => Object.values(byItem).some(list => list.length > 0))
+    // a link clicked while files wait to be sent: the firm's panel asks first. Closing the tab or reloading still
+    // shows the browser's own box, which a website cannot change.
+    const [leaving, setLeaving] = useState<HTMLAnchorElement | null>(null)
+    const allow = useRef(false)
+    const ask = useMemo(() => leaving && { title: t('leave'), yes: t('leave_go'), no: t('leave_stay'), danger: true }, [leaving, t])
+    useEffect(() => {
+        if (!pending) return
+        const onUnload = (e: BeforeUnloadEvent) => { if (allow.current) return; e.preventDefault(); e.returnValue = '' }
+        const onClick = (e: MouseEvent) => {
+            if (allow.current || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+            if (!a || a.target === '_blank' || a.hasAttribute('download')) return
+            const url = new URL(a.href, location.href)
+            if (url.protocol !== 'http:' && url.protocol !== 'https:') return
+            if (url.origin === location.origin && url.pathname === location.pathname) return
+            e.preventDefault(); e.stopPropagation()
+            setLeaving(a)
+        }
+        window.addEventListener('beforeunload', onUnload)
+        document.addEventListener('click', onClick, true)
+        return () => { window.removeEventListener('beforeunload', onUnload); document.removeEventListener('click', onClick, true) }
+    }, [pending, t])
+
+    // on a phone the panel and Send are at the very end: once files are added, a bar keeps Send in reach
+    const [sendInView, setSendInView] = useState(false)
+    useEffect(() => {
+        const el = document.getElementById('send')
+        if (!el) return
+        const io = new IntersectionObserver(([e]) => setSendInView(e.isIntersecting), { rootMargin: '0px 0px -25% 0px' })
+        io.observe(el)
+        return () => io.disconnect()
+    }, [])
 
     const send: Chosen[] = current.groups.flatMap(g => g.items.filter(i => !i.info).flatMap(i => (mine[`${g.id}:${i.id}`] ?? []).map(file => ({ id: `${g.id}:${i.id}`, file }))))
 
@@ -188,6 +225,12 @@ export default function Checklist({ checklist, mailbox, categories, initial, ite
                 ))}
 
                 <SendDocuments checklist={checklist} category={current.key} mailbox={mailbox} files={send} missing={ids.length - done} onSent={clear} />
+                {all.length > 0 && !sendInView && (
+                    <div role="region" aria-label={t('bar_label')} className={s.sendBar}>
+                        <p>{t('bar_count', { n: all.length })}</p>
+                        <a href="#send" className={s.sendBarBtn}>{t('bar_send')}</a>
+                    </div>
+                )}
             </div>
 
             <aside className={s.aside}>
@@ -203,6 +246,12 @@ export default function Checklist({ checklist, mailbox, categories, initial, ite
                 </div>
                 {aside}
             </aside>
+            <ConfirmPanel ask={ask} onAnswer={yes => {
+                const link = leaving
+                setLeaving(null)
+                // leave: follow the link the visitor chose, this time without asking
+                if (yes && link) { allow.current = true; link.click(); setTimeout(() => { allow.current = false }, 1000) }
+            }} />
         </div>
     )
 }

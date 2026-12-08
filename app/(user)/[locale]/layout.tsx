@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import PreviewBar from '@/components/global/PreviewBar';
 import { routing } from '@/i18n/routing';
 import Header from '@/components/global/Header';
 import HistoryFix from '@/components/global/HistoryFix';
+import PageProgress from '@/components/global/PageProgress';
 import Footer from '@/components/global/Footer';
 import MobileActionBar from '@/components/global/MobileActionBar';
 import JsonLd from '@/components/global/JsonLd';
@@ -60,6 +63,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)}>
             <JsonLd locale={locale} />
             <HistoryFix />
+            {/* a gold line while the next page is on its way: seen only on a slow connection */}
+            <Suspense fallback={null}><PageProgress area="site" /></Suspense>
             <div className='flex min-h-svh w-full flex-col'>
                 <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-100 focus:rounded-sm focus:bg-brand focus:px-4 focus:py-2.5 focus:text-white">
                     {tSite('skip')}
@@ -71,6 +76,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                 </main>
                 <Footer />
                 <PrintSource note={tSite('service.general_info')} />
+                <PreviewBar />
                 <MobileActionBar mailboxes={Object.fromEntries(SERVICES.map(s => [`/expertise/${s.slug}`, mailboxFor(s.key)]))} />
             </div>
         </NextIntlClientProvider>

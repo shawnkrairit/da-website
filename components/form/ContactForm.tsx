@@ -1,5 +1,6 @@
 'use client'
 
+import { Check } from 'lucide-react'
 import { useForm, useWatch, Controller, type Control } from 'react-hook-form'
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
@@ -146,7 +147,7 @@ function ContactForm({ areas, defaultArea }: Props) {
                 body: JSON.stringify({
                     name: data.name.trim(), company: data.company, email: data.email.trim(), phone: data.phone,
                     contactMethod: data.contactMethod, practiceArea: serviceOf(data.practiceArea), message: data.message,
-                    service: areas.find(a => a.label === data.practiceArea)?.key, attention: person?.slug, consent: data.consent, cfToken,
+                    service: areas.find(a => a.label === data.practiceArea)?.key, attention: person?.slug, consent: data.consent, cfToken, locale,
                 }),
             })
             if (!res.ok) throw new Error()
@@ -369,7 +370,7 @@ function ContactForm({ areas, defaultArea }: Props) {
                             />
                         )}
                         {checkNote && (
-                            <p id={ids.checkFailed} role="alert" className="text-[0.875rem] leading-normal text-ink-soft">{t('check_failed')}</p>
+                            <p id={ids.checkFailed} role="alert" className="note-in text-[0.875rem] leading-normal text-ink-soft">{t('check_failed')}</p>
                         )}
                     </div>
 
@@ -411,10 +412,12 @@ function ContactForm({ areas, defaultArea }: Props) {
                     </noscript>
 
                     {needsCheck && !checkFailed && (
-                        <p id={ids.check} role="alert" className="text-[0.9375rem] text-ink">{t('verify_first')}</p>
+                        <p id={ids.check} role="alert" className="note-in text-[0.9375rem] text-ink">{t('verify_first')}</p>
                     )}
                     {status === 'success' && (
-                        <p role="status" className="text-[0.9375rem] text-emerald">{t('success')}</p>
+                        <p role="status" className="note-in flex items-start gap-2 text-[0.9375rem] text-emerald">
+                            <Check size={18} strokeWidth={2} aria-hidden className="tick-draw mt-0.5 shrink-0" />{t('success')}
+                        </p>
                     )}
                     {(status === 'blocked' || status === 'undelivered' || status === 'error') && (
                         <NotSent key={attempt} reason={status} control={control} draftOf={draftOf} mailbox={mailbox} />
@@ -441,7 +444,7 @@ function NotSent({ reason, control, draftOf, mailbox }: { reason: NotSentReason;
         mail: nowrap,
     }
     return (
-        <div role="group" aria-labelledby={id} className="rounded-sm border border-rule-strong bg-tint p-5">
+        <div role="group" aria-labelledby={id} className="note-in rounded-sm border border-rule-strong bg-tint p-5">
             <p id={id} ref={title} tabIndex={-1} className="font-medium outline-none">{t(reason === 'undelivered' ? 'preview_title' : 'not_sent')}</p>
             <p className="mb-4 mt-1">
                 {t.rich(reason === 'undelivered' ? 'preview_body' : reason === 'blocked' ? 'blocked_body' : 'error_body', values)}

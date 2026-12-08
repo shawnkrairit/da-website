@@ -8,7 +8,8 @@ import ArticleTitle from "@/components/insights/ArticleTitle";
 import InsightFeature from "@/components/insights/InsightFeature";
 import InsightLedger, { type LedgerRow, type LedgerTopic } from "@/components/insights/InsightLedger";
 import { topicPhoto } from "@/components/insights/photos";
-import { ARTICLES, articleDate, articleDay, articleMonth, articlePath, articleYear, wordsLang, type Topic } from "@/data/articles";
+import { getContent } from "@/lib/content";
+import { articleDate, articleDay, articleMonth, articlePath, articleYear, wordsLang, type Topic } from "@/data/articles";
 import { SERVICE_TERMS } from "@/data/search-terms";
 import { SERVICES, asLocale } from "@/data/services";
 import { metadataFor, pageTitle } from "@/lib/seo";
@@ -29,6 +30,7 @@ export default async function InsightsPage({ params, searchParams }: Props) {
     const [{ locale: raw }, search] = await Promise.all([params, searchParams]);
     const locale = asLocale(raw);
     const t = await getTranslations('Site');
+    const { articles: ARTICLES } = await getContent();
     const [newest] = ARTICLES;
     const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
 

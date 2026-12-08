@@ -20,6 +20,7 @@ const fields = z.object({
     message: z.string().trim().min(MESSAGE_MIN).max(5000),
     consent: z.literal('true'),
     cfToken: z.string().min(1),
+    locale: z.enum(['en', 'th', 'cn']).optional(),
 })
 
 const fail = (status: number, error: string) => NextResponse.json({ error }, { status })
@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
     const text = (k: string) => { const v = form.get(k); return typeof v === 'string' ? v : undefined }
     const parsed = fields.safeParse({
         checklist: text('checklist'), category: text('category'), name: text('name'), email: text('email'),
-        phone: text('phone') || undefined, message: text('message'), consent: text('consent'), cfToken: text('cfToken'),
+        phone: text('phone') || undefined, message: text('message'), consent: text('consent'), cfToken: text('cfToken'), locale: text('locale') || undefined,
     })
     if (!parsed.success) return fail(422, 'invalid')
     const d = parsed.data
@@ -73,6 +74,11 @@ export async function POST(req: NextRequest) {
 
     const delivered = await deliverEnquiry({
         source: 'documents',
+        kind: `Documents: ${list.title}, ${category.name}`,
+        name: d.name,
+        phone: d.phone || undefined,
+        locale: d.locale,
+        route: `documents:${d.checklist}`,
         to: list.mailbox,
         subject: `Documents from ${d.name}: ${list.title}, ${category.name}`,
         replyTo: d.email,

@@ -246,7 +246,9 @@
             "preview_title": "This preview does not deliver enquiries yet",
             "preview_body": "Your answers have not reached the firm. Please email them to <mail>{email}</mail> or call <tel>{phone}</tel>.",
             "send_firm": "Send your answers to the firm",
-            "long": "Your answers are copied. Paste them into the email that opens."
+            "long": "Your answers are copied. Paste them into the email that opens.",
+            "prepare_next": "Next: what to prepare",
+            "prepare_next_body": "The documents the authority asks for, each with a place to add the file and send it to us."
         },
         "legal": {
             "title": "Legal notice",
@@ -642,7 +644,13 @@
             "error_body": "Something went wrong. Please try again, or email your documents to <mail>{email}</mail>.",
             "too_large_body": "Together the files are too large to send here. Please send fewer at a time, or email them to <mail>{email}</mail>.",
             "type_body": "One of the files is not a PDF, JPEG, PNG or HEIC file, so nothing was sent. Please remove it and send again, or email your documents to <mail>{email}</mail>.",
-            "keep": "Unless you become our client, we delete your documents within {days} days of receiving them."
+            "keep": "Unless you become our client, we delete your documents within {days} days of receiving them.",
+            "leave": "You have files that are not sent yet. Leave this page and lose them?",
+            "leave_stay": "Stay on this page",
+            "leave_go": "Leave and lose the files",
+            "bar_label": "Files ready to send",
+            "bar_count": "{n, plural, one {# file} other {# files}} ready",
+            "bar_send": "Send"
         }
     }
 }

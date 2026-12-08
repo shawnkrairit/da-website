@@ -11,6 +11,7 @@ import ConnectBand from '@/components/global/ConnectBand'
 import { Reveal, RevealItem, Stagger } from '@/components/motion/Reveal'
 import { FOUNDER, FOUNDER_PORTRAIT } from '@/data/founder'
 import { GROUP_ORDER, GROUP_TITLES, TIERS, peopleIn, personName, tierOf } from '@/data/people'
+import { getContent } from '@/lib/content'
 import type { LocaleKey } from '@/data/practices'
 import { GROUPS, asLocale, type GroupKey } from '@/data/services'
 import { TRUST } from '@/data/trust'
@@ -69,7 +70,7 @@ const unbroken = (text: string) => WHOLE.reduce((s, parts) => s.replaceAll(parts
     .replace(/Dej-Udom/g, 'Dej\u2011Udom').replace(/Associates Ltd\./g, 'Associates\u00a0Ltd.')
 
 export default async function AboutPage() {
-    const [t, raw] = await Promise.all([getTranslations('Site.about'), getLocale()])
+    const [t, raw, { people: listed }] = await Promise.all([getTranslations('Site.about'), getLocale(), getContent()])
     const locale = asLocale(raw)
     const year = locale === 'th' ? YEAR_BE : YEAR_CE
     const stops = stopsOf(FOUNDER.timeline.filter(x => DATES.includes(x.year.en)), locale)
@@ -192,7 +193,7 @@ export default async function AboutPage() {
                                 <h3 className={s.deptName}>{GROUP_TITLES[g][locale]}</h3>
                                 {/* one line for each rank, the highest first; the People page names the ranks */}
                                 <div className={s.ranks}>
-                                    {[undefined, ...TIERS].map(r => ({ r, people: peopleIn(g).filter(p => tierOf(p, g) === r) })).filter(x => x.people.length > 0).map(({ r, people }) => (
+                                    {[undefined, ...TIERS].map(r => ({ r, people: peopleIn(g, listed).filter(p => tierOf(p, g) === r) })).filter(x => x.people.length > 0).map(({ r, people }) => (
                                         <ul key={r ?? 'office'} role="list" data-rank={r} className={s.names}>
                                             {people.map(p => <li key={p.slug}><span><Link href={p.href ?? `/about/people/${p.slug}`}>{unbroken(personName(p, locale))}</Link></span>{' '}</li>)}
                                         </ul>

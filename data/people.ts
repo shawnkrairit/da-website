@@ -91,9 +91,9 @@ export const tierOf = (p: Person, g: PeopleGroup): Tier | undefined => (p.head =
 export const tierLabel = (tier: Tier, n: number, locale: LocaleKey) => tier === 'head' ? HEAD_LABELS[locale][n > 1 ? 1 : 0] : rankLabel(tier, n, locale)
 
 /** A department's people: its heads first (by rank, then name), then everyone else in the firm's order. */
-export const peopleIn = (g: PeopleGroup) => {
-    const heads = PEOPLE.filter(p => p.head === g).sort((a, b) => RANKS.indexOf(a.rank!) - RANKS.indexOf(b.rank!) || a.name.localeCompare(b.name))
-    return [...heads, ...PEOPLE.filter(p => p.group === g && p.head !== g)]
+export const peopleIn = (g: PeopleGroup, list: Person[] = PEOPLE) => {
+    const heads = list.filter(p => p.head === g).sort((a, b) => RANKS.indexOf(a.rank!) - RANKS.indexOf(b.rank!) || a.name.localeCompare(b.name))
+    return [...heads, ...list.filter(p => p.group === g && p.head !== g)]
 }
 /** A person's title: the office held in the executive office, the rank in a department, and the department they head. */
 export const shownTitle = (p: Person, locale: LocaleKey) => {

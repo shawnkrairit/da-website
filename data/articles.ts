@@ -110,10 +110,10 @@ export const ARTICLES: Article[] = [
     },
 ]
 
-export const articleBySlug = (slug: string) => ARTICLES.find(a => a.slug === slug)
+export const articleBySlug = (slug: string, list: Article[] = ARTICLES) => list.find(a => a.slug === slug)
 
 /** The articles a person is named on, newest first. */
-export const articlesBy = (person: string) => ARTICLES.filter(a => a.authors.includes(person))
+export const articlesBy = (person: string, list: Article[] = ARTICLES) => list.filter(a => a.authors.includes(person))
 
 export const articlePath = (a: Article) => `/insight/${a.slug}`
 

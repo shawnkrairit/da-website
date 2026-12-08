@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { auth } from "./lib/auth";
-import { isPage, NOT_FOUND_PATH } from "./lib/routes";
+import { contentHas } from "./lib/content";
+import { contentPage, isPage, NOT_FOUND_PATH } from "./lib/routes";
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -38,7 +39,8 @@ export default async function proxy(request: NextRequest) {
     }
 
     if (pathname.startsWith("/admin")) {
-        const publicAdminRoutes = ["/admin/login", "/admin/signup", "/admin/forgot-password"];
+        // nobody can sign themselves up: there is no sign-up page (lib/auth.ts)
+        const publicAdminRoutes = ["/admin/login", "/admin/forgot-password"];
         if (publicAdminRoutes.includes(pathname)) {
             return NextResponse.next();
         }
@@ -69,6 +71,9 @@ export default async function proxy(request: NextRequest) {
 
     // /about/<name> without a language goes on to the old profile redirects (next.config.ts), which need one
     if (isPage(path) || (!prefix && /^\/(about\/[^/]+|prescreen)\/?$/.test(path))) return response;
+    // a person or an article: published, or a draft while a member of the team previews it (draft mode)
+    const content = contentPage(path);
+    if (content && await contentHas(content.kind, content.slug, request.cookies.has("__prerender_bypass")).catch(() => false)) return response;
 
     // an address that is no page: the 404 page in that language, as a real page, so it has text, a title and a language
     // without JavaScript (notFound() alone is sent as an empty document)

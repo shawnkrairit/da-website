@@ -10,7 +10,7 @@ import { searchKey } from '@/components/people/search'
 import s from '@/components/people/people.module.css'
 import { FOUNDER, FOUNDER_PORTRAIT } from '@/data/founder'
 import { GROUP_ORDER, GROUP_SERVICE, GROUP_TITLES, TIERS, peopleIn, personName, shownTitle, tierLabel, tierOf } from '@/data/people'
-import { PROFILES } from '@/data/profiles'
+import { getContent } from '@/lib/content'
 import { SERVICES, asLocale } from '@/data/services'
 import { Link, getPathname } from '@/i18n/navigation'
 import { metadataFor, pageTitle } from '@/lib/seo'
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PeoplePage({ params }: Props) {
     // the directory reads ?dept= and ?q= from the address, so each address is rendered as it is asked for
-    const [{ locale: raw }, t] = await Promise.all([params, getTranslations('Site'), connection()])
+    const [{ locale: raw }, t, { people: listed, profiles }] = await Promise.all([params, getTranslations('Site'), getContent(), connection()])
     const locale = asLocale(raw)
 
     const groups: GroupView[] = GROUP_ORDER.map(key => {
@@ -51,10 +51,10 @@ export default async function PeoplePage({ params }: Props) {
             enquireHref,
             serviceHref: service && `/expertise/${service.slug}`,
             ...(key !== 'executive' && PEOPLE_PHOTOS[key]),
-            tiers: TIERS.filter(r => peopleIn(key).some(p => tierOf(p, key) === r)).map(r => ({ key: r, label: tierLabel(r, peopleIn(key).filter(p => tierOf(p, key) === r).length, locale) })),
-            people: peopleIn(key).map(p => {
+            tiers: TIERS.filter(r => peopleIn(key, listed).some(p => tierOf(p, key) === r)).map(r => ({ key: r, label: tierLabel(r, peopleIn(key, listed).filter(p => tierOf(p, key) === r).length, locale) })),
+            people: peopleIn(key, listed).map(p => {
                 const name = personName(p, locale)
-                const languages = PROFILES[p.slug]?.languages ?? []
+                const languages = profiles[p.slug]?.languages ?? []
                 return {
                     slug: p.slug,
                     name,
