@@ -31,7 +31,7 @@ const filled = (p: Profile): Profile => ({
 const filledPerson = (p: Person): Person => ({ ...p, ...(p.title && { title: fill(p.title) }) })
 
 /** The local database takes one connection at a time and may drop an idle one: try again before giving up. */
-async function retry<T>(run: () => Promise<T>): Promise<T> {
+export async function retry<T>(run: () => Promise<T>): Promise<T> {
     for (let i = 0; ; i++) {
         try { return await run() } catch (e) {
             if (i >= 2) throw e

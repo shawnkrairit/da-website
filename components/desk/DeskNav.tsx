@@ -1,6 +1,6 @@
 'use client'
 
-import { ExternalLink, Inbox, KeyRound, LogOut, Mail, Newspaper, SearchCheck, UserRound, Users } from 'lucide-react'
+import { Award, ExternalLink, Inbox, KeyRound, LogOut, Mail, Newspaper, SearchCheck, UserRound, Users } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -44,6 +44,7 @@ export default function DeskNav({ me, fresh, waiting, admin }: Props) {
         { href: '/admin', label: 'Inbox', icon: Inbox, on: path === '/admin' || path.startsWith('/admin/enquiries'), count: fresh, says: 'new' },
         { href: '/admin/people', label: 'People', icon: UserRound, on: path.startsWith('/admin/people'), count: waiting.people, says: 'to publish' },
         { href: '/admin/insights', label: 'Insights', icon: Newspaper, on: path.startsWith('/admin/insights'), count: waiting.insights, says: 'to publish' },
+        { href: '/admin/memberships', label: 'Memberships', short: 'Members', icon: Award, on: path.startsWith('/admin/memberships') },
         { href: '/admin/website', label: 'Website health', short: 'Health', icon: SearchCheck, on: path.startsWith('/admin/website') },
     ]
     const settings = [

@@ -317,9 +317,40 @@ model WebInsight {
 }
 
 /// Every save, publish and hide on people and insights: who, what, when
+/// The associations the website lists (home page, About, service pages), with their logos. Admins change them.
+model WebMembership {
+  /// short and fixed: the logo's address is made from it
+  key        String   @id
+  order      Int
+  /// "INTA": set as the name when there is no logo
+  short      String
+  /// the full name in en, th, cn
+  name       Json
+  /// firm | people: whose membership it is (the heading says "of the firm and its people")
+  whose      String   @default("firm")
+  /// service pages that list it too (keys of data/services.ts)
+  services   String[] @default([])
+  shown      Boolean  @default(true)
+  logo       Bytes?
+  /// image/png | image/jpeg | image/webp | image/svg+xml
+  logoType   String?
+  logoWidth  Int?
+  logoHeight Int?
+  /// part of the logo's address, so a new logo is never served from a cache
+  logoHash   String?
+  /// the association lets its members show the logo: until then the website sets the name in type
+  logoCleared Boolean @default(false)
+  /// for the team only: since when, contact, renewal
+  note       String   @default("")
+  updatedAt  DateTime @updatedAt
+  updatedBy  String?
+
+  @@map("web_membership")
+}
+
 model ContentChange {
   id        String   @id @default(uuid())
-  /// person | insight
+  /// person | insight | settings | membership
   kind      String
   slug      String
   userName  String

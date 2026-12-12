@@ -1,5 +1,8 @@
+import type { CSSProperties } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { asLocale } from "@/data/services";
+import { getMemberships } from "@/lib/memberships";
+import MembershipLogo from "@/components/global/MembershipLogo";
 
 type L = { en: string; th: string; cn: string };
 type Item = { name: L; gloss: L };
@@ -11,21 +14,21 @@ const LISTING: Item = {
     gloss: l('Listed by Thailand’s Board of Investment', 'อยู่ในรายชื่อของ BOI', '列于泰国投资促进委员会名单'),
 };
 
-/** Some are the firm's, some its people's (the label says so). Each has a gloss, so nobody has to know the letters. */
-const MEMBERSHIPS: Item[] = [
-    { name: l('AMCHAM Thailand'), gloss: l('American Chamber of Commerce in Thailand', 'หอการค้าอเมริกันในประเทศไทย', '泰国美国商会') },
-    { name: l('INTA'), gloss: l('International Trademark Association', 'สมาคมเครื่องหมายการค้าระหว่างประเทศ', '国际商标协会') },
-    { name: l('AIPPI'), gloss: l('International Association for the Protection of Intellectual Property', 'International Association for the Protection of Intellectual Property', '国际保护知识产权协会') },
-    { name: l('ASEAN IPA'), gloss: l('ASEAN Intellectual Property Association', 'สมาคมทรัพย์สินทางปัญญาอาเซียน', '东盟知识产权协会') },
-    { name: l('IPBA'), gloss: l('Inter-Pacific Bar Association', 'Inter-Pacific Bar Association', '环太平洋律师协会') },
-];
-
-/** A still row of credentials under the hero. Readable at a glance; nothing moves. */
+/**
+ * A still row of credentials under the hero. Readable at a glance; nothing moves. The memberships come from the
+ * back office (some are the firm's, some its people's: the label says so), each with its full name under it, so
+ * nobody has to know the letters. Where an admin has added a cleared logo, the logo stands in for the letters.
+ */
 async function Credentials() {
-    const [t, rawLocale] = await Promise.all([getTranslations('Site.proof'), getLocale()]);
+    const [t, rawLocale, members] = await Promise.all([getTranslations('Site.proof'), getLocale(), getMemberships()]);
     const locale = asLocale(rawLocale);
     const name = "block text-[1.0625rem] font-medium leading-[1.4] sm:text-[1.1875rem] lg:whitespace-nowrap";
     const gloss = "block text-[0.9375rem] leading-[1.45] text-ink-soft sm:mt-1";
+    // with any logo in the row, every first line gets the logo's height, so the full names start level
+    const logos = members.some(m => m.logo);
+    const mark = logos ? "flex h-10 items-end sm:h-12" : "";
+    // the five of today were measured by hand; another count shares the width evenly
+    const cols = members.length === 5 && !logos ? "lg:grid-cols-[1.15fr_1fr_1.3fr_1fr_0.8fr]" : "lg:grid-cols-[repeat(var(--n),minmax(0,1fr))]";
 
     return (
         <section aria-label={t('glance')} className="bg-paper">
@@ -34,17 +37,22 @@ async function Credentials() {
                     <span className={`${name} text-brand`}>{LISTING.name[locale]}</span>
                     <span className={gloss}>{LISTING.gloss[locale]}</span>
                 </p>
-                <div className="lg:-mt-1">
-                    <h2 id="memberships" className="text-[0.9375rem] font-normal leading-[1.5] tracking-normal text-ink-soft">{t('memberships')}</h2>
-                    <ul aria-labelledby="memberships" className="mt-3 border-t border-rule sm:grid sm:grid-cols-3 sm:gap-x-6 sm:gap-y-5 sm:pt-4 lg:grid-cols-[1.15fr_1fr_1.3fr_1fr_0.8fr]">
-                        {MEMBERSHIPS.map(m => (
-                            <li key={m.name.en} className="max-sm:grid max-sm:grid-cols-[9.25rem_1fr] max-sm:items-baseline max-sm:gap-x-3 max-sm:border-b max-sm:border-rule max-sm:py-2.5 max-sm:last:border-b-0 max-sm:last:pb-0">
-                                <span className={name}>{m.name[locale]}</span>
-                                <span className={gloss}>{m.gloss[locale]}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                {members.length > 0 && (
+                    <div className="lg:-mt-1">
+                        <h2 id="memberships" className="text-[0.9375rem] font-normal leading-[1.5] tracking-normal text-ink-soft">{t('memberships')}</h2>
+                        <ul aria-labelledby="memberships" style={{ '--n': members.length } as CSSProperties}
+                            className={`mt-3 border-t border-rule sm:grid sm:grid-cols-3 sm:gap-x-6 sm:gap-y-5 sm:pt-4 ${cols}`}>
+                            {members.map(m => (
+                                <li key={m.key} className="max-sm:grid max-sm:grid-cols-[9.25rem_1fr] max-sm:items-center max-sm:gap-x-3 max-sm:border-b max-sm:border-rule max-sm:py-2.5 max-sm:last:border-b-0 max-sm:last:pb-0">
+                                    {m.logo
+                                        ? <span className={`${mark} max-w-[11rem] py-0.5`}><MembershipLogo logo={m.logo} alt={m.short} /></span>
+                                        : <span className={`${name} ${mark}`}>{m.short}</span>}
+                                    <span className={gloss}>{m.name[locale]}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
             </div>
         </section>
     );

@@ -5,20 +5,22 @@ import { getTranslations } from 'next-intl/server'
 import type { LocaleKey } from '@/data/practices'
 import type { Service } from '@/data/services'
 import { TRUST } from '@/data/trust'
+import { getMemberships } from '@/lib/memberships'
 import { keepNames } from './keep'
 import { SERVICE_PHOTOS } from './photos'
 import s from './service.module.css'
 
 /** The overview, set large over the page's second photograph; the law behind it is folded under "Read more". */
 export default async function Moment({ service, locale }: { service: Service; locale: LocaleKey }) {
-    const t = await getTranslations('Site.service')
+    const [t, all] = await Promise.all([getTranslations('Site.service'), getMemberships()])
     const { moment } = SERVICE_PHOTOS[service.key]
     // blank lines separate the paragraphs shown; the part after a single line break is folded
     const parts = service.detail[locale].overview.split('\n\n')
     const [last, more] = parts[parts.length - 1].split('\n')
     const [statement, ...rest] = [...parts.slice(0, -1), last]
     const trust = TRUST[service.key]
-    const members = trust?.members ?? []
+    // the firm's own memberships an admin chose for this service; names only, as they stand on a photograph
+    const members = all.filter(m => m.whose === 'firm' && m.services.includes(service.key))
 
     return (
         <section id="overview" className={`on-photo ${s.moment}`}>
@@ -47,9 +49,9 @@ export default async function Moment({ service, locale }: { service: Service; lo
                     <ul className={s.trust}>
                         {trust?.listing && <li className={s.listing}>{keepNames(trust.listing[locale])}</li>}
                         {members.map(m => (
-                            <li key={m.name}>
-                                <span>{m.name}</span>
-                                <span>{m.gloss[locale]}</span>
+                            <li key={m.key}>
+                                <span>{m.short}</span>
+                                <span>{m.name[locale]}</span>
                             </li>
                         ))}
                     </ul>

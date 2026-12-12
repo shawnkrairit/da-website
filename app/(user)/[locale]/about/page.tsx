@@ -15,6 +15,8 @@ import { getContent } from '@/lib/content'
 import type { LocaleKey } from '@/data/practices'
 import { GROUPS, asLocale, type GroupKey } from '@/data/services'
 import { TRUST } from '@/data/trust'
+import { getMemberships } from '@/lib/memberships'
+import MembershipLogo from '@/components/global/MembershipLogo'
 import LibraryLink from '@/components/library/LibraryLink'
 import { Link } from '@/i18n/navigation'
 import { metadataFor } from '@/lib/seo'
@@ -39,14 +41,6 @@ const PHOTO: Record<GroupKey, { src: string; focus?: string }> = {
 }
 
 type L = Record<LocaleKey, string>
-/** Some are the firm's, some its people's: the heading over the list says so. */
-const MEMBERS: { name: string; gloss: L }[] = [
-    { name: 'AMCHAM Thailand', gloss: { en: 'American Chamber of Commerce in Thailand', th: 'หอการค้าอเมริกันในประเทศไทย', cn: '泰国美国商会' } },
-    { name: 'INTA', gloss: { en: 'International Trademark Association', th: 'สมาคมเครื่องหมายการค้าระหว่างประเทศ', cn: '国际商标协会' } },
-    { name: 'AIPPI', gloss: { en: 'International Association for the Protection of Intellectual Property', th: 'International Association for the Protection of Intellectual Property', cn: '国际保护知识产权协会' } },
-    { name: 'ASEAN IPA', gloss: { en: 'ASEAN Intellectual Property Association', th: 'สมาคมทรัพย์สินทางปัญญาอาเซียน', cn: '东盟知识产权协会' } },
-    { name: 'IPBA', gloss: { en: 'Inter-Pacific Bar Association', th: 'Inter-Pacific Bar Association', cn: '环太平洋律师协会' } },
-]
 
 /**
  * The first year stands very large; the full label (a span of years, or the Thai "พ.ศ.") goes under the line.
@@ -70,7 +64,7 @@ const unbroken = (text: string) => WHOLE.reduce((s, parts) => s.replaceAll(parts
     .replace(/Dej-Udom/g, 'Dej\u2011Udom').replace(/Associates Ltd\./g, 'Associates\u00a0Ltd.')
 
 export default async function AboutPage() {
-    const [t, raw, { people: listed }] = await Promise.all([getTranslations('Site.about'), getLocale(), getContent()])
+    const [t, raw, { people: listed }, members] = await Promise.all([getTranslations('Site.about'), getLocale(), getContent(), getMemberships()])
     const locale = asLocale(raw)
     const year = locale === 'th' ? YEAR_BE : YEAR_CE
     const stops = stopsOf(FOUNDER.timeline.filter(x => DATES.includes(x.year.en)), locale)
@@ -209,10 +203,11 @@ export default async function AboutPage() {
                 <div className={`wrap ${s.members}`}>
                     <h2 className={`text-h2 ${s.memberTitle}`}>{t('members_title')}</h2>
                     <Stagger as="ul" className={s.memberList}>
-                        {MEMBERS.map(m => (
-                            <RevealItem as="li" key={m.name}>
-                                <span>{m.name}</span>
-                                <span>{m.gloss[locale]}</span>
+                        {/* from the back office; some are the firm's, some its people's: the heading over the list says so */}
+                        {members.map(m => (
+                            <RevealItem as="li" key={m.key}>
+                                {m.logo ? <span className={s.memberLogo}><MembershipLogo logo={m.logo} alt={m.short} /></span> : <span>{m.short}</span>}
+                                <span>{m.name[locale]}</span>
                             </RevealItem>
                         ))}
                     </Stagger>

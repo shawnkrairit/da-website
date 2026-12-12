@@ -1,17 +1,14 @@
 import type { LocaleKey } from './practices'
 
 /**
- * What stands behind each service page: memberships and listings shown with its overview, and
- * examples of work done. Add only facts the firm can substantiate. Only AMCHAM, INTA and ASEAN IPA
- * are confirmed as the firm's own memberships: AIPPI and IPBA stay on the home page and About, where
- * the label covers the firm's people too. A service with nothing to show renders nothing.
+ * What stands behind each service page: a listing shown with its overview, and examples of work done. Add only
+ * facts the firm can substantiate. The memberships a service page lists are chosen in the back office
+ * (Memberships: data/memberships.ts, lib/memberships.ts). A service with nothing to show renders nothing.
  */
 
 type Localised = Record<LocaleKey, string>
 
 type Trust = {
-    /** professional bodies the firm belongs to that matter for this service */
-    members?: { name: string; gloss: Localised }[]
     /** an official listing, as one sentence */
     listing?: Localised
     /** anonymised client type plus the work done, for the firm to fill in */
@@ -19,13 +16,7 @@ type Trust = {
 }
 
 export const TRUST: Record<string, Trust> = {
-    ip: {
-        members: [
-            { name: 'INTA', gloss: { en: 'International Trademark Association', th: 'สมาคมเครื่องหมายการค้าระหว่างประเทศ', cn: '国际商标协会' } },
-            { name: 'ASEAN IPA', gloss: { en: 'ASEAN Intellectual Property Association', th: 'สมาคมทรัพย์สินทางปัญญาอาเซียน', cn: '东盟知识产权协会' } },
-        ],
-        matters: [],
-    },
+    ip: { matters: [] },
     immigration: {
         listing: {
             en: 'Dej-Udom & Associates Ltd. is on the Board of Investment’s list of Certified Agencies for the LTR visa.',
