@@ -1,7 +1,7 @@
 {
     "Metadata": {
         "title": "Dej-Udom & Associates | Law firm in Bangkok, Thailand",
-        "description": "Dej-Udom & Associates is a Bangkok law firm established in 1986. Corporate and commercial, intellectual property, immigration, employment, tax, banking and finance, and dispute resolution in Thailand.",
+        "description": "A Bangkok law firm since 1986: corporate and commercial, intellectual property, immigration, employment, tax, banking and finance, and disputes in Thailand.",
         "ogTitle": "Dej-Udom & Associates | Law firm in Bangkok",
         "ogDescription": "A Bangkok law firm established in 1986, advising companies doing business in Thailand and the people who move here."
     },
@@ -103,6 +103,7 @@
         },
         "insights": {
             "lead": "Guides to Thai law from Dej-Udom & Associates.",
+            "description": "Guides to Thai law from Dej-Udom & Associates, the Bangkok law firm: how the law works in practice and what to prepare, for companies and people in Thailand.",
             "all": "All insights",
             "read": "Read the article",
             "filter_all": "All topics",
@@ -571,12 +572,15 @@
             "english_items": "",
             "wp_title": "Work permit: what to prepare",
             "wp_lead": "The documents the Department of Employment asks for, for a first permit or a renewal. Add each one as you gather it and send them to us from this page, or print the list.",
+            "wp_description": "The documents the Department of Employment asks for with a first work permit or a renewal. Send them to us from this page, or print the list.",
             "wp_source": "Source: Department of Employment, its checklist for form บต.25 (scan of {asOf}) and the form published in the Royal Gazette. Checked on {checked}.",
             "co_title": "Company set-up: what to prepare",
             "co_lead": "The information and documents the Department of Business Development asks for to register a private limited company. Add each document as you gather it and send them to us from this page, or print the list.",
+            "co_description": "The information and documents the Department of Business Development asks for to register a private limited company. Send them to us here, or print the list.",
             "co_source": "Source: Department of Business Development, its DBD Biz Regist regulation of {asOf} as amended, the orders of its Central Registration Office, and its guide of 6 October 2026. Checked on {checked}.",
             "tm_title": "Trademark registration: what to prepare",
             "tm_lead": "The information and documents the Department of Intellectual Property asks for with a trademark application. Add each document as you gather it and send them to us from this page, or print the list.",
+            "tm_description": "The information and documents the Department of Intellectual Property asks for with a trademark application. Send them from this page, or print the list.",
             "tm_source": "Source: Department of Intellectual Property, its citizen's guide of {asOf}, the ministerial regulation on applications and form ก.01. Checked on {checked}."
         },
         "social": {

@@ -5,6 +5,7 @@ import { useEffect, useState, useTransition } from 'react'
 import type { Outcome, Problem } from '@/app/admin/content-actions'
 import { STATE_LABEL, type ContentState } from '@/lib/content-admin'
 import type { Warning } from '@/lib/copy-check'
+import type { SearchNote } from '@/lib/search-check'
 import { useConfirm } from './Confirm'
 
 /** The pieces the People and Insights editors are made of, in the back office's style. */
@@ -94,6 +95,8 @@ type PanelProps = {
     slug: string | null
     problems: Problem[]
     warnings: Warning[]
+    /** how the page will read in Google and in AI answers: advice only */
+    search?: SearchNote[]
     history: HistoryItem[]
     onSave: () => Promise<Outcome | null>
     onPublish: () => Promise<Outcome | null>
@@ -202,6 +205,7 @@ export function PublishPanel(p: PanelProps) {
                     <ul className="mt-3 space-y-3">{p.warnings.slice(0, 10).map((w, i) => <li key={i}><p className="font-medium">{w.where}</p><p className="text-ink-soft">{w.why}</p><p className="mt-0.5 italic">{w.text}</p></li>)}</ul>
                 </div>
             )}
+            {p.search && p.search.length > 0 && <SearchBox notes={p.search} />}
             {p.parts && p.parts.length > 0 && (
                 <nav aria-label="Parts of this page" className="hidden border border-rule bg-paper px-5 py-4 text-sm lg:block">
                     <p className="font-medium">Go to</p>
@@ -226,6 +230,36 @@ export function PublishPanel(p: PanelProps) {
                         {p.canPublish && <button type="button" disabled={busy || !hasDraft} onClick={publish} className={`${primary} bg-brand text-white`}>Publish</button>}
                     </div>
                 </>
+            )}
+        </div>
+    )
+}
+
+/** The search check beside the form: what to look at first, then what already passes, folded away. */
+function SearchBox({ notes }: { notes: SearchNote[] }) {
+    const todo = notes.filter(n => !n.ok)
+    const done = notes.filter(n => n.ok)
+    return (
+        <div className="border border-rule bg-paper px-5 py-4 text-sm">
+            <p className="font-medium">Search and AI check</p>
+            <p className="mt-1 text-ink-soft">{todo.length ? `${todo.length} to look at. Advice only: publishing is not stopped.` : 'Reads well in Google and in AI answers.'}</p>
+            {todo.length > 0 && (
+                <ul className="mt-3 space-y-3">
+                    {todo.map(n => (
+                        <li key={n.label} className="flex gap-2.5">
+                            <span aria-hidden className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-[#b07d2a]" />
+                            <span><span className="block font-medium">{n.label}</span>{n.detail && <span className="block text-ink-soft">{n.detail}</span>}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
+            {done.length > 0 && (
+                <details className="mt-3 border-t border-rule pt-3" open={!todo.length}>
+                    <summary className="cursor-pointer text-ink-soft">{done.length} {done.length === 1 ? 'check passes' : 'checks pass'}</summary>
+                    <ul className="mt-2 space-y-1.5">
+                        {done.map(n => <li key={n.label} className="flex gap-2"><Check size={15} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0 text-brand" />{n.label}</li>)}
+                    </ul>
+                </details>
             )}
         </div>
     )

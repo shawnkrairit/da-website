@@ -25,7 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const page = pageOf(slug)
     if (!page) return {}
     const t = await getTranslations({ locale, namespace: 'Site.prepare' })
-    return metadataFor(locale, `/prepare/${slug}`, { title: pageTitle(locale, t(`${page.msg}_title`)), description: t(`${page.msg}_lead`) })
+    // a shorter description for search results where the page has one; otherwise the lead
+    const description = t.has(`${page.msg}_description`) ? t(`${page.msg}_description`) : t(`${page.msg}_lead`)
+    return metadataFor(locale, `/prepare/${slug}`, { title: pageTitle(locale, t(`${page.msg}_title`)), description })
 }
 
 /** The documents a Thai authority asks for, from its own lists: a file for each, sent to the department from the page, or printed. */

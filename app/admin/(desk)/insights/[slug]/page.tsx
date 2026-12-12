@@ -25,7 +25,9 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         .map(p => ({ slug: p.slug, name: p.name, role: p.title?.en ?? `${p.rank ? RANK_TITLES[p.rank].en : ''}, ${GROUP_TITLES[p.group].en}` }))
     const topics = TOPICS.map(key => ({ key, title: SERVICES.find(s => s.key === key)?.title.en ?? key }))
     const publishers = await insightPublishers()
-    const shared = { canPublish: publisher, topics, people, photos, publishers }
+    const others = await prisma.webInsight.findMany({ where: { slug: { not: slug } } })
+    const titles = others.map(r => working<Article>(r).title).filter(Boolean)
+    const shared = { canPublish: publisher, topics, people, photos, publishers, titles }
 
     if (slug === 'new') {
         const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date())

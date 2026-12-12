@@ -91,7 +91,7 @@ export const PRACTICES: Practice[] = [
             },
             cn: {
                 title: '诉讼、调解与替代争议解决',
-                description: '在泰国法院进行商事诉讼、国内外仲裁及结构性调解。',
+                description: '在泰国各级法院代理商事诉讼，处理国内及国际仲裁，以及结构性调解。',
             },
         },
     },
@@ -181,7 +181,7 @@ export const PRACTICES: Practice[] = [
             },
             cn: {
                 title: '银行与金融',
-                description: '贷款及担保文件、贷款债权的执行，以及金融监管。',
+                description: '贷款及担保文件的准备、贷款债权的执行，以及金融监管事务。',
             },
         },
     },

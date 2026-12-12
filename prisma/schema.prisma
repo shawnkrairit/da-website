@@ -367,3 +367,15 @@ model DeskSetting {
 
   @@map("desk_setting")
 }
+
+/// One run of the website check (Website health in the back office): what every public page looked like to a search
+/// engine at that moment. The last 30 runs are kept, to show how the website changes.
+model SiteCheck {
+  id     String   @id @default(uuid())
+  ranAt  DateTime @default(now())
+  ranBy  String
+  result Json
+
+  @@index([ranAt])
+  @@map("site_check")
+}

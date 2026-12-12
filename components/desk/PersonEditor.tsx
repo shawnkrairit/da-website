@@ -8,6 +8,7 @@ import type { Profile } from '@/data/profiles'
 import type { PersonDoc } from '@/lib/content'
 import { checkPerson, type ContentState } from '@/lib/content-admin'
 import { slugify } from '@/lib/article-text'
+import { searchCheckPerson } from '@/lib/search-check'
 import { Card, Field, LANGS, LangSwitch, ListEditor, PublishPanel, inputCls, type HistoryItem, type Lang } from './EditorParts'
 
 type L = Record<Lang, string>
@@ -33,6 +34,7 @@ export default function PersonEditor({ slug, initial, state, canPublish, history
     const [ownSlug, setOwnSlug] = useState(false)
     const dirty = JSON.stringify(doc) !== saved
     const warnings = useMemo(() => checkPerson(doc), [doc])
+    const search = useMemo(() => searchCheckPerson(doc), [doc])
     const p = doc.person
     const pr = doc.profile
     const founder = !!p.href
@@ -174,7 +176,7 @@ export default function PersonEditor({ slug, initial, state, canPublish, history
 
             <PublishPanel state={state} dirty={dirty || !slug} canPublish={canPublish} whoPublishes="Save your changes: an admin puts them on the website." canHide={!!slug && state !== 'new'}
                 slug={slug} preview={founder ? null : s => `/${lang}/about/people/${s}`}
-                problems={problems} warnings={warnings} history={history}
+                problems={problems} warnings={warnings} search={search} history={history}
                 onSave={save} onPublish={publish}
                 parts={pr ? [{ id: 'name', label: 'Name' }, { id: 'contact', label: 'Contact' }, { id: 'biography', label: 'Biography' }, { id: 'education', label: 'Education' }, { id: 'admissions', label: 'Admissions' }, { id: 'languages', label: 'Languages' }, { id: 'areas', label: 'Areas of work' }] : undefined}
                 onDiscard={async () => { const r = await discardPerson(slug!); if (r.ok && !r.slug) router.replace('/admin/people'); else window.location.reload() }}

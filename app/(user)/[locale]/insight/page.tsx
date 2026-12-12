@@ -22,7 +22,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Site' });
-    return metadataFor(locale, '/insight', { title: pageTitle(locale, t('nav.insights')), description: t('insights.lead') });
+    return metadataFor(locale, '/insight', { title: pageTitle(locale, t('nav.insights')), description: t('insights.description') });
 }
 
 /** The newest article, then all of them as a dated ledger once there is more than one. */

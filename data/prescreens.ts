@@ -66,6 +66,8 @@ export type Prescreen = {
     /** a short name for cards, e.g. "LTR visa" */
     short: L
     intro: L
+    /** for search results, where the intro runs past what Google shows (about 160 characters); otherwise the intro */
+    description?: Partial<L>
     /** what the paid first step is called, shown in "What happens next" */
     firstStep: L
     steps: Step[]
@@ -734,6 +736,7 @@ const company: Prescreen = {
         'แจ้งข้อมูลธุรกิจของคุณ รวมถึงการขอรับการส่งเสริมจาก BOI ที่สนใจ หากรับดำเนิน⁠การได้ เราจะส่งอีเมลแจ้งค่า⁠บริการสำหรับการปรึกษาเรื่องโครงสร้าง',
         '请介绍您的业务（包括您考虑的 BOI 投资促进）：如能承接，我们通过电子邮件告知架构咨询的费用。',
     ),
+    description: { en: 'Tell us about the business, including any BOI promotion you are considering: if we can act for you, we email you the fee for the structuring consultation.' },
     firstStep: l('structuring consultation', 'การปรึกษาเรื่องโครงสร้าง', '架构咨询'),
     steps: [
         {

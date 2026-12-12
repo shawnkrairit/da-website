@@ -7,6 +7,7 @@ import { discardInsight, hideInsight, publishInsight, saveInsight, type Problem 
 import type { Article, Topic } from '@/data/articles'
 import { TEXT_HELP, blocksToText, slugify, textToBlocks } from '@/lib/article-text'
 import { checkArticle, type ContentState } from '@/lib/content-admin'
+import { searchCheckArticle } from '@/lib/search-check'
 import { Card, Field, ListEditor, PublishPanel, inputCls, type HistoryItem } from './EditorParts'
 
 /** The article as the form holds it: each section's text as one piece of plain text (lib/article-text.ts). */
@@ -44,11 +45,13 @@ type Props = {
     photos: string[]
     /** the names of those who may publish insights */
     publishers: string[]
+    /** the other insights' titles, to catch a repeat */
+    titles: string[]
 }
 
 const photoUrl = (name: string) => `/images/v3/${name}.jpg`
 
-export default function InsightEditor({ slug, initial, state, canPublish, history, topics, people, photos, publishers }: Props) {
+export default function InsightEditor({ slug, initial, state, canPublish, history, topics, people, photos, publishers, titles }: Props) {
     const router = useRouter()
     const [form, setForm] = useState<Form>(() => toForm(initial))
     const [saved, setSaved] = useState(() => JSON.stringify(toForm(initial)))
@@ -57,6 +60,7 @@ export default function InsightEditor({ slug, initial, state, canPublish, histor
     const dirty = JSON.stringify(form) !== saved
     const built = useMemo(() => toArticle(form), [form])
     const warnings = useMemo(() => checkArticle(built.article), [built])
+    const search = useMemo(() => searchCheckArticle(built.article, titles, !slug), [built, titles, slug])
     const set = (v: Partial<Form>) => setForm(f => {
         const n = { ...f, ...v }
         if (!slug && !ownSlug && v.title !== undefined) n.slug = slugify(v.title)
@@ -183,7 +187,7 @@ export default function InsightEditor({ slug, initial, state, canPublish, histor
 
             <PublishPanel state={state} dirty={dirty || !slug} canPublish={canPublish} whoPublishes={`Save your changes: ${publishers.join(', ')} can put them on the website.`} canHide={!!slug && state !== 'new'}
                 slug={slug} preview={s => `/en/insight/${s}`}
-                problems={problems} warnings={warnings} history={history}
+                problems={problems} warnings={warnings} search={search} history={history}
                 onSave={save} onPublish={publish}
                 parts={[{ id: 'opening', label: 'Title' }, { id: 'authors', label: 'Authors' }, { id: 'photo', label: 'Photo' }, { id: 'points', label: 'Key points' }, { id: 'sections', label: 'Sections' }, { id: 'references', label: 'References' }]}
                 onDiscard={async () => { const r = await discardInsight(slug!); if (r.ok && !r.slug) router.replace('/admin/insights'); else window.location.reload() }}

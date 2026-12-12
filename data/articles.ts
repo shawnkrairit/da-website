@@ -52,7 +52,7 @@ export const ARTICLES: Article[] = [
         photo: 'litigation-columns',
         focus: '30% 42%',
         closing: 'architecture-columns',
-        title: 'Winning a Thai Arbitration Is Only Half the Job: How to Enforce, and Protect, Your Award',
+        title: 'Thai Arbitration Awards: How to Enforce and Protect Them',
         standfirst: 'You have won your arbitration. The tribunal has ruled in your favour and issued the award. The instinct is to treat the dispute as over. In Thailand, it is not. An award is a right, not yet a remedy, and the steps you take in the months that follow decide whether that right turns into money in the bank.',
         takeaways: [
             'An arbitral award is not self-executing in Thailand. If the losing party does not pay, you must apply to a Thai court to enforce it.',

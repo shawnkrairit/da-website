@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
     const p = prescreenBySlug(slug);
     if (!p) return {};
     const l = asLocale(locale);
-    return metadataFor(locale, `/prescreen/${p.slug}`, { title: plain(`${p.title[l]} | Dej-Udom & Associates`), description: plain(p.intro[l]) });
+    return metadataFor(locale, `/prescreen/${p.slug}`, { title: plain(`${p.title[l]} | Dej-Udom & Associates`), description: plain(p.description?.[l] ?? p.intro[l]) });
 }
 
 /** Compact on purpose: the first question has to be visible on a laptop and on a phone without scrolling. */

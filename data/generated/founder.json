@@ -16,9 +16,9 @@
     "cn": "Dej-Udom & Associates 由创始人兼首席执行官 Dej-Udom Krairit 教授于 1986 年在曼谷创立。"
   },
   "summary": {
-    "en": "Professor Dej-Udom holds an LL.B. from Thammasat University and the title of Special Professor of International Trade Law at the university's Faculty of Law. Offices held in the profession include President of the Lawyers Council of Thailand, for three terms, and President of the Inter-Pacific Bar Association. Published works include section-by-section commentaries on Thai statutes.",
-    "th": "ศาสตราจารย์พิเศษเดชอุดม ไกรฤทธิ์ สำเร็จการศึกษานิติศาสตรบัณฑิต มหาวิทยาลัยธรรมศาสตร์ และดำรงตำแหน่งทางวิชาการเป็นศาสตราจารย์พิเศษ สาขาวิชากฎหมายการค้าระหว่างประเทศ คณะนิติศาสตร์ มหาวิทยาลัยธรรมศาสตร์ ตำแหน่งในวิชาชีพที่เคยดำรง ได้แก่ นายกสภาทนายความ 3 สมัย และประธาน Inter-Pacific Bar Association ผลงานที่พิมพ์เผยแพร่รวมถึงคำอธิบายกฎหมายไทยเรียงมาตรา",
-    "cn": "Dej-Udom 教授毕业于泰国法政大学（Thammasat University），获法学学士学位，并拥有该校法学院国际贸易法特聘教授（Special Professor）职衔。曾任职务包括泰国律师理事会（Lawyers Council of Thailand）会长（三届）及环太平洋律师协会（IPBA）会长。已出版著作包括泰国法律逐条释义。"
+    "en": "Professor Dej-Udom Krairit has practised law since 1968, in business law, corporate management, investment and finance law in international commerce, and arbitration and dispute resolution. Professor Dej-Udom holds the title of Special Professor of International Trade Law at the Faculty of Law, Thammasat University. Offices held in the profession include President of the Lawyers Council of Thailand, for three terms, and President of the Inter-Pacific Bar Association. Published works include section-by-section commentaries on Thai statutes.",
+    "th": "ศาสตราจารย์พิเศษเดชอุดม ไกรฤทธิ์ ประกอบวิชาชีพทนายความตั้งแต่ พ.ศ. 2511 ในด้านกฎหมายธุรกิจ การบริหารจัดการองค์กร กฎหมายการลงทุนและการเงินในการค้าระหว่างประเทศ ตลอดจนการอนุญาโตตุลาการและการระงับข้อพิพาท ดำรงตำแหน่งทางวิชาการเป็นศาสตราจารย์พิเศษ สาขาวิชากฎหมายการค้าระหว่างประเทศ คณะนิติศาสตร์ มหาวิทยาลัยธรรมศาสตร์ ตำแหน่งในวิชาชีพที่เคยดำรง ได้แก่ นายกสภาทนายความ 3 สมัย และประธาน Inter-Pacific Bar Association ผลงานที่พิมพ์เผยแพร่รวมถึงคำอธิบายกฎหมายไทยเรียงมาตรา",
+    "cn": "Dej-Udom 教授自 1968 年起执业，领域包括商法、公司管理、国际商业中的投资与金融法，以及仲裁与争议解决。现拥有泰国法政大学（Thammasat University）法学院国际贸易法特聘教授（Special Professor）职衔。曾任职务包括泰国律师理事会（Lawyers Council of Thailand）会长（三届）及环太平洋律师协会（IPBA）会长。已出版著作包括泰国法律逐条释义。"
   },
   "sections": [
     {
@@ -29,6 +29,26 @@
         "cn": "法律职业团体任职"
       },
       "items": [
+        {
+          "years": {
+            "en": "Since 1968",
+            "th": "ตั้งแต่ พ.ศ. 2511",
+            "cn": "1968年至今"
+          },
+          "text": {
+            "en": "Lawyer",
+            "th": "ประกอบวิชาชีพทนายความ",
+            "cn": "执业律师"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Chief Executive Officer, Dej-Udom & Associates Ltd. and affiliated companies",
+            "th": "ประธานเจ้าหน้าที่บริหาร บริษัท เดชอุดม แอนด์ แอสโซซิเอทส์ จำกัด และบริษัทในเครือ",
+            "cn": "Dej-Udom & Associates Ltd. 及关联公司首席执行官"
+          }
+        },
         {
           "years": {
             "en": "Late 1990s",
@@ -74,6 +94,34 @@
           }
         },
         {
+          "years": {
+            "en": "2013-2016",
+            "th": "พ.ศ. 2556-2559",
+            "cn": "2013–2016年"
+          },
+          "text": {
+            "en": "Former member, International Affairs Committee of the Thai Bar under the Royal Patronage",
+            "th": "อดีตกรรมการฝ่ายต่างประเทศ เนติบัณฑิตยสภา ในพระบรมราชูปถัมภ์",
+            "cn": "曾任泰国律师协会（Thai Bar under the Royal Patronage）国际事务委员会委员"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Committee member of the Board of the Thai Bar under the Royal Patronage and of its Institute of Legal Education",
+            "th": "กรรมการเนติบัณฑิตยสภา ในพระบรมราชูปถัมภ์ และกรรมการสำนักอบรมศึกษากฎหมายแห่งเนติบัณฑิตยสภา",
+            "cn": "泰国律师协会（Thai Bar under the Royal Patronage）理事会及其法律教育学院委员"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Former Chair of the Steering Committee, Institute of Advocacy Training of the Lawyers Council of Thailand",
+            "th": "อดีตประธานคณะกรรมการอำนวยการ สำนักอบรมวิชาว่าความแห่งสภาทนายความ",
+            "cn": "曾任泰国律师理事会（Lawyers Council of Thailand）律师执业培训院指导委员会主席"
+          }
+        },
+        {
           "years": null,
           "text": {
             "en": "Chaired the Legal Aid Committee of the Lawyers Council of Thailand",
@@ -92,14 +140,6 @@
       },
       "items": [
         {
-          "years": null,
-          "text": {
-            "en": "Has sat as an ICC arbitrator (International Chamber of Commerce)",
-            "th": "เคยปฏิบัติหน้าที่อนุญาโตตุลาการในการอนุญาโตตุลาการของหอการค้านานาชาติ (ICC)",
-            "cn": "曾担任国际商会（ICC）仲裁的仲裁员"
-          }
-        },
-        {
           "years": {
             "en": "As at November 2026",
             "th": "ข้อมูล ณ เดือนพฤศจิกายน พ.ศ. 2569",
@@ -109,6 +149,22 @@
             "en": "On the register of arbitrators of the Thai Arbitration Institute (TAI)",
             "th": "มีรายชื่อในทะเบียนอนุญาโตตุลาการของสถาบันอนุญาโตตุลาการ สำนักงานศาล⁠ยุติธรรม (TAI)",
             "cn": "列名于泰国仲裁院（Thai Arbitration Institute，TAI）仲裁员名册"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Registered arbitrator with the Thailand Arbitration Center (THAC), ICC Thailand and the Office of Insurance Commission (OIC)",
+            "th": "อนุญาโตตุลาการในทะเบียนของ Thailand Arbitration Center (THAC) หอการค้านานาชาติแห่งประเทศไทย (ICC Thailand) และสำนักงานคณะกรรมการกำกับและส่งเสริมการประกอบธุรกิจประกันภัย (คปภ.)",
+            "cn": "列名于泰国仲裁中心（Thailand Arbitration Center，THAC）、国际商会泰国国家委员会（ICC Thailand）及泰国保险委员会办公室（OIC）仲裁员名册"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Has sat as an ICC arbitrator (International Chamber of Commerce)",
+            "th": "เคยปฏิบัติหน้าที่อนุญาโตตุลาการในการอนุญาโตตุลาการของหอการค้านานาชาติ (ICC)",
+            "cn": "曾担任国际商会（ICC）仲裁的仲裁员"
           }
         }
       ]
@@ -122,11 +178,15 @@
       },
       "items": [
         {
-          "years": null,
+          "years": {
+            "en": "2017",
+            "th": "พ.ศ. 2560",
+            "cn": "2017年"
+          },
           "text": {
-            "en": "LL.B., Thammasat University",
-            "th": "นิติศาสตรบัณฑิต มหาวิทยาลัยธรรมศาสตร์",
-            "cn": "泰国法政大学（Thammasat University）法学学士"
+            "en": "Special Professor of International Trade Law, Faculty of Law, Thammasat University",
+            "th": "ศาสตราจารย์พิเศษ สาขาวิชากฎหมายการค้าระหว่างประเทศ คณะนิติศาสตร์ มหาวิทยาลัยธรรมศาสตร์",
+            "cn": "泰国法政大学法学院国际贸易法特聘教授（Special Professor）"
           }
         },
         {
@@ -142,21 +202,281 @@
           }
         },
         {
+          "years": null,
+          "text": {
+            "en": "Special Expert in Business Law (English Programme), Faculty of Law, Thammasat University",
+            "th": "ผู้เชี่ยวชาญเฉพาะแห่งมหาวิทยาลัยธรรมศาสตร์ (นิติศาสตร์) สาขาวิชากฎหมายธุรกิจ (ภาคภาษาอังกฤษ)",
+            "cn": "泰国法政大学法学院商法（英语课程）特聘专家"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Lecturer in law for the LL.B., LL.M. and Graduate Diploma in Business Law programmes, Thammasat University",
+            "th": "อาจารย์ผู้บรรยายกฎหมาย หลักสูตรนิติศาสตรบัณฑิต นิติศาสตรมหาบัณฑิต และประกาศนียบัตรทางกฎหมายธุรกิจ มหาวิทยาลัยธรรมศาสตร์",
+            "cn": "泰国法政大学法学学士、法学硕士及商法研究生文凭课程法律讲师"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Special Expert, Faculty of Law, Chulalongkorn University",
+            "th": "ผู้เชี่ยวชาญเฉพาะ จุฬาลงกรณ์มหาวิทยาลัย (นิติศาสตร์)",
+            "cn": "朱拉隆功大学（Chulalongkorn University）法学院特聘专家"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Lecturer in tax law for the LL.M. programme, Chulalongkorn University",
+            "th": "อาจารย์ผู้บรรยายกฎหมายภาษีอากร หลักสูตรนิติศาสตรมหาบัณฑิต จุฬาลงกรณ์มหาวิทยาลัย",
+            "cn": "朱拉隆功大学法学硕士课程税法讲师"
+          }
+        },
+        {
           "years": {
-            "en": "2018",
-            "th": "พ.ศ. 2561",
-            "cn": "2018年"
+            "en": "2005-2006",
+            "th": "พ.ศ. 2548-2549",
+            "cn": "2005–2006年"
           },
           "text": {
-            "en": "Special Professor of International Trade Law, Faculty of Law, Thammasat University",
-            "th": "ศาสตราจารย์พิเศษ สาขาวิชากฎหมายการค้าระหว่างประเทศ คณะนิติศาสตร์ มหาวิทยาลัยธรรมศาสตร์",
-            "cn": "泰国法政大学法学院国际贸易法特聘教授（Special Professor）"
+            "en": "Lecturer, Advanced Judicial Administration Program, first and second cohorts",
+            "th": "อาจารย์ผู้บรรยาย หลักสูตร Advanced Judicial Administration Program รุ่นที่ 1 และรุ่นที่ 2",
+            "cn": "Advanced Judicial Administration Program 第一期及第二期讲师"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Former lecturer, Institute of Advocacy Training of the Lawyers Council of Thailand and Institute of Legal Education of the Thai Bar",
+            "th": "อดีตอาจารย์สำนักอบรมวิชาว่าความแห่งสภาทนายความ และสำนักอบรมศึกษากฎหมายแห่งเนติบัณฑิตยสภา",
+            "cn": "曾任泰国律师理事会律师执业培训院及泰国律师协会法律教育学院讲师"
+          }
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "title": {
+        "en": "Education",
+        "th": "การศึกษา",
+        "cn": "教育背景"
+      },
+      "items": [
+        {
+          "years": {
+            "en": "1968",
+            "th": "พ.ศ. 2511",
+            "cn": "1968年"
+          },
+          "text": {
+            "en": "LL.B., Thammasat University",
+            "th": "นิติศาสตรบัณฑิต มหาวิทยาลัยธรรมศาสตร์",
+            "cn": "泰国法政大学（Thammasat University）法学学士"
+          }
+        },
+        {
+          "years": {
+            "en": "1969",
+            "th": "พ.ศ. 2512",
+            "cn": "1969年"
+          },
+          "text": {
+            "en": "Thai Barrister-at-Law, the Thai Bar under the Royal Patronage",
+            "th": "เนติบัณฑิตไทย",
+            "cn": "泰国出庭律师（Thai Barrister-at-Law），泰国律师协会"
+          }
+        },
+        {
+          "years": {
+            "en": "2009",
+            "th": "พ.ศ. 2552",
+            "cn": "2009年"
+          },
+          "text": {
+            "en": "Honorary Doctor of Laws, Thammasat University",
+            "th": "นิติศาสตรดุษฎีบัณฑิตกิตติมศักดิ์ มหาวิทยาลัยธรรมศาสตร์",
+            "cn": "泰国法政大学荣誉法学博士"
+          }
+        }
+      ]
+    },
+    {
+      "id": "legislative",
+      "title": {
+        "en": "Legislative",
+        "th": "งานด้านนิติบัญญัติ",
+        "cn": "立法工作"
+      },
+      "items": [
+        {
+          "years": {
+            "en": "2011-2014",
+            "th": "พ.ศ. 2554-2557",
+            "cn": "2011–2014年"
+          },
+          "text": {
+            "en": "Former Senator",
+            "th": "อดีตสมาชิกวุฒิสภา",
+            "cn": "曾任上议院议员"
+          }
+        },
+        {
+          "years": {
+            "en": "2011-2013",
+            "th": "พ.ศ. 2554-2556",
+            "cn": "2011–2013年"
+          },
+          "text": {
+            "en": "Former member, Senate Ethics Committee",
+            "th": "อดีตกรรมการจริยธรรมวุฒิสภา",
+            "cn": "曾任上议院伦理委员会委员"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "As a Senator: member and adviser, Senate Committee on Science, Technology, Communications and Telecommunications",
+            "th": "ในฐานะสมาชิกวุฒิสภา: กรรมาธิการและที่ปรึกษา คณะกรรมาธิการการวิทยาศาสตร์ เทคโนโลยี การสื่อสารและโทรคมนาคม วุฒิสภา",
+            "cn": "任上议院议员期间：上议院科学、技术、通讯及电信委员会委员兼顾问"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "As a Senator: chair of the Senate subcommittee on the study and audit of state assets in broadcasting and telecommunications concessions",
+            "th": "ในฐานะสมาชิกวุฒิสภา: ประธานคณะอนุกรรมาธิการศึกษาและตรวจสอบทรัพย์สินของรัฐในการอนุญาต สัมปทาน หรือสัญญาเกี่ยวกับวิทยุกระจายเสียง วิทยุโทรทัศน์ และกิจการโทรคมนาคม",
+            "cn": "任上议院议员期间：上议院广播电视及电信特许权国有资产研究与审查小组委员会主席"
+          }
+        },
+        {
+          "years": {
+            "en": "2007",
+            "th": "พ.ศ. 2550",
+            "cn": "2007年"
+          },
+          "text": {
+            "en": "Member, Constitution Drafting Committee for the 2007 Constitution",
+            "th": "กรรมาธิการยกร่างรัฐธรรมนูญ พ.ศ. 2550",
+            "cn": "2007年宪法起草委员会委员"
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-bodies",
+      "title": {
+        "en": "Commissions and public bodies",
+        "th": "คณะกรรมการและองค์กรสาธารณะ",
+        "cn": "委员会与公共机构"
+      },
+      "items": [
+        {
+          "years": {
+            "en": "2017-2018",
+            "th": "พ.ศ. 2560-2561",
+            "cn": "2017–2018年"
+          },
+          "text": {
+            "en": "Former qualified legal expert (private sector), Electronic Transactions Commission",
+            "th": "อดีตกรรมการผู้ทรงคุณวุฒิทางนิติศาสตร์ (ภาคเอกชน) ในคณะกรรมการธุรกรรมทางอิเล็กทรอนิกส์",
+            "cn": "曾任电子交易委员会法律专家委员（私营部门）"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Former qualified member, Special Case Committee (Department of Special Investigation)",
+            "th": "อดีตกรรมการผู้ทรงคุณวุฒิในคณะกรรมการคดีพิเศษ (กรมสอบสวนคดีพิเศษ)",
+            "cn": "曾任特别案件委员会（泰国特别调查厅，DSI）专家委员"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Former qualified member, National Reconciliation Commission",
+            "th": "อดีตกรรมการผู้ทรงคุณวุฒิ คณะกรรมการอิสระเพื่อความสมานฉันท์แห่งชาติ",
+            "cn": "曾任国家和解委员会专家委员"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Former qualified member, National Social Welfare Promotion Commission",
+            "th": "อดีตกรรมการผู้ทรงคุณวุฒิในคณะกรรมการส่งเสริมการจัดสวัสดิการสังคมแห่งชาติ",
+            "cn": "曾任国家社会福利促进委员会专家委员"
+          }
+        },
+        {
+          "years": {
+            "en": "2013-2014",
+            "th": "พ.ศ. 2556-2557",
+            "cn": "2013–2014年"
+          },
+          "text": {
+            "en": "Former Second Vice-Chair, National Press Council of Thailand",
+            "th": "อดีตรองประธานคนที่สอง คณะกรรมการสภาการหนังสือพิมพ์แห่งชาติ",
+            "cn": "曾任泰国国家新闻理事会第二副主席"
+          }
+        },
+        {
+          "years": null,
+          "text": {
+            "en": "Former Chair, Selection Committee for the Director of the Thai Public Broadcasting Service (Thai PBS)",
+            "th": "อดีตประธานคณะกรรมการสรรหาผู้อำนวยการองค์การกระจายเสียงและแพร่ภาพสาธารณะแห่งประเทศไทย (ไทยพีบีเอส)",
+            "cn": "曾任泰国公共广播电视台（Thai PBS）台长遴选委员会主席"
+          }
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "title": {
+        "en": "Social service",
+        "th": "งานบริการสังคม",
+        "cn": "社会服务"
+      },
+      "items": [
+        {
+          "years": {
+            "en": "Since 2017",
+            "th": "ตั้งแต่ พ.ศ. 2560",
+            "cn": "2017年至今"
+          },
+          "text": {
+            "en": "Chair, Legal Governance Foundation",
+            "th": "ประธานกรรมการมูลนิธิธรรมาภิบาลทางกฎหมาย",
+            "cn": "法律善治基金会（Legal Governance Foundation）主席"
+          }
+        },
+        {
+          "years": {
+            "en": "2013-2024",
+            "th": "พ.ศ. 2556-2567",
+            "cn": "2013–2024年"
+          },
+          "text": {
+            "en": "Former Chair, Professor Sanya Dharmasakti Fund",
+            "th": "อดีตประธานกองทุนศาสตราจารย์สัญญา ธรรมศักดิ์",
+            "cn": "曾任 Sanya Dharmasakti 教授基金主席"
           }
         }
       ]
     }
   ],
   "timeline": [
+    {
+      "year": {
+        "en": "1968",
+        "th": "พ.ศ. 2511",
+        "cn": "1968年"
+      },
+      "text": {
+        "en": "Prof. Dej-Udom Krairit begins practice as a lawyer",
+        "th": "ศาสตราจารย์พิเศษเดชอุดม ไกรฤทธิ์ เริ่มประกอบวิชาชีพทนายความ",
+        "cn": "Dej-Udom Krairit 教授开始执业"
+      }
+    },
     {
       "year": {
         "en": "1986",
@@ -255,9 +575,9 @@
     },
     {
       "year": {
-        "en": "2018",
-        "th": "พ.ศ. 2561",
-        "cn": "2018年"
+        "en": "2017",
+        "th": "พ.ศ. 2560",
+        "cn": "2017年"
       },
       "text": {
         "en": "Special Professor of International Trade Law, Faculty of Law, Thammasat University",

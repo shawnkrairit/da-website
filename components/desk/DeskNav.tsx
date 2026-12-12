@@ -1,6 +1,6 @@
 'use client'
 
-import { ExternalLink, Inbox, KeyRound, LogOut, Mail, Newspaper, UserRound, Users } from 'lucide-react'
+import { ExternalLink, Inbox, KeyRound, LogOut, Mail, Newspaper, SearchCheck, UserRound, Users } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -44,6 +44,7 @@ export default function DeskNav({ me, fresh, waiting, admin }: Props) {
         { href: '/admin', label: 'Inbox', icon: Inbox, on: path === '/admin' || path.startsWith('/admin/enquiries'), count: fresh, says: 'new' },
         { href: '/admin/people', label: 'People', icon: UserRound, on: path.startsWith('/admin/people'), count: waiting.people, says: 'to publish' },
         { href: '/admin/insights', label: 'Insights', icon: Newspaper, on: path.startsWith('/admin/insights'), count: waiting.insights, says: 'to publish' },
+        { href: '/admin/website', label: 'Website health', short: 'Health', icon: SearchCheck, on: path.startsWith('/admin/website') },
     ]
     const settings = [
         { href: '/admin/emails', label: 'Who gets emails', short: 'Emails', icon: Mail, on: path.startsWith('/admin/emails') },
@@ -76,7 +77,7 @@ export default function DeskNav({ me, fresh, waiting, admin }: Props) {
                 className={`flex min-h-11 items-center gap-3 rounded-[2px] px-3 whitespace-nowrap transition-colors ${i.href === lit ? `text-white ${mark ? '' : 'bg-white/12'}` : 'text-on-dark-soft hover:bg-white/6 hover:text-white'}`}>
                 <i.icon size={19} strokeWidth={1.6} aria-hidden />
                 <span className="font-medium">{'short' in i ? <><span className="lg:hidden">{i.short}</span><span className="hidden lg:inline">{i.label}</span></> : i.label}</span>
-                {'count' in i && <Count n={i.count} says={i.says} />}
+                {'count' in i && typeof i.count === 'number' && <Count n={i.count} says={i.says ?? ''} />}
             </Link>
         </li>
     )
