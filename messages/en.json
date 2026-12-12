@@ -63,6 +63,7 @@
         "skip": "Skip to content",
         "menu_open": "Open menu",
         "menu_close": "Close menu",
+        "popup_close": "Close",
         "nav": {
             "expertise": "Services",
             "insights": "Insights",

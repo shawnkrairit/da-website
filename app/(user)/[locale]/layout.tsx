@@ -13,9 +13,11 @@ import MobileActionBar from '@/components/global/MobileActionBar';
 import JsonLd from '@/components/global/JsonLd';
 import Letterhead from '@/components/global/Letterhead';
 import PrintSource from '@/components/global/PrintSource';
+import SitePopup from '@/components/global/SitePopup';
 import { mailboxFor } from '@/data/mailboxes';
 import { SERVICES, asLocale } from '@/data/services';
 import { siteMenu } from '@/lib/menu';
+import { getPopup } from '@/lib/popups';
 import { openGraphFor, SITE_URL, twitterFor } from '@/lib/seo';
 
 type Props = {
@@ -57,7 +59,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         notFound();
     }
 
-    const [messages, tSite] = await Promise.all([getMessages(), getTranslations('Site')]);
+    const [messages, tSite, popup] = await Promise.all([getMessages(), getTranslations('Site'), getPopup(asLocale(locale))]);
 
     return (
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)}>
@@ -77,6 +79,8 @@ export default async function LocaleLayout({ children, params }: Props) {
                 <Footer />
                 <PrintSource note={tSite('service.general_info')} />
                 <PreviewBar />
+                {/* today's popup from the back office, if any: once to each visitor */}
+                <SitePopup popup={popup} close={tSite('popup_close')} />
                 <MobileActionBar mailboxes={Object.fromEntries(SERVICES.map(s => [`/expertise/${s.slug}`, mailboxFor(s.key)]))} />
             </div>
         </NextIntlClientProvider>

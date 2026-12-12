@@ -58,15 +58,20 @@ function svg(b: Buffer): { width: number; height: number } | string | null {
     return w && h ? { width: w, height: h } : 'This SVG has no size (no viewBox). Export it again with one, or use a PNG.'
 }
 
+/** A PNG, JPEG or WebP, from its first bytes: its type and size; a size that makes no sense is a problem. Logos and popups. */
+export function readRaster(bytes: Buffer): Omit<LogoFile, 'type' | 'ext'> & { type: 'image/png' | 'image/jpeg' | 'image/webp'; ext: 'png' | 'jpg' | 'webp' } | { problem: string } | null {
+    const raster = ([['image/png', png], ['image/jpeg', jpeg], ['image/webp', webp]] as const)
+        .map(([type, read]) => ({ type, size: read(bytes) })).find(x => x.size)
+    if (!raster?.size) return null
+    if (!ok(raster.size.width, raster.size.height)) return { problem: 'The picture\'s size could not be read.' }
+    return { type: raster.type, ext: LOGO_EXT[raster.type], ...raster.size }
+}
+
 export function readLogo(bytes: Buffer): LogoFile | { problem: string } {
     if (!bytes.length) return { problem: 'The file is empty.' }
     if (bytes.length > LOGO_MAX_BYTES) return { problem: `The file is ${Math.round(bytes.length / 1024)} KB: keep a logo under ${LOGO_MAX_BYTES / 1024} KB (an SVG, or a PNG about 600 pixels wide).` }
-    const raster = ([['image/png', png], ['image/jpeg', jpeg], ['image/webp', webp]] as const)
-        .map(([type, read]) => ({ type, size: read(bytes) })).find(x => x.size)
-    if (raster?.size) {
-        if (!ok(raster.size.width, raster.size.height)) return { problem: 'The picture\'s size could not be read.' }
-        return { type: raster.type, ext: LOGO_EXT[raster.type], ...raster.size }
-    }
+    const raster = readRaster(bytes)
+    if (raster) return raster
     const v = svg(bytes)
     if (typeof v === 'string') return { problem: v }
     if (v && ok(v.width, v.height)) return { type: 'image/svg+xml', ext: 'svg', ...v }

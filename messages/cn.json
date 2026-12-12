@@ -63,6 +63,7 @@
         "skip": "跳至正文",
         "menu_open": "打开菜单",
         "menu_close": "关闭菜单",
+        "popup_close": "关闭",
         "nav": {
             "expertise": "服务",
             "insights": "专业文章",

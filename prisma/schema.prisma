@@ -348,9 +348,36 @@ model WebMembership {
   @@map("web_membership")
 }
 
+/// A picture the website shows once to each visitor, on the first page they open, while it is turned on and today in
+/// Bangkok is within its dates: the firm's tributes on royal occasions, or a notice such as an office closure.
+/// Set in the back office (Popups) by an admin or someone chosen to publish insights.
+model WebPopup {
+  /// from the English heading: king-s-birthday-2026
+  id          String   @id
+  /// { en, th, cn }: the heading under the picture; Thai or Chinese left empty shows the English
+  title       Json
+  /// the words on the picture, read out to visitors who cannot see it
+  imageText   String   @default("")
+  /// first and last day, YYYY-MM-DD in Bangkok, both included; none: from when it is turned on, or until it is turned off
+  startsOn    String?
+  endsOn      String?
+  active      Boolean  @default(false)
+  /// a PNG, JPEG or WebP, read from its bytes; the hash goes in its address (/popup/<id>-<hash>.jpg)
+  image       Bytes
+  imageType   String
+  imageWidth  Int
+  imageHeight Int
+  imageHash   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  updatedBy   String?
+
+  @@map("web_popup")
+}
+
 model ContentChange {
   id        String   @id @default(uuid())
-  /// person | insight | settings | membership
+  /// person | insight | settings | membership | popup
   kind      String
   slug      String
   userName  String

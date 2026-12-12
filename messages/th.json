@@ -63,6 +63,7 @@
         "skip": "ข้ามไปยังเนื้อหา",
         "menu_open": "เปิดเมนู",
         "menu_close": "ปิดเมนู",
+        "popup_close": "ปิด",
         "nav": {
             "expertise": "บริการ",
             "insights": "บทความ",
