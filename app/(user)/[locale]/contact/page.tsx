@@ -4,6 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import Breadcrumb from "@/components/global/Breadcrumb";
+import ChatLink from "@/components/global/ChatLink";
+import ChatMark from "@/components/global/ChatMark";
 import SectionLink from "@/components/global/SectionLink";
 import AddressText from "@/components/contact/AddressText";
 import CallWindow from "@/components/contact/CallWindow";
@@ -82,9 +84,13 @@ export default async function ContactPage({ params, searchParams }: Props) {
                             <CopyButton text={CONTACT.email} label={t('card.copy_email')} target="contact-email" />
                         </p>
                         {MESSAGING.length > 0 && (
-                            <p className="mt-1 flex flex-wrap items-center gap-x-3">
+                            <p className="mt-1 flex flex-wrap items-center gap-x-5">
                                 <span className="text-ink-soft">{t('social.message')}</span>
-                                {MESSAGING.map(x => <a key={x.key} href={x.href} target="_blank" rel="noopener" className={`${latin} inline-flex min-h-11 items-center gap-1.5 font-medium ${quiet}`}>{x.label}<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden /></a>)}
+                                {MESSAGING.map(x => (
+                                    <ChatLink key={x.key} chat={x} where="card" className={`${latin} inline-flex min-h-11 items-center gap-2 font-medium ${quiet}`}>
+                                        <ChatMark app={x.key} size={22} />{x.label}{x.href && <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden />}
+                                    </ChatLink>
+                                ))}
                             </p>
                         )}
                         {/* each department's own mailbox (data/mailboxes.ts) */}

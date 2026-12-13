@@ -10,7 +10,7 @@ import { Link } from '@/i18n/navigation'
 import s from './people.module.css'
 import { searchKey } from './search'
 
-export type PersonView = { slug: string; name: string; nameLang?: 'th' | 'en' | 'zh-Hans'; title?: string; rank?: string; href: string; keys: string[]; languageKeys: string[]; languages: string[]; founder?: boolean; /** also listed in their own department, which keeps the anchor */ elsewhere?: true }
+export type PersonView = { slug: string; name: string; nameLang?: 'th' | 'en' | 'zh-Hans'; title?: string; rank?: string; href: string; keys: string[]; languageKeys: string[]; languages: string[]; founder?: boolean; /** a portrait of the person, beside the name */ portrait?: string; /** also listed in their own department, which keeps the anchor */ elsewhere?: true }
 
 /** Language buttons show once this many people have their working languages recorded. */
 const LANGUAGES_SHOWN_FROM = 3
@@ -370,10 +370,18 @@ function Chapter({ group: g, hidden, query, arrived, on }: SectionProps) {
 function Row({ person: p, on, arrived, query, className }: { person: PersonView; on: boolean; arrived: string; query: string; className?: string }) {
     const t = useTranslations('Site.people')
     const comma = useLocale() === 'cn' ? '，' : ', '
+    // only the row being opened names its portrait: it becomes the one on the person's page
+    const [opening, setOpening] = useState(false)
+    const arm = () => setOpening(true)
     return (
         <li id={p.elsewhere ? undefined : p.slug} data-off={!on || undefined} data-arrived={arrived === p.slug || undefined} className={`${s.row} ${className ?? ''}`}>
             <div className={s.fold}>
-                <Link href={p.href} className={s.link}>
+                <Link href={p.href} className={s.link} onPointerDown={arm} onKeyDown={arm}>
+                    {p.portrait && (
+                        <ViewTransition name={opening && !p.elsewhere ? `person-${p.slug}` : undefined} share="photo" default="none">
+                            <span className={s.thumb}><Image src={p.portrait} alt="" fill quality={70} sizes="96px" /></span>
+                        </ViewTransition>
+                    )}
                     <span lang={p.nameLang} className={s.name}>
                         <span className={s.clip}><span className={s.up} data-up><Marked name={p.name} q={query} /></span></span>
                     </span>

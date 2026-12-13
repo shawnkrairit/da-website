@@ -14,6 +14,10 @@
 .hero { position: relative; isolation: isolate; overflow: clip; background: var(--color-tint); display: grid; grid-template-columns: minmax(0, 1fr); }
 .photo { position: relative; overflow: clip; aspect-ratio: 16 / 9; background: #24362d; }
 .photo img { object-fit: cover; }
+/* a portrait: the white ground multiplied onto stone, as the founder's is; head and shoulders at every width */
+.portrait { background: var(--color-stone); aspect-ratio: 1 / 1; }
+.portrait img { mix-blend-mode: multiply; object-position: 50% 20%; }
+@media (min-width: 560px) and (max-width: 1023px) { .portrait { aspect-ratio: 4 / 3; } .portrait img { object-position: 50% 26%; } }
 .words { container-type: inline-size; padding: 12px var(--gut) 36px; display: flex; flex-direction: column; }
 .crumbs { margin-bottom: 18px; }
 /* the name follows in the heading */
@@ -55,6 +59,7 @@
 @media (min-width: 1024px) {
   .hero { grid-template-columns: [full-start] minmax(var(--gut), 1fr) [content-start] minmax(0, calc(var(--content) * 0.58)) [mid] minmax(0, calc(var(--content) * 0.42)) minmax(var(--gut), 1fr) [full-end]; min-height: min(calc(100svh - var(--nav-h)), 940px); }
   .photo { grid-column: mid / full-end; grid-row: 1; aspect-ratio: auto; }
+  .portrait img { object-position: 50% 100%; }
   .words { grid-column: content-start / mid; grid-row: 1; padding: 16px clamp(40px, 5vw, 88px) clamp(28px, 3vw, 48px) 0; }
   .middle { margin-block: auto; padding-block: 24px; }
   .name { font-size: clamp(2.5rem, calc(100cqi / var(--n) / 0.568), var(--text-hero)); }
@@ -136,7 +141,7 @@
   .photo { animation: openDown 600ms var(--ease) both; }
   @media (min-width: 1024px) { .photo { animation-name: open; } }
   @supports (animation-timeline: scroll()) {
-    .photo img { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .photo:not(.portrait) img { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
   }
   @supports (animation-timeline: view()) {
     .facts > div::before { animation: draw linear both; animation-timeline: view(); animation-range: entry 10% cover 34%; }

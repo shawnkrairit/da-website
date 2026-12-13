@@ -9,11 +9,11 @@ const PROFILE_ROWS = [
     'worawut-krairit', 'shawn-krairit',
     'benjawan-rasdusade', 'maneenuch-chansiricharoengul', 'nipa-pakdeechanuan', 'orapin-piriyapanyaporn', 'rachod-chankaew', 'saranarat-wisesla',
     'chanon-koaykul', 'kamol-kongpientam', 'kittitad-rattanakuha', 'montri-pumingsri', 'nattapas-kempusit', 'titinun-pholnangen', 'wanchai-kijchanpaiboon',
-    'hataichanok-porramasetanatikul', 'jirarat-jundee', 'khunlarpus-srisombulananont', 'orawan-samuseneeto',
+    'jirarat-jundee', 'khunlarpus-srisombulananont', 'orawan-samuseneeto',
     'narut-siriphattrasophon', 'suwanan-chongcharoen',
 ];
-/** Profiles of the previous website that have no row on the People page. */
-const PROFILE_NO_ROW = ['phongpat-laogotee', 'arpamon-sueaim', 'kasamarat-sapsomboon'];
+/** Profiles of the previous website that have no row on the People page (Hataichanok: off the website for now, 13 December 2026). */
+const PROFILE_NO_ROW = ['phongpat-laogotee', 'arpamon-sueaim', 'kasamarat-sapsomboon', 'hataichanok-porramasetanatikul'];
 const LOCALE = ':locale(en|th|cn)';
 
 const nextConfig: NextConfig = {

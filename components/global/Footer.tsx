@@ -4,6 +4,8 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import AddressText from "@/components/contact/AddressText";
 import SaveContact from "@/components/contact/SaveContact";
+import ChatLink from "@/components/global/ChatLink";
+import ChatMark from "@/components/global/ChatMark";
 import LibraryLink from "@/components/library/LibraryLink";
 import { GROUPS, SERVICES, asLocale } from "@/data/services";
 import { CONTACT, telHref, MESSAGING, SOCIAL } from "@/data/contact";
@@ -39,11 +41,18 @@ async function Footer() {
                             <a data-reach href={telHref} className={`${linkCls} whitespace-nowrap tabular-nums`}>{CONTACT.phoneDisplay[locale]}</a>
                             <Link href="/urgent" className={linkCls}>{t('urgent.title')}</Link>
                             <a data-reach href={`mailto:${CONTACT.email}`} className={`${linkCls} whitespace-nowrap`}>{CONTACT.email}</a>
-                            {[MESSAGING, SOCIAL].filter(g => g.length > 0).map(g => (
-                                <span key={g[0].label} data-reach className="contents md:flex md:flex-wrap md:gap-x-5">
-                                    {g.map(x => <a key={x.label} href={x.href} target="_blank" rel="noopener" className={`${linkCls} gap-1.5`}>{x.label}<ArrowUpRight size={15} strokeWidth={1.75} aria-hidden /></a>)}
+                            {MESSAGING.length > 0 && (
+                                <span data-reach className="contents md:flex md:flex-wrap md:gap-x-5">
+                                    {MESSAGING.map(x => (
+                                        <ChatLink key={x.key} chat={x} where="footer" className={`${linkCls} gap-1.5`}>
+                                            <ChatMark app={x.key} size={17} tone="current" />{x.label}{x.href && <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden />}
+                                        </ChatLink>
+                                    ))}
                                 </span>
-                            ))}
+                            )}
+                            <span data-reach className="contents md:flex md:flex-wrap md:gap-x-5">
+                                {SOCIAL.map(x => <a key={x.label} href={x.href} target="_blank" rel="noopener" className={`${linkCls} gap-1.5`}>{x.label}<ArrowUpRight size={15} strokeWidth={1.75} aria-hidden /></a>)}
+                            </span>
                             <span data-reach-card className="flex"><SaveContact withIcon={false} className={linkCls} /></span>
                         </div>
                     </div>

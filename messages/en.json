@@ -19,7 +19,7 @@
         "messagePlaceholder": "Brief description of your matter",
         "submit": "Send enquiry",
         "submitting": "Sending…",
-        "success": "Your enquiry has been sent.",
+        "success": "Your enquiry has been sent. We reply within 24 hours on working days.",
         "error": "Something went wrong. Please try again or email us directly.",
         "err_name": "Please enter your name.",
         "err_email": "Please enter a valid email address.",
@@ -88,7 +88,7 @@
             "s1_t": "You get in touch",
             "s1_d": "Use the enquiry form, call or email. A short description and any deadlines are enough to start.",
             "s2_t": "We review it",
-            "s2_d": "We read your enquiry and check whether we can act. If we can, we reply with the next steps and what we need from you.",
+            "s2_d": "We read your enquiry and reply within 24 hours on working days. If we can act, we send the next steps and what we need from you.",
             "s3_t": "We agree scope and fees",
             "s3_d": "Before work begins, we agree in writing the scope and the basis of our fees.",
             "s4_t": "We handle the matter",
@@ -120,7 +120,7 @@
         },
         "contact": {
             "title": "Send an enquiry",
-            "lead": "If we can act for you, we reply with the next steps.",
+            "lead": "We reply within 24 hours on working days. If we can act for you, we send the next steps.",
             "call": "Call",
             "email": "Email",
             "visit": "Visit",
@@ -163,7 +163,8 @@
             "email": "Email",
             "enquire": "Enquire",
             "apply": "Apply",
-            "label": "Quick contact"
+            "label": "Quick contact",
+            "chat": "Chat"
         },
         "footer": {
             "services": "Services",
@@ -280,7 +281,7 @@
             "band": "<l>Founded </l><l>in Bangkok </l><l>in 1986 by </l><l>Prof. Dej-Udom </l><l>Krairit</l>",
             "insights_title": "Insights",
             "contact_title": "Contact the firm",
-            "contact_lead": "Tell us what you need. If we can act, we reply with the next steps.",
+            "contact_lead": "Tell us what you need. We reply within 24 hours on working days, with the next steps if we can act.",
             "quick": "Or go straight to:",
             "hero_alt": "Bangkok skyline by day",
             "cta_about": "About the firm",
@@ -528,6 +529,7 @@
             "link": "Library"
         },
         "article": {
+            "updated": "Updated <date></date>",
             "takeaways": "Key takeaways",
             "minutes": "{n} min read",
             "joiner": ", ",
@@ -586,7 +588,13 @@
             "tm_source": "Source: Department of Intellectual Property, its citizen's guide of {asOf}, the ministerial regulation on applications and form ก.01. Checked on {checked}."
         },
         "social": {
-            "message": "Message us"
+            "message": "Message us",
+            "pending": "Account to be added",
+            "wechat_id": "WeChat ID",
+            "wechat_how": "Search for the ID in WeChat, or scan the code.",
+            "wechat_how_id": "Search for the ID in WeChat.",
+            "copy_id": "Copy the WeChat ID",
+            "close": "Close"
         },
         "urgent": {
             "title": "Urgent matter?",

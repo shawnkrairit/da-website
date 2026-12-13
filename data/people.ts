@@ -27,8 +27,8 @@ export const RANK_PLURALS: Record<Rank, L> = {
 export const rankLabel = (r: Rank, n: number, locale: LocaleKey) => (n > 1 ? RANK_PLURALS : RANK_TITLES)[r][locale]
 export const RANKS: Rank[] = ['partner', 'senior', 'associate']
 
-/** `title` for the executive office, `rank` in a department; `head` the department the person heads, which may be another than their own */
-export type Person = { slug: string; group: PeopleGroup; rank?: Rank; name: string; nameTh?: string; nameCn?: string; title?: L; href?: string; head?: PeopleGroup }
+/** `title` for the executive office, `rank` in a department; `head` what the person heads (HEADS), which may be in another department than their own */
+export type Person = { slug: string; group: PeopleGroup; rank?: Rank; name: string; nameTh?: string; nameCn?: string; title?: L; href?: string; head?: HeadKey }
 
 export const PEOPLE: Person[] = [
     { slug: 'dej-udom-krairit', group: 'executive', name: 'Prof. Dej-Udom Krairit', nameTh: 'ศาสตราจารย์พิเศษเดชอุดม ไกรฤทธิ์', nameCn: 'Dej-Udom Krairit 教授', title: { en: 'Founder and CEO', th: 'ผู้ก่อตั้งและประธานเจ้าหน้าที่บริหาร', cn: '创始人兼首席执行官' }, href: '/about/founder' },
@@ -49,10 +49,10 @@ export const PEOPLE: Person[] = [
     { slug: 'narut-siriphattrasophon', group: 'immigration', rank: 'senior', name: 'Narut Siriphattrasophon' },
     { slug: 'suwanan-chongcharoen', group: 'immigration', rank: 'senior', name: 'Suwanan Chongcharoen' },
     { slug: 'jirarat-jundee', group: 'ip', rank: 'senior', name: 'Jirarat Jundee' },
-    { slug: 'khunlarpus-srisombulananont', group: 'ip', rank: 'senior', name: 'Khunlarpus Srisombulananont', head: 'ip' },
-    { slug: 'saranarat-wisesla', group: 'ip', rank: 'senior', name: 'Saranarat Wisesla', head: 'ip' },
-    { slug: 'hataichanok-porramasetanatikul', group: 'ip', rank: 'associate', name: 'Hataichanok Porramasetanatikul' },
-    { slug: 'orawan-samuseneeto', group: 'ip', rank: 'associate', name: 'Orawan Samuseneeto', head: 'ip' },
+    { slug: 'khunlarpus-srisombulananont', group: 'ip', rank: 'senior', name: 'Khunlarpus Srisombulananont', head: 'trademarks' },
+    { slug: 'saranarat-wisesla', group: 'ip', rank: 'senior', name: 'Saranarat Wisesla', head: 'patents' },
+    // Hataichanok Porramasetanatikul (IP, Associate): off the website for now (Shawn Krairit, 13 December 2026); her profile stays in profiles.json
+    { slug: 'orawan-samuseneeto', group: 'ip', rank: 'associate', name: 'Orawan Samuseneeto', head: 'overseas' },
 ]
 
 /** The firm's five main departments, as the firm names them (30 November 2026). */
@@ -73,12 +73,21 @@ export const GROUP_SERVICE: Partial<Record<PeopleGroup, string>> = {
 export const GROUP_ORDER: PeopleGroup[] = ['executive', 'corporate', 'litigation', 'immigration', 'ip']
 
 /**
- * Heads of department, as the firm names them. IP: Khunlarpus Srisombulananont, Saranarat Wisesla and Orawan Samuseneeto
- * (Shawn Krairit, 2 December 2026). Saranarat moved from Corporate to IP the same day.
+ * What a person can head: a whole department, or a section of one. Either way they are listed with their department's
+ * heads. IP has three section heads (Shawn Krairit, 13 December 2026): trademarks, Khunlarpus Srisombulananont;
+ * patents, Saranarat Wisesla (who moved from Corporate to IP on 2 December 2026); overseas, Orawan Samuseneeto.
  */
-export const HEAD_TITLES: Partial<Record<PeopleGroup, L>> = {
-    ip: { en: 'Head of Intellectual Property', th: 'หัวหน้าฝ่ายทรัพย์สินทางปัญญา', cn: '知识产权部负责人' },
-}
+export const HEADS = {
+    ip:         { group: 'ip', title: { en: 'Head of Intellectual Property', th: 'หัวหน้าฝ่ายทรัพย์สินทางปัญญา', cn: '知识产权部负责人' } },
+    trademarks: { group: 'ip', title: { en: 'Head of Trademarks', th: 'หัวหน้าฝ่ายเครื่องหมายการค้า', cn: '商标部负责人' } },
+    patents:    { group: 'ip', title: { en: 'Head of Patents', th: 'หัวหน้าฝ่ายสิทธิบัตร', cn: '专利部负责人' } },
+    overseas:   { group: 'ip', title: { en: 'Head of Overseas', th: 'หัวหน้าฝ่ายต่างประเทศ', cn: '海外事务负责人' } },
+} satisfies Record<string, { group: PeopleGroup; title: L }>
+export type HeadKey = keyof typeof HEADS
+export const HEAD_KEYS = Object.keys(HEADS) as HeadKey[]
+export const HEAD_TITLES = Object.fromEntries(HEAD_KEYS.map(k => [k, HEADS[k].title])) as Record<HeadKey, L>
+/** The department a person heads, or heads a section of. */
+export const headGroup = (p: Person): PeopleGroup | undefined => (p.head ? HEADS[p.head]?.group : undefined)
 const HEAD_LABELS: Record<LocaleKey, [string, string]> = {
     en: ['Head of department', 'Heads of department'], th: ['หัวหน้าฝ่าย', 'หัวหน้าฝ่าย'], cn: ['部门负责人', '部门负责人'],
 }
@@ -87,18 +96,18 @@ const HEAD_LABELS: Record<LocaleKey, [string, string]> = {
 export type Tier = 'head' | Rank
 export const TIERS: Tier[] = ['head', ...RANKS]
 /** Where a person sits in a department's list: with its heads if they head it, otherwise by rank. */
-export const tierOf = (p: Person, g: PeopleGroup): Tier | undefined => (p.head === g ? 'head' : p.rank)
+export const tierOf = (p: Person, g: PeopleGroup): Tier | undefined => (headGroup(p) === g ? 'head' : p.rank)
 export const tierLabel = (tier: Tier, n: number, locale: LocaleKey) => tier === 'head' ? HEAD_LABELS[locale][n > 1 ? 1 : 0] : rankLabel(tier, n, locale)
 
 /** A department's people: its heads first (by rank, then name), then everyone else in the firm's order. */
 export const peopleIn = (g: PeopleGroup, list: Person[] = PEOPLE) => {
-    const heads = list.filter(p => p.head === g).sort((a, b) => RANKS.indexOf(a.rank!) - RANKS.indexOf(b.rank!) || a.name.localeCompare(b.name))
-    return [...heads, ...list.filter(p => p.group === g && p.head !== g)]
+    const heads = list.filter(p => headGroup(p) === g).sort((a, b) => RANKS.indexOf(a.rank!) - RANKS.indexOf(b.rank!) || a.name.localeCompare(b.name))
+    return [...heads, ...list.filter(p => p.group === g && headGroup(p) !== g)]
 }
 /** A person's title: the office held in the executive office, the rank in a department, and the department they head. */
 export const shownTitle = (p: Person, locale: LocaleKey) => {
     const base = p.title?.[locale] ?? (p.rank && RANK_TITLES[p.rank][locale])
-    const head = p.head && HEAD_TITLES[p.head]?.[locale]
+    const head = p.head && HEADS[p.head]?.title[locale]
     if (!head) return base
     if (!base) return head
     return locale === 'cn' ? `${base} 兼${head}` : locale === 'th' ? `${base} และ${head}` : `${base} and ${head}`

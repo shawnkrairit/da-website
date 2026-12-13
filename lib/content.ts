@@ -1,6 +1,7 @@
 import { draftMode } from 'next/headers'
 import { cache } from 'react'
 import { ARTICLES, type Article } from '@/data/articles'
+import { bangkokDay } from './popup-days'
 import { GROUP_ORDER, PEOPLE, RANKS, type Person } from '@/data/people'
 import { PROFILES, type Profile } from '@/data/profiles'
 import type { LocaleKey } from '@/data/practices'
@@ -54,8 +55,13 @@ async function fromDatabase(drafts: boolean): Promise<Content> {
     // by department and rank first, so a person who moves lands in the right place; the stored order within those
     const at = (p: Person) => [GROUP_ORDER.indexOf(p.group), p.rank ? RANKS.indexOf(p.rank) : -1]
     people.sort((a, b) => { const [ag, ar] = at(a), [bg, br] = at(b); return ag - bg || ar - br })
+    // a later publish is the article's "updated" day (Bangkok), shown beside its date and given to search engines
     const articles = posts
-        .map(r => ((drafts && r.draft) || r.published) as Article | null)
+        .map(r => {
+            const a = ((drafts && r.draft) || r.published) as Article | null
+            const last = r.publishedAt && bangkokDay(r.publishedAt)
+            return a && (last && last > a.date ? { ...a, updated: last } : a)
+        })
         .filter((a): a is Article => !!a)
         .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
     return { people, profiles, articles }

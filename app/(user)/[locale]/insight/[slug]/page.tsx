@@ -12,7 +12,7 @@ import Breadcrumb from '@/components/global/Breadcrumb'
 import ArticleTitle from '@/components/insights/ArticleTitle'
 import { RevealItem, Stagger } from '@/components/motion/Reveal'
 import { keepNames } from '@/components/service/keep'
-import { articleBySlug, articleDate, articlePath, articlePhoto, closingPhoto, minutesToRead, photoName, wordsLang, type Block } from '@/data/articles'
+import { articleBySlug, articleDate, articleUpdated, articlePath, articlePhoto, closingPhoto, minutesToRead, photoName, wordsLang, type Block } from '@/data/articles'
 import { personName, shownTitle } from '@/data/people'
 import { getContent } from '@/lib/content'
 import { SERVICES, asLocale } from '@/data/services'
@@ -44,6 +44,7 @@ export default async function ArticlePage({ params }: Props) {
     const authors = a.authors.map(id => content.people.find(p => p.slug === id)).filter(p => p !== undefined)
     const url = pageUrl(raw, articlePath(a))
     const date = articleDate(a, locale)
+    const updated = articleUpdated(a, locale)
     // a title in two parts is set in two sizes
     const colon = a.title.indexOf(': ')
     const [main, sub] = colon > 0 ? [a.title.slice(0, colon + 1), a.title.slice(colon + 2)] : [a.title, '']
@@ -60,6 +61,9 @@ export default async function ArticlePage({ params }: Props) {
         '@type': 'Article',
         headline: a.title,
         datePublished: a.date,
+        dateModified: a.updated ?? a.date,
+        description: a.standfirst,
+        ...(service && { about: { '@type': 'Service', name: service.title.en, url: pageUrl(raw, `/expertise/${service.slug}`) } }),
         inLanguage: 'en',
         image: `${SITE_URL}${articlePhoto(a)}`,
         mainEntityOfPage: url,
@@ -121,6 +125,7 @@ export default async function ArticlePage({ params }: Props) {
                     <h1 lang={lang} className={s.title}><ArticleTitle text={main} />{sub && <> <span className={s.sub}><ArticleTitle text={sub} /></span></>}</h1>
                     <p className={s.meta}>
                         <time dateTime={a.date} className="tabular-nums">{date}</time>
+                        {updated && <span>{t.rich('article.updated', { date: () => <time dateTime={a.updated} className="tabular-nums">{updated}</time> })}</span>}
                         <span>{t('article.minutes', { n: minutesToRead(a) })}</span>
                         {service && <Link href={`/expertise/${service.slug}`}>{service.title[locale]}</Link>}
                     </p>

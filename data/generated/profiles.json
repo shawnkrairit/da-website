@@ -7,11 +7,6 @@
         "en": "Worawut Krairit advises Thai and international companies on corporate law, customs, taxation, property and intellectual property, and on Board of Investment (BOI) promotion.",
         "th": "ให้คำปรึกษาแก่บริษัทไทยและบริษัทต่างประเทศในด้านกฎหมายบริษัท ศุลกากร ภาษีอากร อสังหาริมทรัพย์ และทรัพย์สินทางปัญญา ตลอดจนการขอรับการส่งเสริมการลงทุนจากคณะกรรมการส่งเสริมการลงทุน (BOI)",
         "cn": "为泰国及国际企业提供公司法、海关、税务、房地产及知识产权方面的法律咨询，并就申请泰国投资促进委员会（BOI）投资促进提供咨询。"
-      },
-      {
-        "en": "Worawut Krairit joined the firm in 1988. Before taking on an executive role at the firm, Worawut Krairit worked as a corporate tax and business consultant at SGV, the local representative of Arthur Andersen.",
-        "th": "ร่วมงานกับสำนักงานใน พ.ศ. 2531 ก่อนรับหน้าที่บริหารที่สำนักงาน เคยเป็นที่ปรึกษาด้านภาษีอากรนิติบุคคลและธุรกิจที่ SGV ซึ่งเป็นตัวแทนในประเทศไทยของ Arthur Andersen",
-        "cn": "1988年加入本所。在本所承担管理职责之前，曾在 Arthur Andersen 的泰国代表机构 SGV 担任企业税务及商业顾问。"
       }
     ],
     "education": [
@@ -43,21 +38,31 @@
     "linkedin": "https://www.linkedin.com/in/shawn-krairit",
     "bio": [
       {
-        "en": "Shawn Krairit runs the firm's day-to-day operations on behalf of the CEO and oversees the Immigration Department. Shawn Krairit is the first point of contact for foreign investors and multinational clients entering Thailand, before a matter is taken forward with the firm's partners.",
-        "th": "รับผิดชอบการบริหารงานประจำวันของสำนักงานในนามของประธานเจ้าหน้าที่บริหาร และกำกับดูแลฝ่ายคนเข้าเมืองของสำนักงาน รวมทั้งเป็นผู้ติดต่อในลำดับแรกสำหรับนักลงทุนต่างชาติและลูกความข้ามชาติที่ประสงค์จะเข้ามาดำเนินธุรกิจในประเทศไทย ก่อนที่จะดำเนินเรื่องต่อไปร่วมกับหุ้นส่วนของสำนักงาน",
-        "cn": "代表首席执行官负责本所的日常运营管理，并主管本所移民事务部门；同时作为外国投资者及跨国客户进入泰国市场的首要联系人，在初步对接后，再由本所合伙人共同推进相关事务。"
+        "en": "Shawn Krairit works with foreign investors and multinational companies on cross-border matters and on setting up business in Thailand.",
+        "th": "ดูแลงานด้านกฎหมายข้ามพรมแดนและการจัดตั้งธุรกิจในประเทศไทยให้แก่นักลงทุนต่างชาติและบริษัทข้ามชาติ",
+        "cn": "为外国投资者及跨国企业处理跨境法律事务及在泰国设立企业的相关事宜。"
       },
       {
-        "en": "Other responsibilities include AI-assisted workflows in the intellectual property, corporate and commercial, immigration and employment, and litigation practices, regulatory monitoring and the firm's publication programme.",
-        "th": "งานอื่นในความรับผิดชอบ ได้แก่ การนำระบบงานที่ใช้ AI ช่วยมาปรับใช้ในงานด้านทรัพย์สินทางปัญญา กฎหมายบริษัทและการค้า คนเข้าเมืองและแรงงาน และคดีความ การติดตามกฎหมายและกฎระเบียบ และโครงการเผยแพร่บทความของสำนักงาน",
-        "cn": "其他职责包括在知识产权、公司与商事、移民与劳动以及诉讼业务中推行 AI 辅助工作流程，以及法规监测和本所的专业文章发布项目。"
+        "en": "The work includes drafting and reviewing agreements, and legal due diligence.",
+        "th": "งานครอบคลุมการร่างและตรวจสอบสัญญา และการตรวจสอบสถานะทางกฎหมาย (legal due diligence)",
+        "cn": "工作内容包括起草及审阅协议，以及法律尽职调查。"
       }
     ],
     "education": [
       {
-        "en": "Certificates in International Business Law and in Financial Management, Cornell University",
-        "th": "ประกาศนียบัตรด้านกฎหมายธุรกิจระหว่างประเทศและด้านการจัดการทางการเงิน มหาวิทยาลัยคอร์เนล",
-        "cn": "康奈尔大学国际商法证书及财务管理证书"
+        "en": "International Business Law, Cornell University",
+        "th": "กฎหมายธุรกิจระหว่างประเทศ มหาวิทยาลัยคอร์เนล",
+        "cn": "康奈尔大学国际商法"
+      },
+      {
+        "en": "Financial Management, Cornell University",
+        "th": "การจัดการทางการเงิน มหาวิทยาลัยคอร์เนล",
+        "cn": "康奈尔大学财务管理"
+      },
+      {
+        "en": "Legal Essentials, Cornell University",
+        "th": "หลักกฎหมายพื้นฐาน (Legal Essentials) มหาวิทยาลัยคอร์เนล",
+        "cn": "康奈尔大学法律基础（Legal Essentials）"
       },
       {
         "en": "MSc in Cardiovascular Science, University College London",
@@ -81,14 +86,10 @@
         "en": "English",
         "th": "อังกฤษ",
         "cn": "英语"
-      },
-      {
-        "en": "Mandarin",
-        "th": "จีนกลาง",
-        "cn": "中文（普通话）"
       }
     ],
     "areas": [
+      "corporate",
       "immigration"
     ]
   },
@@ -166,9 +167,9 @@
     "shared": false,
     "bio": [
       {
-        "en": "Maneenuch Chansiricharoengul joined the firm in 2022 and works on corporate advice and dispute resolution: drafting agreements, business registrations, arbitration and mediation.",
-        "th": "ร่วมงานกับสำนักงานใน พ.ศ. 2565 รับผิดชอบงานที่ปรึกษาด้านบริษัทและการระงับข้อพิพาท ได้แก่ การร่างสัญญา การจดทะเบียนธุรกิจ การอนุญาโตตุลาการ และการไกล่เกลี่ย",
-        "cn": "2022年加入本所，负责公司法律咨询及争议解决事务，包括合同起草、商业登记、仲裁及调解。"
+        "en": "Maneenuch Chansiricharoengul works on corporate advice and dispute resolution: drafting agreements, business registrations, arbitration and mediation.",
+        "th": "รับผิดชอบงานที่ปรึกษาด้านบริษัทและการระงับข้อพิพาท ได้แก่ การร่างสัญญา การจดทะเบียนธุรกิจ การอนุญาโตตุลาการ และการไกล่เกลี่ย",
+        "cn": "负责公司法律咨询及争议解决事务，包括合同起草、商业登记、仲裁及调解。"
       },
       {
         "en": "Maneenuch Chansiricharoengul also assists Prof. Dej-Udom Krairit with arbitration casework.",
@@ -277,13 +278,7 @@
         "cn": "泰国艺术大学（Silpakorn University）文学学士（荣誉）"
       }
     ],
-    "admissions": [
-      {
-        "en": "Licensed lawyer",
-        "th": "ได้รับใบอนุญาตให้เป็นทนายความ",
-        "cn": "律师执照"
-      }
-    ],
+    "admissions": [],
     "languages": [],
     "areas": [
       "corporate",
@@ -297,14 +292,14 @@
     "shared": true,
     "bio": [
       {
-        "en": "Chanon Koaykul works on commercial and labour disputes and supports litigation from early case assessment through pleadings and evidence planning. The work includes employment matters before the labour authorities and the Labour Court.",
-        "th": "รับผิดชอบงานข้อพิพาททางพาณิชย์และข้อพิพาทแรงงาน โดยสนับสนุนงานคดีตั้งแต่การประเมินคดีเบื้องต้น การจัดทำคำคู่ความ ไปจนถึงการวางแผนพยานหลักฐาน รวมทั้งคดีแรงงานในชั้นหน่วยงานแรงงานและศาลแรงงาน",
-        "cn": "负责商业争议及劳动争议，协助办理诉讼，涵盖早期案件评估、诉状起草及证据规划，包括劳动主管机关及劳动法院处理的劳动事项。"
+        "en": "Chanon Koaykul works on commercial and labour disputes and supports litigation from early case assessment through pleadings and evidence planning.",
+        "th": "รับผิดชอบงานข้อพิพาททางพาณิชย์และข้อพิพาทแรงงาน โดยสนับสนุนงานคดีตั้งแต่การประเมินคดีเบื้องต้น การจัดทำคำคู่ความ ไปจนถึงการวางแผนพยานหลักฐาน",
+        "cn": "负责商业争议及劳动争议，协助办理诉讼，涵盖早期案件评估、诉状起草及证据规划。"
       },
       {
-        "en": "Chanon Koaykul's professional background is in banking, retail channel development and process improvement.",
-        "th": "มีพื้นฐานการทำงานด้านการธนาคาร การพัฒนาช่องทางค้าปลีก และการปรับปรุงกระบวนการทำงาน",
-        "cn": "专业背景涉及银行业、零售渠道开发及流程改进。"
+        "en": "The work includes employment matters before the labour authorities and the Labour Court.",
+        "th": "งานครอบคลุมคดีแรงงานในชั้นหน่วยงานแรงงานและศาลแรงงาน",
+        "cn": "工作还包括劳动主管机关及劳动法院处理的劳动事项。"
       }
     ],
     "education": [
@@ -382,9 +377,9 @@
         "cn": "负责劳动与雇佣法、劳动争议及白领犯罪辩护，就劳动合同及内部政策为企业提供法律咨询，并代表用人单位参加谈判及劳动主管机关的听证。"
       },
       {
-        "en": "Litigation work also covers commercial, intellectual property and criminal cases. Earlier experience is in human resources and legal management.",
-        "th": "งานคดียังครอบคลุมคดีพาณิชย์ คดีทรัพย์สินทางปัญญา และคดีอาญา ก่อนหน้านี้มีประสบการณ์ในการบริหารงานทรัพยากรบุคคลและงานกฎหมาย",
-        "cn": "诉讼业务还涵盖商事、知识产权及刑事案件。此前的工作经历涉及人力资源及法务管理。"
+        "en": "Litigation work also covers commercial, intellectual property and criminal cases.",
+        "th": "งานคดียังครอบคลุมคดีพาณิชย์ คดีทรัพย์สินทางปัญญา และคดีอาญา",
+        "cn": "诉讼业务还涵盖商事、知识产权及刑事案件。"
       }
     ],
     "education": [],
@@ -434,14 +429,14 @@
     "shared": true,
     "bio": [
       {
-        "en": "Nattapas Kempusit works on litigation, with experience in administrative, civil and labour law. The work includes case preparation, legal research, pleadings and witness statements.",
-        "th": "รับผิดชอบงานคดีความ โดยมีประสบการณ์ด้านกฎหมายปกครอง กฎหมายแพ่ง และกฎหมายแรงงาน งานครอบคลุมการเตรียมคดี การค้นคว้าข้อกฎหมาย และการร่างคำคู่ความและบันทึกถ้อยคำพยาน",
-        "cn": "负责诉讼业务，具有行政法、民法及劳动法方面的经验。工作内容包括案件准备、法律研究、诉状及证人陈述的起草。"
+        "en": "Nattapas Kempusit works on litigation, with experience in administrative, civil and labour law.",
+        "th": "รับผิดชอบงานคดีความ โดยมีประสบการณ์ด้านกฎหมายปกครอง กฎหมายแพ่ง และกฎหมายแรงงาน",
+        "cn": "负责诉讼业务，具有行政法、民法及劳动法方面的经验。"
       },
       {
-        "en": "Before joining the firm, Nattapas Kempusit was a legal officer at the Office of the Teacher Civil Service and Educational Personnel Commission, handling disciplinary matters, reviewing administrative orders and advising on procurement.",
-        "th": "ก่อนร่วมงานกับสำนักงาน เคยดำรงตำแหน่งนิติกร สำนักงานคณะกรรมการข้าราชการครูและบุคลากรทางการศึกษา รับผิดชอบงานวินัย การตรวจสอบคำสั่งทางปกครอง และการให้คำแนะนำด้านการจัดซื้อจัดจ้าง",
-        "cn": "加入本所前，曾任泰国教师公务员及教育人员委员会办公室法务官，负责处理纪律事务、审查行政命令，并就采购事宜提供咨询。"
+        "en": "The work includes case preparation, legal research, pleadings and witness statements.",
+        "th": "งานครอบคลุมการเตรียมคดี การค้นคว้าข้อกฎหมาย และการร่างคำคู่ความและบันทึกถ้อยคำพยาน",
+        "cn": "工作内容包括案件准备、法律研究、诉状及证人陈述的起草。"
       }
     ],
     "education": [],
@@ -576,14 +571,9 @@
     "shared": true,
     "bio": [
       {
-        "en": "Jirarat Jundee works on trademark registration, management and enforcement in Thailand, and serves on the Business Law Development and SMEs Support Committee.",
-        "th": "รับผิดชอบงานจดทะเบียน การบริหาร และการบังคับสิทธิในเครื่องหมายการค้าในประเทศไทย และทำหน้าที่ในคณะกรรมการพัฒนากฎหมายธุรกิจและสนับสนุน SMEs",
-        "cn": "负责泰国商标的注册、管理及维权，并在商业法律发展与中小企业支持委员会任职。"
-      },
-      {
-        "en": "Before joining the firm, Jirarat Jundee worked at the Lawyers Council of Thailand, in posts including Head of Academic Affairs and Head of the Spokesperson and Public Relations Office.",
-        "th": "ก่อนร่วมงานกับสำนักงาน เคยปฏิบัติงานที่สภาทนายความในตำแหน่งต่าง ๆ รวมถึงหัวหน้าฝ่ายวิชาการและหัวหน้าฝ่ายโฆษกและประชาสัมพันธ์",
-        "cn": "加入本所前，曾在泰国律师理事会（Lawyers Council of Thailand）任职，职务包括学术事务部主任及发言人与公共关系部主任。"
+        "en": "Jirarat Jundee works on trademark registration, management and enforcement in Thailand.",
+        "th": "รับผิดชอบงานจดทะเบียน การบริหาร และการบังคับสิทธิในเครื่องหมายการค้าในประเทศไทย",
+        "cn": "负责泰国商标的注册、管理及维权。"
       }
     ],
     "education": [],
@@ -601,11 +591,6 @@
         "en": "Khunlarpus Srisombulananont works on trademark registration, prosecution and brand protection: clearance searches, applications, office action responses and the assessment of infringement risk.",
         "th": "รับผิดชอบงานจดทะเบียนเครื่องหมายการค้า การดำเนินการในชั้นนายทะเบียน และการคุ้มครองแบรนด์ ได้แก่ การตรวจค้นเครื่องหมายการค้า การยื่นคำขอจดทะเบียน การชี้แจงต่อคำสั่งของนายทะเบียน และการประเมินความเสี่ยงในการละเมิด",
         "cn": "负责商标注册、申请程序及品牌保护，包括商标检索、商标申请、审查意见答复及侵权风险评估。"
-      },
-      {
-        "en": "Khunlarpus Srisombulananont's background also includes accounting, translation and human resources.",
-        "th": "นอกจากนี้ ยังมีพื้นฐานด้านการบัญชี การแปล และทรัพยากรบุคคล",
-        "cn": "此外，还具有会计、翻译及人力资源方面的背景。"
       }
     ],
     "education": [],
@@ -639,11 +624,6 @@
         "en": "Orawan Samuseneeto works on overseas intellectual property: securing, maintaining and enforcing trademarks and patents abroad for Thai and international clients, with foreign IP offices and associates in other jurisdictions.",
         "th": "รับผิดชอบงานทรัพย์สินทางปัญญาในต่างประเทศ ได้แก่ การขอรับความคุ้มครอง การรักษาสิทธิ และการบังคับสิทธิในเครื่องหมายการค้าและสิทธิบัตรในต่างประเทศให้แก่ลูกความไทยและต่างประเทศ โดยประสานงานกับสำนักงานทรัพย์สินทางปัญญาและสำนักงานตัวแทนในต่างประเทศ",
         "cn": "负责海外知识产权业务，为泰国及国际客户办理境外商标与专利的申请、维持及维权，并与各国知识产权主管机关及海外合作代理机构保持联络。"
-      },
-      {
-        "en": "Earlier experience is as a legal officer at the Medical Service Department of the Bangkok Metropolitan Administration, and in compliance, data protection and anti-bribery work at a multinational manufacturing company.",
-        "th": "ก่อนหน้านี้ เคยเป็นนิติกร สำนักการแพทย์ กรุงเทพมหานคร และเคยปฏิบัติงานด้านการกำกับดูแลการปฏิบัติตามกฎหมาย การคุ้มครองข้อมูลส่วนบุคคล และการต่อต้านการให้สินบน ในบริษัทผู้ผลิตข้ามชาติ",
-        "cn": "此前曾任曼谷市政府医疗服务局法务官，并曾在一家跨国制造企业从事合规、数据保护及反贿赂工作。"
       }
     ],
     "education": [

@@ -15,7 +15,8 @@ import { keepNames } from "@/components/service/keep";
 import css from "@/components/service/service.module.css";
 import { FAQ_LINKS, SERVICES, asLocale, serviceBySlug } from "@/data/services";
 import { TRUST } from "@/data/trust";
-import { metadataFor } from "@/lib/seo";
+import { SITE_URL, metadataFor, pageUrl } from "@/lib/seo";
+import LdJson from "@/components/global/LdJson";
 import { prescreensForService } from "@/data/prescreens";
 import { prepareForPrescreen } from "@/data/checklists";
 
@@ -64,8 +65,32 @@ export default async function ServicePage({ params }: Props) {
         </p>
     );
 
+    // what the page says, for search engines and AI assistants: the service, and the questions answered on it
+    const url = pageUrl(raw, `/expertise/${s.slug}`);
+    const serviceLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: s.title[locale],
+        description: s.summary[locale],
+        url,
+        serviceType: s.title.en,
+        areaServed: { '@type': 'Country', name: 'Thailand' },
+        provider: { '@type': 'LegalService', '@id': `${SITE_URL}/#firm`, name: 'Dej-Udom & Associates' },
+        ...(handles.length > 0 && {
+            hasOfferCatalog: { '@type': 'OfferCatalog', name: t('service.handles'), itemListElement: handles.map(h => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: h.name } })) },
+        }),
+    };
+    const faqLd = d.faqs.length > 0 && {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        url,
+        mainEntity: d.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    };
+
     return (
         <div className={css.page}>
+            <LdJson data={serviceLd} />
+            {faqLd && <LdJson data={faqLd} />}
             <OpenFromAddress />
             <Opening service={s} locale={locale} prescreens={prescreens} hrefOf={prescreenHref} />
             <SectionBar label={t('service.on_this_page')} items={toc} />

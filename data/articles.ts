@@ -26,6 +26,8 @@ export type Article = {
     slug: string
     /** publication date, ISO */
     date: string
+    /** the day it was last published from the back office, ISO, when later than `date`; set when read, never stored */
+    updated?: string
     /** the main one first: it gives the service page the article leads to */
     topics: Topic[]
     /** slugs of PEOPLE, in the order the article names them */
@@ -131,12 +133,15 @@ export function minutesToRead(a: Article) {
 // Thai uses the Buddhist calendar, e.g. 24 กรกฎาคม 2569
 const DATE_LOCALE: Record<LocaleKey, string> = { en: 'en-GB', th: 'th-TH-u-ca-buddhist', cn: 'zh-CN' }
 
-function format(a: Article, locale: LocaleKey, options: Intl.DateTimeFormatOptions) {
-    return new Intl.DateTimeFormat(DATE_LOCALE[locale], { ...options, timeZone: 'UTC' }).format(new Date(`${a.date}T00:00:00Z`))
+function format(a: Article, locale: LocaleKey, options: Intl.DateTimeFormatOptions, day = a.date) {
+    return new Intl.DateTimeFormat(DATE_LOCALE[locale], { ...options, timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`))
 }
 
 /** e.g. 24 July 2026 */
 export const articleDate = (a: Article, locale: LocaleKey) => format(a, locale, { day: 'numeric', month: 'long', year: 'numeric' })
+
+/** e.g. 9 December 2026: the last publish, when it came after the article's date */
+export const articleUpdated = (a: Article, locale: LocaleKey) => a.updated && format(a, locale, { day: 'numeric', month: 'long', year: 'numeric' }, a.updated)
 
 /** e.g. July, กรกฎาคม, 7月 */
 export const articleMonth = (a: Article, locale: LocaleKey) => format(a, locale, { month: locale === 'cn' ? 'numeric' : 'long' })

@@ -1,8 +1,11 @@
 import type { LegalService, WebSite, WithContext } from 'schema-dts'
 import { getTranslations } from 'next-intl/server'
 import { OG_IMAGE, SITE_URL as BASE_URL } from '@/lib/seo'
-import { CONTACT } from '@/data/contact'
+import { CONTACT, googleProfileHref } from '@/data/contact'
+import { HOURS } from '@/data/hours'
 import { SERVICES, asLocale } from '@/data/services'
+import { TRUST } from '@/data/trust'
+import { getMemberships } from '@/lib/memberships'
 
 /** The areas the firm has confirmed. The other service pages stay, but are not offered here until it confirms them too. */
 const CONFIRMED = ['ip', 'corporate', 'litigation', 'immigration', 'employment', 'tax', 'banking']
@@ -10,7 +13,7 @@ const CONFIRMED = ['ip', 'corporate', 'litigation', 'immigration', 'employment',
 /** Structured data for the firm. Only facts the firm has confirmed; nothing here that the pages do not say. */
 export default async function JsonLd({ locale: raw }: { locale: string }) {
     const locale = asLocale(raw)
-    const t = await getTranslations({ locale, namespace: 'Metadata' })
+    const [t, members] = await Promise.all([getTranslations({ locale, namespace: 'Metadata' }), getMemberships()])
 
     const firm: WithContext<LegalService> = {
         '@context': 'https://schema.org',
@@ -34,6 +37,13 @@ export default async function JsonLd({ locale: raw }: { locale: string }) {
             addressCountry: 'TH',
         },
         areaServed: { '@type': 'Country', name: 'Thailand' },
+        // the office hours the contact page gives (data/hours.ts), Bangkok time
+        openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: HOURS.days.map(d => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d] as 'Monday'),
+            opens: `${String(HOURS.open).padStart(2, '0')}:00`,
+            closes: `${String(HOURS.close).padStart(2, '0')}:00`,
+        },
         hasOfferCatalog: {
             '@type': 'OfferCatalog',
             name: 'Legal services',
@@ -42,7 +52,22 @@ export default async function JsonLd({ locale: raw }: { locale: string }) {
                 itemOffered: { '@type': 'Service' as const, name: s.title[locale], url: `${BASE_URL}/${locale}/expertise/${s.slug}` },
             })),
         },
-        sameAs: [CONTACT.linkedin, CONTACT.facebook, CONTACT.instagram],
+        // the firm's Google Business Profile is the same business as this site
+        hasMap: googleProfileHref,
+        sameAs: [CONTACT.linkedin, CONTACT.facebook, CONTACT.instagram, googleProfileHref],
+        // the listing the immigration page states; the Board is named, not linked to, as the page does
+        ...(TRUST.immigration.listing && {
+            hasCredential: {
+                '@type': 'EducationalOccupationalCredential',
+                name: 'LTR Certified Agency',
+                description: TRUST.immigration.listing[locale],
+                recognizedBy: { '@type': 'GovernmentOrganization', name: 'Thailand Board of Investment', alternateName: 'BOI' },
+            },
+        }),
+        // the memberships the firm holds itself, as listed on the home page (its people's are on their profiles)
+        ...(members.some(m => m.whose === 'firm') && {
+            memberOf: members.filter(m => m.whose === 'firm').map(m => ({ '@type': 'Organization' as const, name: m.name.en, alternateName: m.short })),
+        }),
     }
 
     const website: WithContext<WebSite> = {

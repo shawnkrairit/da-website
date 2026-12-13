@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server'
 import { connection } from 'next/server'
 import ConnectBand from '@/components/global/ConnectBand'
 import PeopleDirectory, { type GroupView } from '@/components/people/PeopleDirectory'
+import { thumbOf } from '@/data/portraits'
 import { PEOPLE_PHOTOS } from '@/components/people/photos'
 import { searchKey } from '@/components/people/search'
 import s from '@/components/people/people.module.css'
@@ -69,6 +70,7 @@ export default async function PeoplePage({ params }: Props) {
                     languageKeys: languages.flatMap(l => [l.en, l.th, l.cn, ...(LANGUAGE_WORDS[l.en] ?? [])]).map(searchKey),
                     languages: languages.map(l => l[locale]),
                     founder: p.slug === FOUNDER_SLUG,
+                    portrait: p.href ? undefined : thumbOf(p.slug),
                 }
             }),
         }

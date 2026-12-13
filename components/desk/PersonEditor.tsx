@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 import { discardPerson, hidePerson, publishPerson, savePerson, type Problem } from '@/app/admin/content-actions'
-import { GROUP_ORDER, GROUP_TITLES, HEAD_TITLES, RANKS, RANK_TITLES, type PeopleGroup, type Person, type Rank } from '@/data/people'
+import { GROUP_ORDER, GROUP_TITLES, HEADS, HEAD_KEYS, RANKS, RANK_TITLES, type HeadKey, type PeopleGroup, type Person, type Rank } from '@/data/people'
 import type { Profile } from '@/data/profiles'
 import type { PersonDoc } from '@/lib/content'
 import { checkPerson, type ContentState } from '@/lib/content-admin'
@@ -121,10 +121,10 @@ export default function PersonEditor({ slug, initial, state, canPublish, history
                                     </select>
                                 </Field>
                             )}
-                            <Field label="Head of a department" hint="Shown after the rank, e.g. Senior Associate and Head of Intellectual Property">
-                                <select className={inputCls} value={p.head ?? ''} onChange={e => setPerson({ head: (e.target.value || undefined) as PeopleGroup | undefined })}>
+                            <Field label="Head of a department or section" hint="Shown after the rank, e.g. Senior Associate and Head of Trademarks. Heads are listed first in their department.">
+                                <select className={inputCls} value={p.head ?? ''} onChange={e => setPerson({ head: (e.target.value || undefined) as HeadKey | undefined })}>
                                     <option value="">No</option>
-                                    {(Object.keys(HEAD_TITLES) as PeopleGroup[]).map(g => <option key={g} value={g}>{HEAD_TITLES[g]!.en}</option>)}
+                                    {HEAD_KEYS.map(k => <option key={k} value={k}>{HEADS[k].title.en} ({GROUP_TITLES[HEADS[k].group].en})</option>)}
                                 </select>
                             </Field>
                         </div>

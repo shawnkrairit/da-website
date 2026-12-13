@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { GROUP_ORDER, HEAD_TITLES, RANKS } from '@/data/people'
+import { GROUP_ORDER, HEAD_KEYS, RANKS } from '@/data/people'
 import { SERVICES } from '@/data/services'
 
 /**
@@ -11,7 +11,7 @@ const text = (max: number) => z.string().trim().max(max)
 export const Localised = z.object({ en: text(4000), th: text(4000), cn: text(4000) })
 const Slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Lower-case letters, numbers and single hyphens only').max(120)
 const Group = z.enum(GROUP_ORDER as [string, ...string[]])
-const HEADED = Object.keys(HEAD_TITLES) as [string, ...string[]]
+const HEADED = HEAD_KEYS as [string, ...string[]]
 
 export const PersonSchema = z.object({
     slug: Slug,

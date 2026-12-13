@@ -1,11 +1,24 @@
 import { Link } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import LdJson from "@/components/global/LdJson";
+import { pageUrl } from "@/lib/seo";
 
 function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
     const t = useTranslations('Site');
+    const locale = useLocale();
+    // the same trail for search engines; the current page, which has no link, is named without an address
+    const trail = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items.map((it, i) => ({
+            '@type': 'ListItem', position: i + 1, name: it.label,
+            ...(it.href && { item: pageUrl(locale, it.href === '/' ? '' : it.href) }),
+        })),
+    };
     return (
         <nav aria-label={t('breadcrumb')}>
+            <LdJson data={trail} />
             <ol className="flex flex-wrap items-center gap-x-1.5 text-[0.875rem] text-ink-soft">
                 {items.map((it, i) => (
                     <li key={it.label} className="flex items-center gap-1.5">
