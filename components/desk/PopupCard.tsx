@@ -7,7 +7,7 @@ import { deletePopup, savePopup, type PopupInput } from '@/app/admin/popup-actio
 import { bangkokDay, dayLabel, daysText, popupState, type PopupState } from '@/lib/popup-days'
 import { useConfirm } from './Confirm'
 import { foldAway, useArrived } from './DeskMotion'
-import { inputCls } from './EditorParts'
+import { SavedNote, inputCls, useLeaveGuard, useSaid } from './EditorParts'
 
 /** One popup: a card in the grid and, for someone who may change it, the form that opens in its place. */
 
@@ -88,12 +88,25 @@ export function PopupCard({ p, canEdit }: { p: PopupView | null; canEdit: boolea
     const card = useRef<HTMLElement>(null)
     const file = useRef<HTMLInputElement>(null)
     const heading = useRef<HTMLHeadingElement>(null)
+    // Edit (or Add a popup): the focus goes back to it when the form closes
+    const opener = useRef<HTMLButtonElement>(null)
+    const back = useRef(false)
+    const [said, say] = useSaid()
+    const changed = open && (!!pic || JSON.stringify(form) !== JSON.stringify(p ? fromView(p) : blank))
+    useLeaveGuard(changed)
 
     // the chosen picture's preview lives until another is chosen or the form closes
     useEffect(() => () => { if (pic) URL.revokeObjectURL(pic.url) }, [pic])
-    useEffect(() => { if (open) heading.current?.focus() }, [open])
+    useEffect(() => {
+        if (open) heading.current?.focus()
+        else if (back.current) { back.current = false; opener.current?.focus() }
+    }, [open])
 
-    const reset = () => { setOpen(false); setProblem(''); setPic(null); setForm(p ? fromView(p) : blank) }
+    const reset = () => { back.current = true; setOpen(false); setProblem(''); setPic(null); setForm(p ? fromView(p) : blank) }
+    const cancel = async () => {
+        if (changed && !(await confirm({ title: 'Close without saving?', body: 'Your changes to this popup are not saved.', yes: 'Close without saving', no: 'Keep editing', danger: true }))) return
+        reset()
+    }
     const choose = async (f: File | undefined) => {
         if (file.current) file.current.value = ''
         if (!f) return
@@ -113,6 +126,8 @@ export function PopupCard({ p, canEdit }: { p: PopupView | null; canEdit: boolea
         const r = await savePopup(p?.id ?? null, fd).catch(() => ({ ok: false as const, message: 'It could not be saved: the connection or the server failed. Try again.' }))
         if (!r.ok) { setProblem(r.message); return }
         reset()
+        const now = popupState({ active: form.active, startsOn: form.startsOn || null, endsOn: form.endsOn || null }, bangkokDay()) === 'now'
+        if (p) say(now ? 'Saved. On the website now.' : 'Saved.')
         router.refresh()
     })
     const remove = async () => {
@@ -127,7 +142,7 @@ export function PopupCard({ p, canEdit }: { p: PopupView | null; canEdit: boolea
 
     if (!open) {
         if (!p) return canEdit ? (
-            <button type="button" onClick={() => setOpen(true)} className="flex min-h-48 w-full flex-col items-center justify-center gap-2 border border-dashed border-rule-strong bg-paper/60 font-medium text-brand hover:bg-paper">
+            <button ref={opener} type="button" onClick={() => setOpen(true)} className="flex min-h-48 w-full flex-col items-center justify-center gap-2 border border-dashed border-rule-strong bg-paper/60 font-medium text-brand hover:bg-paper">
                 <Plus size={20} strokeWidth={1.75} aria-hidden />Add a popup
             </button>
         ) : null
@@ -143,9 +158,10 @@ export function PopupCard({ p, canEdit }: { p: PopupView | null; canEdit: boolea
                     <h3 className="line-clamp-2 leading-snug font-medium">{p.title.en}</h3>
                     {p.title.th && <p lang="th" className="mt-0.5 line-clamp-1 text-sm text-ink-soft">{p.title.th}</p>}
                 </div>
+                {said && <p role="status" className="px-4 pb-3 text-sm"><SavedNote text={said} /></p>}
                 <div className="flex min-h-11 items-center justify-between gap-3 border-t border-rule px-4 text-sm text-ink-soft">
                     <span>{daysText(p)}</span>
-                    {canEdit && <button type="button" onClick={() => { setForm(fromView(p)); setOpen(true) }} aria-label={`Edit ${p.title.en}`} className="-mr-2 inline-flex min-h-9 items-center gap-1.5 px-2 font-medium text-brand"><Pencil size={14} strokeWidth={1.75} aria-hidden />Edit</button>}
+                    {canEdit && <button ref={opener} type="button" onClick={() => { setForm(fromView(p)); setOpen(true) }} aria-label={`Edit ${p.title.en}`} className="-mr-2 inline-flex min-h-9 items-center gap-1.5 px-2 font-medium text-brand"><Pencil size={14} strokeWidth={1.75} aria-hidden />Edit</button>}
                 </div>
             </article>
         )
@@ -160,7 +176,7 @@ export function PopupCard({ p, canEdit }: { p: PopupView | null; canEdit: boolea
         : 'It shows now, once to each visitor.'
     const label = p ? `Edit ${p.title.en}` : 'New popup'
     return (
-        <section ref={card} className="col-span-full border-2 border-brand bg-paper" aria-label={label}>
+        <section ref={card} className="note-in col-span-full border-2 border-brand bg-paper" aria-label={label}>
             <div className="border-b border-rule px-5 py-3.5"><h3 ref={heading} tabIndex={-1} className="font-medium outline-none">{label}</h3></div>
             <div className="grid gap-8 px-5 py-5 lg:grid-cols-[22rem_minmax(0,1fr)]">
                 <div>
@@ -208,8 +224,8 @@ export function PopupCard({ p, canEdit }: { p: PopupView | null; canEdit: boolea
             <div className="space-y-3 border-t border-rule px-5 py-4">
                 {problem && <p role="alert" className={alert}>{problem}</p>}
                 <div className="flex flex-wrap items-center gap-3">
-                    <button type="button" disabled={busy || reading} onClick={save} className="inline-flex min-h-11 items-center rounded-[2px] bg-brand px-5 font-medium text-white hover:bg-brand-hover disabled:opacity-50">{busy ? 'Saving…' : p ? 'Save' : 'Add the popup'}</button>
-                    <button type="button" disabled={busy} onClick={reset} className="min-h-11 px-3 text-ink-soft hover:text-ink">{p ? 'Close' : 'Cancel'}</button>
+                    <button type="button" disabled={busy || reading} onClick={save} className="inline-flex min-h-11 items-center rounded-[2px] bg-brand px-5 font-medium text-white hover:bg-brand-hover disabled:opacity-50">{busy ? 'Saving…' : !p ? 'Add the popup' : would === 'now' ? 'Save and show now' : 'Save'}</button>
+                    <button type="button" disabled={busy} onClick={cancel} className="min-h-11 px-3 text-ink-soft hover:text-ink">Cancel</button>
                     {p && <button type="button" disabled={busy} onClick={remove} className="ml-auto min-h-11 text-sm text-ink-soft underline underline-offset-4 hover:text-[#8c1d18]">Remove this popup</button>}
                 </div>
                 <p className="text-sm text-ink-soft">Saving puts the change on the website at once.</p>

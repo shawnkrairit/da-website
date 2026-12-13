@@ -1,25 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getContent } from '@/lib/content'
-import { MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
+import { MESSAGE_MAX, MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
 import { isEmail } from '@/lib/email-rule'
 import { mailboxFor } from '@/data/mailboxes'
 import { verifyTurnstile } from '@/lib/turnstile'
 import { deliverEnquiry } from '@/lib/enquiries'
 
 const schema = z.object({
-    name:         z.string().trim().min(1, 'Name is required'),
-    company:      z.string().optional(),
+    // the same limits as the inputs (components/form/ContactForm.tsx)
+    name:         z.string().trim().min(1, 'Name is required').max(200, 'Name is too long'),
+    company:      z.string().trim().max(200, 'Company is too long').optional(),
     email:        z.string().max(220).refine(isEmail, 'Invalid email'),
     // optional; an empty string counts as not given
     phone:        z.string().trim().refine(v => !v || isPhone(v), 'Invalid phone number').optional(),
     contactMethod: z.enum(['email', 'phone']).default('email'),
-    practiceArea: z.string().min(1, 'Please select a practice area'),
+    practiceArea: z.string().min(1, 'Please select a practice area').max(300),
     /** the service's key; it decides the mailbox */
     service:      z.string().max(40).optional(),
-    message:      z.string().trim().min(MESSAGE_MIN, `Message must be at least ${MESSAGE_MIN} characters`),
+    message:      z.string().trim().min(MESSAGE_MIN, `Message must be at least ${MESSAGE_MIN} characters`).max(MESSAGE_MAX, `Message must be at most ${MESSAGE_MAX} characters`),
     /** a person on the People page, by slug; anything else is ignored */
-    attention:    z.string().optional(),
+    attention:    z.string().max(120).optional(),
     /** the box above Send must be ticked */
     consent:      z.literal(true, 'Consent is needed'),
     cfToken:      z.string().min(1, 'Missing Turnstile token'),

@@ -9,7 +9,7 @@ import type { PersonDoc } from '@/lib/content'
 import { checkPerson, type ContentState } from '@/lib/content-admin'
 import { slugify } from '@/lib/article-text'
 import { searchCheckPerson } from '@/lib/search-check'
-import { Card, Field, LANGS, LangSwitch, ListEditor, PublishPanel, inputCls, type HistoryItem, type Lang } from './EditorParts'
+import { Card, Field, LANGS, LangSwitch, ListEditor, PublishPanel, inputCls, useLeaveGuard, type HistoryItem, type Lang } from './EditorParts'
 
 type L = Record<Lang, string>
 const blankL = (): L => ({ en: '', th: '', cn: '' })
@@ -33,6 +33,7 @@ export default function PersonEditor({ slug, initial, state, canPublish, history
     const [problems, setProblems] = useState<Problem[]>([])
     const [ownSlug, setOwnSlug] = useState(false)
     const dirty = JSON.stringify(doc) !== saved
+    useLeaveGuard(dirty)
     const warnings = useMemo(() => checkPerson(doc), [doc])
     const search = useMemo(() => searchCheckPerson(doc), [doc])
     const p = doc.person

@@ -23,7 +23,8 @@ function SituationTile({ groupKey, image, title, summary, services }: Props) {
 
     return (
         <div
-            className="tile on-photo group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-sm bg-ink text-white"
+            // a press shows at once on the tile itself, before the next page arrives
+            className="tile on-photo group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-sm bg-ink text-white transition-opacity duration-100 has-[a:active]:opacity-90"
             onPointerDown={arm}
             onKeyDown={arm}
         >

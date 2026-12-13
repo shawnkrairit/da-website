@@ -28,7 +28,7 @@ export default async function InsightFeature({ article, locale }: { article: Art
                         <time dateTime={article.date} className="tabular-nums">{articleDate(article, locale)}</time>
                         {topic && <span>{topic}</span>}
                     </p>
-                    <h2 id="newest" lang={wordsLang(locale)} className="mt-4 font-heading tracking-[-0.02em] text-[clamp(1.375rem,1.1rem+1.05vw,2.125rem)] leading-[1.22] lg:[text-wrap:pretty]">
+                    <h2 id="newest" lang={wordsLang(locale)} className="mt-4 line-clamp-4 font-heading tracking-[-0.02em] text-title leading-[1.22] lg:[text-wrap:pretty]">
                         <Link
                             href={articlePath(article)}
                             className="decoration-1 underline-offset-[6px] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-6 focus-visible:after:outline-gold group-hover:underline"

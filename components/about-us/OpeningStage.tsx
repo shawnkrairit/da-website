@@ -1,6 +1,6 @@
 'use client'
 
-import { useMotionValueEvent, useScroll, useSpring } from 'motion/react'
+import { useMotionValueEvent, useScroll } from 'motion/react'
 import Image from 'next/image'
 import { useEffect, useRef, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
 import { DIGIT_H, type Lockup } from './numerals'
@@ -15,8 +15,8 @@ type Props = {
     principle: ReactNode
 }
 
-/** the zoom uses this share of the scroll; the rest belongs to the sentence over the photograph */
-const ZOOM_END = 0.64
+/** the zoom uses this share of the short scroll; the rest belongs to the sentence over the photograph */
+const ZOOM_END = 0.6
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const inOut = (v: number) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2)
 /** the sheet of paper around the numerals: big enough to cover any screen at any zoom */
@@ -42,26 +42,34 @@ function Cutout({ lockup, className }: { lockup: Lockup; className: string }) {
 }
 
 /**
- * The year is cut out of a sheet of white paper over a Bangkok photograph. Scrolling goes in through one
- * numeral until the photograph fills the screen and one sentence stands on it. Only the zoom is script:
- * without it, or with reduced motion, the year and then the sentence over the photograph simply follow
- * one another (see .opening in about.module.css).
+ * The first screen: the year cut out of a sheet of white paper over a Bangkok photograph. A short scroll (40svh,
+ * see .opening in about.module.css) goes in through one numeral until the photograph fills the screen and one
+ * sentence stands on it; then the page moves on to the firm. The zoom follows the scroll exactly, with no
+ * smoothing, and runs only while CSS pins the stage (where scripts run and motion is welcome). Otherwise, and
+ * with reduced motion, the year and then the sentence over the photograph simply follow one another, still.
  */
 export default function OpeningStage({ wide, tall, photo, line, foot, principle }: Props) {
     const section = useRef<HTMLElement>(null)
     const stage = useRef<HTMLDivElement>(null)
-    const apply = useRef<(p: number) => void>(() => {})
-    const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] })
-    const p = useSpring(scrollYProgress, { stiffness: 260, damping: 44, mass: 0.5, restDelta: 0.0005 })
+    const progress = useRef(0)
+    const apply = useRef<(y: number) => void>(() => {})
+    const { scrollY } = useScroll()
 
     useEffect(() => {
+        const sec = section.current
         const st = stage.current
-        if (!st) return
+        if (!sec || !st) return
         const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
         type Cut = { svg: SVGSVGElement; g: SVGGElement; ax: number; ay: number; dx: number; dy: number; max: number }
         let cuts: Cut[] = []
+        // where the pin begins, and how far it holds (0 when the stage is not pinned: then nothing moves)
+        let start = 0
+        let span = 0
 
         const measure = () => {
+            const css = getComputedStyle(st)
+            span = css.position === 'sticky' ? sec.offsetHeight - st.offsetHeight : 0
+            start = sec.getBoundingClientRect().top + window.scrollY - (parseFloat(css.top) || 0)
             const box = st.getBoundingClientRect()
             cuts = [...st.querySelectorAll<SVGSVGElement>('svg')].flatMap((svg, i) => {
                 const r = svg.getBoundingClientRect()
@@ -78,8 +86,9 @@ export default function OpeningStage({ wide, tall, photo, line, foot, principle 
             })
         }
 
-        apply.current = v => {
-            if (calm.matches) v = 0
+        apply.current = y => {
+            const v = span > 0 ? clamp((y - start) / span) : 0
+            progress.current = v
             st.style.setProperty('--p', v.toFixed(4))
             st.toggleAttribute('data-moved', v > 0.02)
             const z = clamp(v / ZOOM_END)
@@ -92,19 +101,21 @@ export default function OpeningStage({ wide, tall, photo, line, foot, principle 
             })
         }
 
-        const refresh = () => { measure(); apply.current(p.get()) }
+        const refresh = () => { measure(); apply.current(window.scrollY) }
         refresh()
+        // the year takes the room the line leaves, so a late font or a new wrap resizes it without resizing the stage
         const ro = new ResizeObserver(refresh)
         ro.observe(st)
+        st.querySelectorAll('svg').forEach(svg => ro.observe(svg))
         calm.addEventListener('change', refresh)
         return () => { ro.disconnect(); calm.removeEventListener('change', refresh) }
-    }, [wide, tall, p])
+    }, [wide, tall])
 
-    useMotionValueEvent(p, 'change', v => apply.current(v))
+    useMotionValueEvent(scrollY, 'change', y => apply.current(y))
 
-    // a keyboard visitor who tabs back to the page index while the zoom hides it is taken back to it
+    // a keyboard visitor who tabs back to the page index once it has faded is taken back to it
     const onFocus = (e: FocusEvent) => {
-        if (e.target instanceof HTMLElement && e.target.matches(':focus-visible') && p.get() > 0.1) {
+        if (e.target instanceof HTMLElement && e.target.matches(':focus-visible') && progress.current > 0.04) {
             window.scrollTo({ top: 0 })
         }
     }
@@ -119,7 +130,7 @@ export default function OpeningStage({ wide, tall, photo, line, foot, principle 
                 <div className={s.sheet}>
                     <div className={`wrap ${s.sheetInner}`}>
                         {line}
-                        <div className={s.lockup}>
+                        <div className={s.lockup} style={{ '--r-wide': wide.w / wide.h, '--r-tall': tall.w / tall.h } as CSSProperties}>
                             <Cutout lockup={wide} className={s.wide} />
                             <Cutout lockup={tall} className={s.tall} />
                         </div>

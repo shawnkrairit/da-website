@@ -11,11 +11,12 @@ const plex = IBM_Plex_Sans({
   subsets: ["latin"],
 });
 
+// preloaded like the Latin face: Thai is on every page (the language switcher), and without it Thai pages swap
+// fonts a second time, later, and their headings change line count (about 8 KB per weight)
 const plexThai = IBM_Plex_Sans_Thai({
   variable: "--font-plex-thai",
   weight: ["400", "500", "600"],
   subsets: ["thai"],
-  preload: false,
 });
 
 export const metadata: Metadata = {

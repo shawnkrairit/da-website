@@ -3,12 +3,14 @@
 .grid { display: grid; }
 .text { container-type: inline-size; padding-top: clamp(56px, 8vw, 120px); min-width: 0; }
 
-/* each size fits that language's longest line to the column */
-.title { --size: 15.2cqw; font-size: min(var(--size), 16svh); font-weight: 400; line-height: 1.02; letter-spacing: -0.04em; margin-left: -0.04em; }
-:global(:lang(th)) .title { --size: 12.2cqw; font-weight: 400; line-height: 1.36; letter-spacing: -0.01em; margin-left: 0; }
-:global(:lang(zh-Hans)) .title { --size: 19cqw; font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; margin-left: 0; }
-/* a line is its own window: the words rise inside it (the padding leaves room for descenders and Thai marks) */
-.line { display: block; white-space: nowrap; overflow: clip; padding: 0.04em 0.04em 0.2em; margin: -0.04em -0.04em -0.2em; }
+/* one sentence in balanced lines, a step below the page's display size, in every language */
+.title { max-width: 13em; font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4.5rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.03em; margin-left: -0.04em; text-wrap: balance; }
+:global(:lang(th)) .title { line-height: 1.36; letter-spacing: -0.01em; margin-left: 0; }
+:global(:lang(zh-Hans)) .title { line-height: 1.2; letter-spacing: -0.02em; margin-left: 0; }
+/* each phrase is its own window: its words rise inside it (the padding leaves room for descenders and Thai marks).
+   Phrases sit side by side and the sentence breaks between them; a phrase wider than the column breaks at its own
+   spaces. Its closing space is kept (break-spaces), so two phrases on one line stay a word apart. */
+.line { display: inline-block; vertical-align: top; white-space: break-spaces; overflow: clip; padding: 0.04em 0.04em 0.2em; margin: -0.04em -0.04em -0.2em; }
 .line > span { display: block; }
 :global(:lang(th)) .line { padding-block: 0.14em 0.1em; margin-block: -0.14em -0.1em; }
 
@@ -25,9 +27,6 @@
 @media (min-width: 1024px) {
     .grid { --w: min(43vw, 80svh, 860px); grid-template-columns: minmax(0, 1fr) calc(var(--w) - var(--edge)); column-gap: clamp(28px, 3.4vw, 72px); align-items: end; min-height: min(100svh - var(--nav-h), 1040px); }
     .text { padding-block: clamp(56px, 5vw, 96px); align-self: center; }
-    .title { font-size: min(var(--size), 12.8svh); }
-    :global(:lang(th)) .title { font-size: min(var(--size), 11.4svh); }
-    :global(:lang(zh-Hans)) .title { font-size: min(var(--size), 13.6svh); }
     .figure { width: var(--w); margin: clamp(40px, 4vw, 72px) 0 0; justify-self: start; }
 }
 

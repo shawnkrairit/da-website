@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { resetPassword, saveMember, setActive } from '@/app/admin/team-actions'
 import { useConfirm } from './Confirm'
-import { inputCls } from './EditorParts'
+import { inputCls, radioKeys, useLeaveGuard } from './EditorParts'
 
 type Role = 'admin' | 'head' | 'staff'
 export type MemberView = { id: string | null; name: string; email: string; role: Role; departments: string[]; publishInsights: boolean; active: boolean; mustChangePassword: boolean }
@@ -45,11 +45,16 @@ export default function MemberForm({ member, departments, self }: { member: Memb
     const [busy, start] = useTransition()
     const confirm = useConfirm()
     const isNew = !member.id
+    // what the form held when it was last saved: leaving with anything else asks first
+    const edits = (v: MemberView) => JSON.stringify([v.name, v.email, v.role, [...v.departments].sort(), v.publishInsights])
+    const [kept, setKept] = useState(() => edits(member))
+    useLeaveGuard(edits(m) !== kept)
 
     const save = () => start(async () => {
         setProblem(''); say('')
         const r = await saveMember(member.id, { name: m.name, email: m.email, role: m.role, departments: m.departments, publishInsights: m.publishInsights })
         if (!r.ok) { setProblem(r.message); return }
+        setKept(edits(m))
         // the password shows here once: staying on this page keeps it on screen until the admin moves on
         if (r.password) { setHandover({ password: r.password }); window.scrollTo(0, 0); return }
         say('Saved'); router.refresh()
@@ -90,9 +95,9 @@ export default function MemberForm({ member, departments, self }: { member: Memb
 
                 <section className="border border-rule bg-paper" aria-label="Role">
                     <h2 className="border-b border-rule px-5 py-3.5 text-sm font-medium uppercase tracking-[0.08em] text-ink-soft">Role</h2>
-                    <div role="radiogroup" aria-label="Role" className="grid gap-3 px-5 py-5 md:grid-cols-3">
+                    <div role="radiogroup" aria-label="Role" onKeyDown={radioKeys} className="grid gap-3 px-5 py-5 md:grid-cols-3">
                         {ROLES.map(r => (
-                            <button key={r.key} type="button" role="radio" aria-checked={m.role === r.key} disabled={self && r.key !== 'admin'}
+                            <button key={r.key} type="button" role="radio" aria-checked={m.role === r.key} tabIndex={m.role === r.key ? 0 : -1} disabled={self && r.key !== 'admin'}
                                 onClick={() => setM({ ...m, role: r.key })}
                                 className={`flex flex-col items-start gap-1 border px-4 py-3.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${m.role === r.key ? 'border-brand bg-[#eef3f0] ring-1 ring-brand' : 'border-rule-strong hover:border-brand'}`}>
                                 <span className="flex items-center gap-2 font-medium">

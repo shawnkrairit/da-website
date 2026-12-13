@@ -6,7 +6,7 @@ import { Turnstile, useTurnstile } from 'react-turnstile'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { CONTACT, telHref } from '@/data/contact'
-import { MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
+import { MESSAGE_MAX, MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
 import { KEEP_DAYS, fileSize } from '@/lib/documents'
 import { isEmail } from '@/lib/email-rule'
 import { asLocale } from '@/lib/locale'
@@ -88,6 +88,7 @@ export default function SendDocuments({ checklist, category, mailbox, files, mis
         if (!isEmail(v.email.trim())) e.email = f('err_email')
         if (v.phone.trim() && !isPhone(v.phone.trim())) e.phone = f('err_phone')
         if (v.message.trim().length < MESSAGE_MIN) e.message = f('err_message')
+        else if (v.message.trim().length > MESSAGE_MAX) e.message = f('err_message_long')
         if (!v.consent) e.consent = t('err_consent')
         if (files.length === 0) e.files = t('err_none')
         setErrors(e)
@@ -158,7 +159,7 @@ export default function SendDocuments({ checklist, category, mailbox, files, mis
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="grid gap-1.5">
                         <label htmlFor={`${id}-name`} className={labelCls}>{f('name')}</label>
-                        <Input {...aria('name')} value={v.name} onChange={e => set('name', e.target.value)} autoComplete="name" aria-required className={inputCls} />
+                        <Input {...aria('name')} value={v.name} onChange={e => set('name', e.target.value)} autoComplete="name" maxLength={200} aria-required className={inputCls} />
                         {err('name')}
                     </div>
                     <div className="grid gap-1.5">
@@ -197,6 +198,9 @@ export default function SendDocuments({ checklist, category, mailbox, files, mis
                             onError={() => { setCfToken(null); setCheckFailed(true) }}
                             onTimeout={() => { setCfToken(null); setCheckFailed(true) }}
                             theme="light"
+                            // the check's own size from the start, so the consent box and Send do not move when it appears.
+                            // Kept if it never loads: no note takes its place here, so closing it would move them unasked
+                            fixedSize
                         />
                     )}
                 </div>

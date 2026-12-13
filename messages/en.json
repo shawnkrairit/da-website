@@ -25,6 +25,7 @@
         "err_email": "Please enter a valid email address.",
         "err_area": "Please choose a service",
         "err_message": "Please describe your matter in at least 10 characters.",
+        "err_message_long": "Please shorten your message to 10,000 characters or fewer.",
         "verify_first": "Please wait for the security check above to finish, then send again.",
         "optional": "optional",
         "phone": "Phone",

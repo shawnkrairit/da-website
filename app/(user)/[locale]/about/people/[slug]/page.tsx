@@ -126,7 +126,7 @@ export default async function ProfilePage({ params }: Props) {
                             <div>
                                 <dt>{t(profile.shared ? 'profile.email_shared' : 'profile.email')}</dt>
                                 <dd>
-                                    <a id="profile-email" href={mail}>{profile.email}</a>
+                                    <a id="profile-email" href={mail}>{profile.email.split('@')[0]}<wbr />@{profile.email.split('@').slice(1).join('@')}</a>
                                     <CopyButton text={profile.email} label={t('profile.copy_email')} target="profile-email" />
                                 </dd>
                             </div>

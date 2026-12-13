@@ -12,6 +12,7 @@ import { prepareHref } from '@/data/checklists/pages'
 import { CONTACT, telHref } from '@/data/contact'
 import { isEmail } from '@/lib/email-rule'
 import DraftActions, { nowrap } from '@/components/form/DraftActions'
+import SendLabel from '@/components/form/SendLabel'
 import AnswerRecord from './AnswerRecord'
 import { colon, mailboxOf, recordDraft } from './recordText'
 
@@ -81,7 +82,7 @@ function focusQuestion(id: string): boolean {
     const group = el.closest('fieldset') ?? el.parentElement ?? el
     const target = group.querySelector<HTMLElement>('input:checked') ?? el
     target.focus({ preventScroll: true })
-    requestAnimationFrame(() => group.scrollIntoView({ block: group.offsetHeight > window.innerHeight * 0.8 ? 'start' : 'center' }))
+    requestAnimationFrame(() => group.scrollIntoView({ block: group.offsetHeight > window.innerHeight * 0.8 ? 'start' : 'center', behavior: 'instant' }))
     return true
 }
 
@@ -228,8 +229,9 @@ function PrescreenFlow({ slug }: { slug: string }) {
         focusNext.current = null
         if (q && focusQuestion(q)) return
         headingRef.current?.focus({ preventScroll: true })
-        // next frame: after the browser has restored its own scroll position on Back
-        requestAnimationFrame(() => cardRef.current?.scrollIntoView({ block: 'start' }))
+        // next frame: after the browser has restored its own scroll position on Back. Instant, as in the finder:
+        // the new step is already drawn, and a smooth scroll would stream it past while it slides in
+        requestAnimationFrame(() => cardRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' }))
     }, [view])
 
     // after "Start again": put the visitor on the notice that offers the answers back (runs after the effect above)
@@ -238,7 +240,7 @@ function PrescreenFlow({ slug }: { slug: string }) {
         noticeRef.current?.focus({ preventScroll: true })
         requestAnimationFrame(() => {
             const card = cardRef.current
-            if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' })
+            if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start', behavior: 'instant' })
         })
     }, [cleared])
 
@@ -424,8 +426,9 @@ function PrescreenFlow({ slug }: { slug: string }) {
         return (
             <div className="grid grid-cols-1 gap-x-6 lg:grid-cols-12">
             <div ref={cardRef} className="scroll-mt-2 rounded-sm border border-rule-strong bg-paper p-6 sm:p-10 lg:col-span-8 lg:col-start-5">
-                <p className="flex items-center gap-2 text-[0.9375rem] font-medium text-brand"><Check size={18} aria-hidden />{t('sent')}</p>
-                <h2 ref={headingRef} tabIndex={-1} className="mt-3 text-title outline-none">{outcome.title[locale]}</h2>
+                <p id={`${uid}-sent`} className="flex items-center gap-2 text-[0.9375rem] font-medium text-brand"><Check size={18} aria-hidden />{t('sent')}</p>
+                {/* the heading takes focus: it says that the prescreen went, as well as the result */}
+                <h2 ref={headingRef} tabIndex={-1} aria-describedby={`${uid}-sent`} className="mt-3 text-title outline-none">{outcome.title[locale]}</h2>
                 <p className="mt-3 max-w-[60ch]">{outcome.body[locale]}</p>
                 {outcome.points && (
                     <ul className="mt-4 flex flex-col gap-1.5">
@@ -587,6 +590,8 @@ function PrescreenFlow({ slug }: { slug: string }) {
                                             onError={onCheckFail}
                                             onTimeout={onCheckFail}
                                             theme="light"
+                                            // the check's own size from the start, so Send does not move when it appears
+                                            fixedSize={!checkFailed}
                                         />
                                     ) : (
                                         <OwnCheck key={ownCheck} language={TURNSTILE_LANG[locale]} onPass={onCheckPass} onFail={onCheckFail} onExpire={() => setCfToken(null)} />
@@ -613,8 +618,9 @@ function PrescreenFlow({ slug }: { slug: string }) {
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             {step > 0 ? <button type="button" onClick={() => backTo(step - 1)} className={btnQuiet}>{t('back')}</button> : <span />}
                             {onDetails
-                                ? <button ref={sendRef} type="submit" disabled={status === 'sending' || checkFailed} aria-describedby={checkFailed ? `${uid}-paused` : undefined} className={btnPrimary}>{status === 'sending' ? t('submitting') : t('submit')}</button>
+                                ? <button ref={sendRef} type="submit" disabled={status === 'sending' || checkFailed} aria-describedby={checkFailed ? `${uid}-paused` : undefined} className={btnPrimary}><SendLabel busy={status === 'sending'} idle={t('submit')} sending={t('submitting')} /></button>
                                 : <button type="submit" disabled={!hydrated} className={btnPrimary}>{editing ? t('save') : t('next')}</button>}
+                            <span role="status" className="sr-only">{onDetails && status === 'sending' ? t('submitting') : ''}</span>
                         </div>
                         {!onDetails && (
                             <noscript>

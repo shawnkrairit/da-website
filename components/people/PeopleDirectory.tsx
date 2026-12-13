@@ -106,13 +106,13 @@ export default function PeopleDirectory({ groups, action, portrait, photo, headi
     }
     useEffect(() => () => window.clearTimeout(timer.current), [])
 
-    /** The names that stay rise again behind their lines, in order. */
+    /** The names that stay fade in briefly, in order: filtering is repeated work, so nothing the visitor reads moves. */
     const rise = () => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
         const names = [...(list.current?.querySelectorAll<HTMLElement>('[data-up]') ?? [])].filter(n => n.offsetParent && n.getBoundingClientRect().top < window.innerHeight)
         names.forEach((n, i) => n.animate(
-            [{ transform: 'translateY(112%)' }, { transform: 'none' }],
-            { duration: 620, delay: i * 34, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' },
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 180, delay: Math.min(i, 6) * 20, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' },
         ))
     }
 

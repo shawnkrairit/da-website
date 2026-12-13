@@ -71,7 +71,7 @@ export default async function UrgentPage({ params }: Props) {
                     <ol className="mt-[clamp(24px,3vw,44px)] grid grid-cols-1 gap-x-[clamp(24px,3vw,48px)] gap-y-8 md:grid-cols-2">
                         {SITUATIONS.map(n => (
                             <li key={n} className="border-t-2 border-ink pt-4">
-                                <h3 className="flex items-baseline gap-3 text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] font-medium leading-snug">
+                                <h3 className="flex items-baseline gap-3 text-h3 font-medium leading-snug">
                                     <span aria-hidden className="text-[0.9375rem] tabular-nums text-gold">0{n}</span>{t(`urgent.s${n}_t`)}
                                 </h3>
                                 <ul className="mt-3 grid gap-1.5 pl-7">

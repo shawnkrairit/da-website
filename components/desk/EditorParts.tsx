@@ -1,7 +1,8 @@
 'use client'
 
 import { ArrowDown, ArrowUp, Check, ExternalLink, Plus, X } from 'lucide-react'
-import { useEffect, useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState, useTransition, type KeyboardEvent } from 'react'
 import type { Outcome, Problem } from '@/app/admin/content-actions'
 import { STATE_LABEL, type ContentState } from '@/lib/content-admin'
 import type { Warning } from '@/lib/copy-check'
@@ -10,7 +11,8 @@ import { useConfirm } from './Confirm'
 
 /** The pieces the People and Insights editors are made of, in the back office's style. */
 
-export const inputCls = 'w-full rounded-[2px] border border-rule-strong bg-paper px-3 py-2.5 text-[0.9375rem] leading-relaxed outline-none placeholder:text-field focus:border-brand focus:ring-2 focus:ring-brand/15 disabled:bg-tint disabled:text-ink-soft'
+/** 16px on a touch screen, where a smaller field makes the phone zoom in; 15px with a mouse */
+export const inputCls = 'w-full rounded-[2px] border border-rule-strong bg-paper px-3 py-2.5 text-base pointer-fine:text-[0.9375rem] leading-relaxed outline-none placeholder:text-field focus:border-brand focus:ring-2 focus:ring-brand/15 disabled:bg-tint disabled:text-ink-soft'
 
 export function Card({ title, hint, children, id }: { title: string; hint?: React.ReactNode; children: React.ReactNode; id?: string }) {
     return (
@@ -40,12 +42,30 @@ export const LANGS: { key: Lang; label: string; name: string }[] = [
     { key: 'en', label: 'English', name: 'English' }, { key: 'th', label: 'ไทย', name: 'Thai' }, { key: 'cn', label: '中文', name: 'Chinese' },
 ]
 
+const STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+
+/**
+ * The keys of a group of role="radio" buttons, as screen readers announce them: the arrows choose the next or the
+ * one before, Home and End the first and last, and the focus goes with the choice. Put it on the role="radiogroup";
+ * only the chosen button is a Tab stop (tabIndex 0, the others -1).
+ */
+export function radioKeys(e: KeyboardEvent<HTMLElement>) {
+    if (!STEP[e.key] && e.key !== 'Home' && e.key !== 'End') return
+    const radios = [...e.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]:not(:disabled)')]
+    if (!radios.length) return
+    e.preventDefault()
+    const at = radios.indexOf(document.activeElement as HTMLElement)
+    const next = radios[e.key === 'Home' ? 0 : e.key === 'End' ? radios.length - 1 : (at + STEP[e.key] + radios.length) % radios.length]
+    next.focus()
+    next.click()
+}
+
 /** English, Thai or Chinese: which language the fields below are in. */
 export function LangSwitch({ lang, set }: { lang: Lang; set: (l: Lang) => void }) {
     return (
-        <div role="radiogroup" aria-label="Language to edit" className="inline-flex border border-rule-strong bg-paper p-0.5">
+        <div role="radiogroup" aria-label="Language to edit" onKeyDown={radioKeys} className="inline-flex border border-rule-strong bg-paper p-0.5">
             {LANGS.map(l => (
-                <button key={l.key} type="button" role="radio" aria-checked={lang === l.key} onClick={() => set(l.key)}
+                <button key={l.key} type="button" role="radio" aria-checked={lang === l.key} tabIndex={lang === l.key ? 0 : -1} onClick={() => set(l.key)}
                     className={`min-h-10 min-w-20 px-4 text-[0.9375rem] font-medium transition-colors ${lang === l.key ? 'bg-brand text-white' : 'text-ink-soft hover:text-ink'}`}>
                     {l.label}
                 </button>
@@ -78,6 +98,68 @@ export function ListEditor<T>({ items, set, blank, add, render, max = 12 }: {
                 </button>
             )}
         </div>
+    )
+}
+
+/** set while a confirmed leave goes ahead, so no other guard on the page asks again */
+let leaving = false
+
+/**
+ * While there are unsaved edits, leaving asks first. A link inside the back office opens the firm's panel ("Leave
+ * without saving?"); closing or reloading the tab gets the browser's own question.
+ */
+export function useLeaveGuard(dirty: boolean) {
+    const confirm = useConfirm()
+    const router = useRouter()
+    useEffect(() => {
+        if (!dirty) return
+        const unload = (e: BeforeUnloadEvent) => { if (!leaving) e.preventDefault() }
+        const click = async (e: MouseEvent) => {
+            if (leaving || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+            if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return
+            const to = new URL(a.href, location.href)
+            // another site or an email link, or a jump within this page: nothing here is lost
+            if (to.origin !== location.origin || (to.pathname === location.pathname && to.search === location.search)) return
+            // before the link, the menu highlight or the loading line react: the click waits for the answer
+            e.preventDefault()
+            e.stopImmediatePropagation()
+            if (!(await confirm({ title: 'Leave without saving?', body: 'Your changes on this page are not saved.', yes: 'Leave without saving', no: 'Stay on this page', danger: true }))) return
+            leaving = true
+            if (a.isConnected) a.click()
+            else router.push(`${to.pathname}${to.search}${to.hash}`)
+            setTimeout(() => { leaving = false }, 1000)
+        }
+        window.addEventListener('beforeunload', unload)
+        document.addEventListener('click', click, true)
+        return () => { window.removeEventListener('beforeunload', unload); document.removeEventListener('click', click, true) }
+    }, [dirty, confirm, router])
+}
+
+/** "Saved", with the tick that draws itself: the back office's one way of saying a change was kept. */
+export function SavedNote({ text }: { text: string }) {
+    return <span className="note-in inline-flex items-center gap-1.5 text-brand"><Check size={15} strokeWidth={2} aria-hidden className="tick-draw shrink-0" />{text}</span>
+}
+
+/** A note that clears itself after a moment: `say('Saved')`. */
+export function useSaid(ms = 2500) {
+    const [said, setSaid] = useState('')
+    const timer = useRef<number>(undefined)
+    useEffect(() => () => clearTimeout(timer.current), [])
+    const say = useCallback((text: string) => {
+        clearTimeout(timer.current)
+        setSaid(text)
+        if (text) timer.current = window.setTimeout(() => setSaid(''), ms)
+    }, [ms])
+    return [said, say] as const
+}
+
+/** The knob of an on/off switch: it slides on the click, before the server answers. */
+export function Knob({ on }: { on: boolean }) {
+    return (
+        <span className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${on ? 'bg-brand' : 'bg-rule-strong'}`}>
+            <span className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow-sm transition-transform duration-150 ease-out ${on ? 'translate-x-4' : ''}`} />
+        </span>
     )
 }
 
@@ -117,12 +199,6 @@ export function PublishPanel(p: PanelProps) {
         say(null)
         try { await f(); say(what ? { text: what, ok: true } : null) } catch (e) { say({ text: e instanceof Error && e.message.length < 120 ? e.message : 'That did not work. Try again, or sign in again.', ok: false }) }
     })
-    useEffect(() => {
-        if (!p.dirty) return
-        const stop = (e: BeforeUnloadEvent) => { e.preventDefault() }
-        window.addEventListener('beforeunload', stop)
-        return () => window.removeEventListener('beforeunload', stop)
-    }, [p.dirty])
     const [label, tone] = p.state ? STATE_LABEL[p.state] : ['Not saved yet', 'bg-stone text-ink-soft']
     const hasDraft = p.dirty || p.state === 'changed' || p.state === 'new'
     const primary = 'inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[2px] px-4 font-medium disabled:opacity-50'
@@ -162,9 +238,10 @@ export function PublishPanel(p: PanelProps) {
                             const path = p.preview!(r?.ok ? r.slug : p.slug ?? '')
                             if (w) w.location.href = `/admin/preview?path=${encodeURIComponent(path)}`
                         })} className={`${primary} text-brand underline decoration-gold underline-offset-4`}>
-                            <ExternalLink size={16} strokeWidth={1.75} aria-hidden />Preview on the website
+                            <ExternalLink size={16} strokeWidth={1.75} aria-hidden />{p.dirty ? 'Save and preview' : 'Preview on the website'}
                         </button>
                     )}
+                    {p.preview && p.dirty && <p className="text-sm text-ink-soft">Saves your changes as a draft first. Only the team sees it.</p>}
                     {p.canPublish && (
                         <button type="button" disabled={busy || !hasDraft} onClick={publish} className={`${primary} bg-brand text-white hover:bg-brand-hover`}>Publish</button>
                     )}

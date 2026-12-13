@@ -1,18 +1,19 @@
 /* ── The list of services: the title on a brass line, four photographs at the screen's edges on alternating
    sides, then the sectors. Final state by default; movement only where the browser can tie it to scrolling. */
 
-@keyframes rise { from { transform: translateY(112%); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes draw { from { transform: scaleX(0); } }
 @keyframes pan { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
 @keyframes settle { from { opacity: 0.16; transform: translateY(22px); } }
 
 /* ── 1. The opening */
 .opening { padding-block: clamp(12px, 1.6vw, 24px) clamp(20px, 2.4vw, 40px); }
-.title { margin-top: clamp(20px, 4vw, 64px); font-size: clamp(3rem, 0.5rem + 10.2vw, 12rem); line-height: 1; letter-spacing: -0.038em; font-weight: 500; margin-left: -0.045em; }
-:lang(th) .title { font-size: clamp(2.5rem, 0.75rem + 7vw, 8.5rem); line-height: 1.34; letter-spacing: 0; margin-left: 0; }
-:lang(zh-Hans) .title { font-size: clamp(3rem, 0.5rem + 9vw, 10rem); line-height: 1.14; letter-spacing: 0; margin-left: -0.03em; }
+.title { margin-top: clamp(20px, 4vw, 64px); font-size: var(--text-hero); line-height: 1; letter-spacing: -0.038em; font-weight: 500; margin-left: -0.045em; }
+:lang(th) .title { line-height: 1.34; letter-spacing: 0; margin-left: 0; }
+:lang(zh-Hans) .title { line-height: 1.14; letter-spacing: 0; margin-left: -0.03em; }
 .window { display: inline-block; max-width: 100%; padding-block: 0.16em; margin-block: -0.16em; clip-path: inset(0 -1em); vertical-align: bottom; }
-.rise { display: inline-block; max-width: 100%; animation: rise 1000ms var(--ease-out) 120ms both; }
+/* a page opened many times in a visit: the title is readable at once */
+.rise { display: inline-block; max-width: 100%; animation: rise 400ms var(--ease-out) 80ms both; }
 .opening :global(.hero-brass) { margin-top: clamp(16px, 2vw, 32px); }
 .foot { display: grid; gap: 16px clamp(32px, 5vw, 96px); padding-top: 20px; }
 .lead { max-width: 36em; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem); line-height: 1.5; color: var(--color-ink-soft); text-wrap: pretty; }
@@ -33,20 +34,21 @@
 .shot { display: none; }
 .words { display: grid; align-content: space-between; gap: clamp(24px, 4vw, 56px); padding: clamp(32px, 5vw, 56px) var(--gut) clamp(40px, 6vw, 72px); }
 .rule { width: 48px; height: 2px; margin-bottom: 18px; background: var(--color-gold); transform-origin: left; }
-.situation { font-size: clamp(2rem, 1.2rem + 2.9vw, 4.25rem); line-height: 1.06; letter-spacing: -0.028em; }
-:lang(th) .situation { font-size: clamp(1.75rem, 1.1rem + 1.9vw, 3.125rem); line-height: 1.36; letter-spacing: 0; }
-:lang(zh-Hans) .situation { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.5rem); line-height: 1.22; letter-spacing: 0; }
+.situation { font-size: var(--text-h2); line-height: 1.06; letter-spacing: -0.028em; }
+:lang(th) .situation { line-height: 1.36; letter-spacing: 0; }
+:lang(zh-Hans) .situation { line-height: 1.22; letter-spacing: 0; }
 .summary { margin-top: 12px; max-width: 34em; color: var(--color-ink-soft); text-wrap: pretty; }
 .services { border-top: 1px solid var(--color-rule-strong); }
 .service { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; min-height: 64px; padding-block: clamp(14px, 1.5vw, 24px); border-bottom: 1px solid var(--color-rule-strong); }
-.service::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--color-gold); transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out); }
-.serviceText { display: block; min-width: 0; transition: transform 500ms var(--ease-out); }
+/* the brass line draws in 280ms and goes in 180ms; the words and the arrow move in 220ms and come back in 160ms */
+.service::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--color-gold); transform: scaleX(0); transform-origin: left; transition: transform 180ms var(--ease-out); }
+.serviceText { display: block; min-width: 0; transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out); }
 .serviceName { display: block; font-size: clamp(1.375rem, 1rem + 1.15vw, 2.25rem); line-height: 1.16; letter-spacing: -0.018em; text-wrap: balance; }
 :lang(th) .serviceName, :lang(zh-Hans) .serviceName { font-size: clamp(1.25rem, 1rem + 0.85vw, 1.875rem); line-height: 1.4; letter-spacing: 0; }
 .serviceLine { display: none; margin-top: 5px; text-wrap: pretty; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-soft); }
 :lang(zh-Hans) .serviceLine { word-break: keep-all; overflow-wrap: anywhere; }
-.arrow { transition: transform 420ms var(--ease-out); }
-.service:focus-visible::after { transform: none; }
+.arrow { transition: transform 160ms var(--ease-out); }
+.service:focus-visible::after { transform: none; transition-duration: 280ms; }
 @media (min-width: 640px) { .serviceLine { display: block; } }
 @media (min-width: 1024px) {
     .panel { --lead: max(var(--gut), (100vw - max(1280px, min(84vw, 1600px))) / 2); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: clamp(560px, 100svh - var(--nav-h), 960px); }
@@ -56,14 +58,16 @@
     .panel:nth-of-type(odd) .words { padding-inline: var(--lead) clamp(40px, 5vw, 96px); }
 }
 @media (hover: hover) and (pointer: fine) {
-    .service:hover::after { transform: none; }
-    .service:hover .serviceText { transform: translateX(clamp(6px, 0.8vw, 14px)); }
-    .service:hover .arrow { transform: translateX(6px); }
+    .service:hover::after { transform: none; transition-duration: 280ms; }
+    .service:hover .serviceText { transform: translateX(clamp(6px, 0.8vw, 14px)); transition-duration: 220ms; }
+    .service:hover .arrow { transform: translateX(6px); transition-duration: 220ms; }
 }
+/* a touch screen: the row answers the finger at once, before the next page arrives */
+@media (pointer: coarse) { .service:active .serviceText { opacity: 0.7; transition-duration: 80ms; } }
 /* the service's own photograph, over its group's */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-    .shot { display: block; position: absolute; inset: 0; clip-path: inset(100% 0 0); transition: clip-path 800ms var(--ease-out); }
-    .shot img { transform: scale(1.1); transition: transform 1.2s var(--ease-out); }
+    .shot { display: block; position: absolute; inset: 0; clip-path: inset(100% 0 0); transition: clip-path 450ms var(--ease-out); }
+    .shot img { transform: scale(1.1); transition: transform 700ms var(--ease-out); }
     .panel:has([data-service='corporate']:is(:hover, :focus-visible)) [data-shot='corporate'],
     .panel:has([data-service='boi']:is(:hover, :focus-visible)) [data-shot='boi'],
     .panel:has([data-service='realestate']:is(:hover, :focus-visible)) [data-shot='realestate'],
@@ -90,12 +94,12 @@
 .sectorHead { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; padding-block: clamp(12px, 1.5vw, 22px); cursor: pointer; list-style: none; }
 .sectorHead::-webkit-details-marker { display: none; }
 .sectorHead svg { color: var(--color-ink-soft); }
-.sectorName { font-size: clamp(1.375rem, 1rem + 1.5vw, 2.5rem); line-height: 1.16; letter-spacing: -0.02em; font-weight: 400; transition: transform 500ms var(--ease-out); }
+.sectorName { font-size: clamp(1.375rem, 1rem + 1.5vw, 2.5rem); line-height: 1.16; letter-spacing: -0.02em; font-weight: 400; transition: transform 160ms var(--ease-out); }
 :lang(th) .sectorName, :lang(zh-Hans) .sectorName { font-size: clamp(1.25rem, 1rem + 1.05vw, 2rem); line-height: 1.42; letter-spacing: 0; font-weight: 400; }
 .sectorText { max-width: 58ch; padding-bottom: 26px; font-size: 1.0625rem; line-height: 1.6; color: var(--color-ink-soft); }
 :lang(th) .sectorText { line-height: 1.8; }
 @media (hover: hover) and (pointer: fine) {
-    .sectorHead:hover .sectorName { transform: translateX(clamp(4px, 0.6vw, 10px)); }
+    .sectorHead:hover .sectorName { transform: translateX(clamp(4px, 0.6vw, 10px)); transition-duration: 220ms; }
     .sectorHead:hover svg { color: var(--color-ink); }
 }
 

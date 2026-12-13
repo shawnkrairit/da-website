@@ -50,7 +50,7 @@ export default async function LegalPage() {
                     <section key={n} aria-labelledby={`notice-${n}`} className={s.notice}>
                         <span aria-hidden className={s.rule} />
                         <div className="grid grid-cols-1 gap-x-6 gap-y-3 pb-[clamp(40px,5vw,80px)] pt-[clamp(20px,2vw,28px)] lg:grid-cols-12">
-                            <h2 id={`notice-${n}`} className="text-[clamp(1.5rem,1.3rem+0.9vw,2.125rem)] leading-[1.2] lg:col-span-5">{t(`legal.s${n}_t`)}</h2>
+                            <h2 id={`notice-${n}`} className="text-title leading-[1.2] lg:col-span-5">{t(`legal.s${n}_t`)}</h2>
                             <p className="max-w-[60ch] text-[clamp(1.0625rem,1rem+0.35vw,1.25rem)] leading-[1.7] lg:col-span-7">{t(`legal.s${n}_d`)}</p>
                         </div>
                     </section>

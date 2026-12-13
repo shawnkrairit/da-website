@@ -31,7 +31,7 @@ function Title({ text, locale }: { text: string; locale: string }) {
 }
 
 /**
- * Sibling of the homepage opening: the title as wide as the page, a brass line drawn under it, a photograph
+ * Sibling of the homepage opening: the title at the page-title size, a brass line drawn under it, a photograph
  * of stone columns behind that sinks into the firm's green where the words stand.
  * CSS only: the words are in place before any script runs.
  */

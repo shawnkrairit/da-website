@@ -266,14 +266,15 @@ function Header({ menu }: { menu: SiteMenu }) {
                     </a>
                     <Link
                         href="/contact"
-                        className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-sm px-4 text-[0.9375rem] font-medium xl:px-5 transition-[background-color,color,scale] duration-150 ${EASE} active:scale-[0.97] ${overHero ? 'bg-white text-brand hover:bg-tint' : 'bg-brand text-white hover:bg-brand-hover'}`}
+                        className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-sm px-4 text-[0.9375rem] font-medium xl:px-5 transition-[background-color,color,scale] duration-150 ${EASE} active:scale-[0.97] ${overHero ? 'bg-white text-brand hover:bg-tint' : 'bg-brand text-white hover:bg-brand-hover'}`}
                     >
                         {t('nav.contact')}
                     </Link>
                 </div>
 
                 <div className="-mr-2.5 flex shrink-0 lg:hidden">
-                    <button {...searchProps} aria-label={t('search.label')} className="flex size-11 cursor-pointer items-center justify-center">
+                    {/* the open menu has its own, larger Search row: this one steps aside rather than offer it twice */}
+                    <button {...searchProps} aria-label={t('search.label')} className={`flex size-11 cursor-pointer items-center justify-center transition-[opacity,visibility] duration-150 ${EASE} ${open ? 'invisible opacity-0' : ''}`}>
                         <Search size={22} strokeWidth={1.5} aria-hidden />
                     </button>
                     <button
@@ -310,13 +311,12 @@ function Header({ menu }: { menu: SiteMenu }) {
                     <button
                         {...searchProps}
                         onFocus={undefined}
-                        className={`flex min-h-14 w-full cursor-pointer items-center justify-between border-b border-rule text-left font-heading text-2xl transition-[opacity,translate] duration-300 ${EASE} ${open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}
-                        style={{ transitionDelay: open ? '30ms' : '0ms' }}
+                        className={`flex min-h-14 w-full cursor-pointer items-center justify-between border-b border-rule text-left font-heading text-2xl transition-[opacity,translate] duration-200 ${EASE} ${open ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`}
                     >
                         {t('search.short')}
                         <Search size={22} strokeWidth={1.5} aria-hidden />
                     </button>
-                    <details className={`group border-b border-rule transition-[opacity,translate] duration-300 ${EASE} ${open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`} style={{ transitionDelay: open ? '60ms' : '0ms' }}>
+                    <details className={`group border-b border-rule transition-[opacity,translate] duration-200 ${EASE} ${open ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`} style={{ transitionDelay: open ? '20ms' : '0ms' }}>
                         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-heading text-2xl [&::-webkit-details-marker]:hidden">
                             {t('nav.expertise')}
                             <ChevronDown size={22} strokeWidth={1.5} aria-hidden className={`transition-transform duration-200 ${EASE} group-open:rotate-180`} />
@@ -343,13 +343,13 @@ function Header({ menu }: { menu: SiteMenu }) {
                             key={href}
                             href={href}
                             prefetch={open ? null : false}
-                            className={`flex min-h-14 items-center border-b border-rule font-heading text-2xl transition-[opacity,translate] duration-300 ${EASE} ${open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}
-                            style={{ transitionDelay: open ? `${105 + i * 45}ms` : '0ms' }}
+                            className={`flex min-h-14 items-center border-b border-rule font-heading text-2xl transition-[opacity,translate] duration-200 ${EASE} ${open ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`}
+                            style={{ transitionDelay: open ? `${40 + i * 20}ms` : '0ms' }}
                         >
                             {t(`nav.${key}`)}
                         </Link>
                     ))}
-                    <div className={`pt-6 transition-[opacity,translate] duration-300 ${EASE} ${open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`} style={{ transitionDelay: open ? '285ms' : '0ms' }}>
+                    <div className={`pt-6 transition-[opacity,translate] duration-200 ${EASE} ${open ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`} style={{ transitionDelay: open ? '120ms' : '0ms' }}>
                         <p className="text-[0.8125rem] font-medium text-ink-soft">{t('v3.online_title')}</p>
                         <ul className="mt-1">
                             {menu.online.map(p => (

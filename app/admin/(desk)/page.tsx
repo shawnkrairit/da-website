@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import type { Prisma } from '@/app/generated/prisma/client'
 import { Arrival, Arrivals } from '@/components/desk/DeskMotion'
-import { AutoRefresh, LiveSearch, RememberView } from '@/components/desk/ListTools'
+import { AutoRefresh, FilterSelect, LiveSearch, RememberView } from '@/components/desk/ListTools'
 import { STATUSES, ago, daysUntil, isStatus, refOf } from '@/lib/desk'
 import { routing } from '@/lib/routing'
 import { canSee, deskUser, waitingToPublish } from '@/lib/desk-session'
@@ -80,6 +80,7 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
     ].filter(Boolean).join(' ')
     const tabs = [...STATUSES, { key: 'all', name: 'All' }]
     const mine = departments.filter(d => canSee(me, d.key))
+    const depts = [{ key: '', name: 'All departments' }, ...mine]
 
     return (
         <div className="mx-auto max-w-6xl">
@@ -113,17 +114,21 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
             </div>
 
             <div className="mt-4 flex flex-col gap-3">
-                {mine.length > 1 && (
+                {mine.length > 1 && mine.length <= 4 && (
                     <nav aria-label="Department" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-                        {[{ key: '', name: 'All departments' }, ...mine].map(d => (
+                        {depts.map(d => (
                             <Link key={d.key} href={link({ dept: d.key })} aria-current={dept === d.key ? 'true' : undefined} className={chip(dept === d.key)}>{d.name}</Link>
                         ))}
                     </nav>
                 )}
-                <nav aria-label="Handled by" className="flex flex-wrap items-center gap-2">
-                    <span className="mr-1 text-sm text-ink-soft">Handled by</span>
-                    {WHO.map(w => <Link key={w.key} href={link({ who: w.key })} aria-current={who === w.key ? 'true' : undefined} className={chip(who === w.key)}>{w.name}</Link>)}
-                </nav>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                    {/* more than four departments (an admin sees them all): one list, beside "Handled by" */}
+                    {mine.length > 4 && <FilterSelect label="Department" value={dept} options={depts.map(d => ({ value: d.key, name: d.name, href: link({ dept: d.key }) }))} />}
+                    <nav aria-label="Handled by" className="flex flex-wrap items-center gap-2">
+                        <span className="mr-1 text-sm text-ink-soft">Handled by</span>
+                        {WHO.map(w => <Link key={w.key} href={link({ who: w.key })} aria-current={who === w.key ? 'true' : undefined} className={chip(who === w.key)}>{w.name}</Link>)}
+                    </nav>
+                </div>
             </div>
 
             <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

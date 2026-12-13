@@ -2,11 +2,12 @@
 
 import { Check, Pencil, Plus, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useRef, useState, useTransition } from 'react'
+import { useEffect, useOptimistic, useRef, useState, useTransition } from 'react'
+import { setInsightPublisher } from '@/app/admin/actions'
 import { deleteDepartment, saveDepartment, setAcknowledgement, setFromAddress, setRoute } from '@/app/admin/settings-actions'
 import { useConfirm } from './Confirm'
 import { foldAway, useArrived } from './DeskMotion'
-import { inputCls } from './EditorParts'
+import { Knob, SavedNote, inputCls, useLeaveGuard, useSaid } from './EditorParts'
 
 /** The editable parts of "Who gets emails". An admin edits; everyone else reads. */
 
@@ -48,12 +49,31 @@ export function DepartmentCard({ dept, sources, admin }: { dept: DepartmentView 
     const confirm = useConfirm()
     const arrived = useArrived(dept?.key ?? '')
     const card = useRef<HTMLElement>(null)
+    const heading = useRef<HTMLHeadingElement>(null)
+    // Edit (or Add a department): the focus goes back to it when the form closes
+    const opener = useRef<HTMLButtonElement>(null)
+    const back = useRef(false)
+    const [said, say] = useSaid()
+    const changed = open && JSON.stringify(form) !== JSON.stringify(dept ?? blank)
+    useLeaveGuard(changed)
+
+    useEffect(() => {
+        if (open) heading.current?.focus()
+        else if (back.current) { back.current = false; opener.current?.focus() }
+    }, [open])
+
+    const cancel = async () => {
+        if (changed && !(await confirm({ title: 'Close without saving?', body: 'Your changes to this department are not saved.', yes: 'Close without saving', no: 'Keep editing', danger: true }))) return
+        back.current = true; setOpen(false); setProblem(''); setForm(dept ?? blank)
+    }
     const save = () => start(async () => {
         setProblem('')
         const r = await saveDepartment(dept?.key ?? null, { name: form.name, senderName: form.senderName, sendTo: form.sendTo, copyTo: form.copyTo })
         if (!r.ok) { setProblem(r.message); return }
+        back.current = true
         setOpen(false)
         if (!dept) setForm(blank)
+        else say('Saved. Applies to the next enquiry.')
         router.refresh()
     })
     const remove = async () => {
@@ -68,7 +88,7 @@ export function DepartmentCard({ dept, sources, admin }: { dept: DepartmentView 
 
     if (!open) {
         if (!dept) return admin ? (
-            <button type="button" onClick={() => setOpen(true)} className="flex min-h-40 items-center justify-center gap-2 border border-dashed border-rule-strong bg-paper/60 font-medium text-brand hover:bg-paper">
+            <button ref={opener} type="button" onClick={() => setOpen(true)} className="flex min-h-40 items-center justify-center gap-2 border border-dashed border-rule-strong bg-paper/60 font-medium text-brand hover:bg-paper">
                 <Plus size={18} strokeWidth={1.75} aria-hidden />Add a department
             </button>
         ) : null
@@ -77,7 +97,7 @@ export function DepartmentCard({ dept, sources, admin }: { dept: DepartmentView 
                 <div className="flex items-start justify-between gap-3 border-b border-rule px-5 py-3.5">
                     <h3 className="font-medium">{dept.name}</h3>
                     {admin && (
-                        <button type="button" onClick={() => { setForm(dept); setOpen(true) }} aria-label={`Edit ${dept.name}`}
+                        <button ref={opener} type="button" onClick={() => { setForm(dept); setOpen(true) }} aria-label={`Edit ${dept.name}`}
                             className="-my-1.5 inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-brand"><Pencil size={14} strokeWidth={1.75} aria-hidden />Edit</button>
                     )}
                 </div>
@@ -86,14 +106,15 @@ export function DepartmentCard({ dept, sources, admin }: { dept: DepartmentView 
                     {dept.copyTo.length > 0 && <div><dt className="text-ink-soft">Copy to</dt><dd className="mt-0.5 space-y-0.5">{dept.copyTo.map(a => <p key={a} className="break-all">{a}</p>)}</dd></div>}
                     <div><dt className="text-ink-soft">From the website</dt><dd className="mt-0.5">{sources.length ? sources.join(', ') : <span className="text-ink-soft">Nothing yet</span>}</dd></div>
                 </dl>
+                {said && <p role="status" className="px-5 pb-4 text-sm"><SavedNote text={said} /></p>}
                 {problem && <p role="alert" className="note-in px-5 pb-4 text-sm text-[#8c1d18]">{problem}</p>}
             </section>
         )
     }
 
     return (
-        <section ref={card} className="border-2 border-brand bg-paper sm:col-span-2" aria-label={dept ? `Edit ${dept.name}` : 'New department'}>
-            <div className="border-b border-rule px-5 py-3.5"><h3 className="font-medium">{dept ? `Edit ${dept.name}` : 'New department'}</h3></div>
+        <section ref={card} className="note-in border-2 border-brand bg-paper sm:col-span-2" aria-label={dept ? `Edit ${dept.name}` : 'New department'}>
+            <div className="border-b border-rule px-5 py-3.5"><h3 ref={heading} tabIndex={-1} className="font-medium outline-none">{dept ? `Edit ${dept.name}` : 'New department'}</h3></div>
             <div className="space-y-5 px-5 py-5">
                 <label className="block"><span className="font-medium">Name</span><span className="block text-sm text-ink-soft">As the team sees it in the Inbox</span>
                     <input className={`${inputCls} mt-2`} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></label>
@@ -112,7 +133,7 @@ export function DepartmentCard({ dept, sources, admin }: { dept: DepartmentView 
                 {problem && <p role="alert" className="note-in border-l-2 border-[#b3261e] bg-[#fbeeec] px-3 py-2 text-sm text-[#8c1d18]">{problem}</p>}
                 <div className="flex flex-wrap items-center gap-3">
                     <button type="button" disabled={busy} onClick={save} className="inline-flex min-h-11 items-center rounded-[2px] bg-brand px-5 font-medium text-white hover:bg-brand-hover disabled:opacity-50">{busy ? 'Saving…' : dept ? 'Save' : 'Add the department'}</button>
-                    <button type="button" disabled={busy} onClick={() => { setOpen(false); setProblem(''); setForm(dept ?? blank) }} className="min-h-11 px-3 text-ink-soft hover:text-ink">Cancel</button>
+                    <button type="button" disabled={busy} onClick={cancel} className="min-h-11 px-3 text-ink-soft hover:text-ink">Cancel</button>
                     {dept && dept.key !== 'general' && <button type="button" disabled={busy} onClick={remove} className="ml-auto min-h-11 text-sm text-ink-soft underline underline-offset-4 hover:text-[#8c1d18]">Remove this department</button>}
                 </div>
             </div>
@@ -166,11 +187,37 @@ export function AcknowledgementSwitch({ on }: { on: boolean }) {
                 start(async () => { const r = await setAcknowledgement(next); if (!r.ok) setV(!next); router.refresh() })
             }}
             className="inline-flex min-h-9 items-center gap-2.5 disabled:opacity-60">
-            <span className={`relative h-6 w-10 rounded-full transition-colors ${v ? 'bg-brand' : 'bg-rule-strong'}`}>
-                <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow-sm transition-all ${v ? 'left-[18px]' : 'left-0.5'}`} />
-            </span>
+            <Knob on={v} />
             <span className={v ? 'font-medium' : 'text-ink-soft'}>{v ? 'On' : 'Off'}</span>
         </button>
+    )
+}
+
+/** Team page: whether someone who is not an admin publishes insights. The knob moves on the click; a refusal puts it back. */
+export function PublisherSwitch({ id, name, on }: { id: string; name: string; on: boolean }) {
+    const [shown, show] = useOptimistic(on)
+    const [problem, setProblem] = useState('')
+    const [busy, start] = useTransition()
+    return (
+        <>
+            <button type="button" role="switch" aria-checked={shown} aria-label={`${name} publishes insights`} aria-busy={busy}
+                onClick={() => {
+                    const next = !shown
+                    setProblem('')
+                    start(async () => {
+                        show(next)
+                        const fd = new FormData()
+                        fd.set('id', id); fd.set('on', next ? '1' : '')
+                        const r = await setInsightPublisher(fd).catch(() => ({ ok: false as const, message: 'Not changed: the connection or the server failed. Try again.' }))
+                        if (!r.ok) setProblem(r.message)
+                    })
+                }}
+                className="inline-flex min-h-9 items-center gap-2.5">
+                <Knob on={shown} />
+                <span className={shown ? 'font-medium' : 'text-ink-soft'}>{shown ? 'Yes' : 'No'}</span>
+            </button>
+            {problem && <p role="alert" className="note-in mt-1 w-full text-sm text-[#8c1d18]">{problem}</p>}
+        </>
     )
 }
 

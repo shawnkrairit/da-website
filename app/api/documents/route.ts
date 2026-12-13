@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { CHECKLISTS, itemOf } from '@/data/checklists'
 import { MAX_FILE, MAX_FILES, MAX_TOTAL, cleanName, fileSize, sniff } from '@/lib/documents'
-import { MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
+import { MESSAGE_MAX, MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
 import { isEmail } from '@/lib/email-rule'
 import { deliverEnquiry, type EnquiryFile } from '@/lib/enquiries'
 import { verifyTurnstile } from '@/lib/turnstile'
@@ -17,7 +17,7 @@ const fields = z.object({
     name: z.string().trim().min(1).max(200),
     email: z.string().max(220).refine(isEmail),
     phone: z.string().trim().max(40).refine(v => !v || isPhone(v)).optional(),
-    message: z.string().trim().min(MESSAGE_MIN).max(5000),
+    message: z.string().trim().min(MESSAGE_MIN).max(MESSAGE_MAX),
     consent: z.literal('true'),
     cfToken: z.string().min(1),
     locale: z.enum(['en', 'th', 'cn']).optional(),

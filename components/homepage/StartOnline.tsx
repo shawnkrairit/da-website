@@ -7,6 +7,9 @@ import { asLocale } from "@/data/services";
 import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
 import s from "./StartOnline.module.css";
 
+/** This section's photograph. InsightCards reads it, so the home page never shows one photo twice. */
+export const ONLINE_PHOTO = '/images/v3/stamp-seal.jpg';
+
 type L = { en: string; th: string; cn: string };
 /** Who each prescreen is for, in the words a client would use. */
 const FOR: Record<string, L> = {
@@ -28,7 +31,7 @@ async function StartOnline() {
     return (
         <section id="online" className={s.section}>
             <div className={s.photo}>
-                <Image src="/images/v3/stamp-seal.jpg" alt="" fill sizes="(min-width: 1024px) 80vw, 130vw" className="object-cover" />
+                <Image src={ONLINE_PHOTO} alt="" fill sizes="(min-width: 1024px) 80vw, 130vw" className="object-cover" />
             </div>
             <div className={s.text}>
                 <h2 className="text-h2">{t('v3.online_title')}</h2>

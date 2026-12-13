@@ -9,7 +9,7 @@ import InsightFeature from "@/components/insights/InsightFeature";
 import InsightLedger, { type LedgerRow, type LedgerTopic } from "@/components/insights/InsightLedger";
 import { topicPhoto } from "@/components/insights/photos";
 import { getContent } from "@/lib/content";
-import { articleDate, articleDay, articleMonth, articlePath, articleYear, wordsLang, type Topic } from "@/data/articles";
+import { articleDate, articleDay, articleMonth, articlePath, articlePhoto, articleYear, wordsLang, type Topic } from "@/data/articles";
 import { SERVICE_TERMS } from "@/data/search-terms";
 import { SERVICES, asLocale } from "@/data/services";
 import { metadataFor, pageTitle } from "@/lib/seo";
@@ -80,7 +80,7 @@ export default async function InsightsPage({ params, searchParams }: Props) {
                 <div className="wrap">
                     <h2 id="all-articles" className="section-rule mb-[clamp(24px,3vw,44px)] text-h2">{t('insights.all')}</h2>
                     {topic && <noscript><p className="mb-8"><Link href="/insight" className="inline-flex min-h-11 items-center font-medium underline underline-offset-[5px]">{t('insights.all')}</Link></p></noscript>}
-                    <InsightLedger rows={rows} topics={topics} featured={articlePath(newest)} />
+                    <InsightLedger rows={rows} topics={topics} featured={articlePath(newest)} featuredPhoto={articlePhoto(newest)} />
                 </div>
             </section>}
             <LibraryBand />

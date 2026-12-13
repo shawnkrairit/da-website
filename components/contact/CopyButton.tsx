@@ -20,11 +20,14 @@ type Props = {
 function CopyButton({ text, label, target, labelled = false, align = 'right' }: Props) {
     const t = useTranslations('Site.card')
     const [state, setState] = useState<'idle' | 'done' | 'blocked'>('idle')
+    // the last message stays in the note while it fades out
+    const [said, setSaid] = useState<'done' | 'blocked'>('done')
     const timer = useRef(0)
     useEffect(() => () => window.clearTimeout(timer.current), [])
 
     const show = (next: 'done' | 'blocked') => {
         setState(next)
+        setSaid(next)
         window.clearTimeout(timer.current)
         timer.current = window.setTimeout(() => setState('idle'), next === 'done' ? 2500 : 6000)
     }
@@ -58,12 +61,15 @@ function CopyButton({ text, label, target, labelled = false, align = 'right' }: 
                 </span>
                 {labelled && label}
             </button>
+            {/* the note eases in under the button and out again; the words are announced by the status beside it */}
             <span
-                role="status"
-                className={state === 'idle' ? 'sr-only' : `pointer-events-none absolute top-full z-10 w-max max-w-[15rem] rounded-sm bg-ink px-2.5 py-1 text-[0.8125rem] leading-snug text-white ${align === 'right' ? 'right-0' : 'left-0'}`}
+                aria-hidden
+                data-on={state !== 'idle' || undefined}
+                className={`pointer-events-none invisible absolute top-full z-10 w-max max-w-[15rem] -translate-y-1 rounded-sm bg-ink px-2.5 py-1 text-[0.8125rem] leading-snug text-white opacity-0 transition-[opacity,translate,visibility] duration-150 ease-out data-on:visible data-on:translate-y-0 data-on:opacity-100 data-on:duration-200 ${align === 'right' ? 'right-0' : 'left-0'}`}
             >
-                {state === 'idle' ? '' : t(state)}
+                {t(said)}
             </span>
+            <span role="status" className="sr-only">{state === 'idle' ? '' : t(state)}</span>
         </span>
     )
 }

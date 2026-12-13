@@ -15,7 +15,7 @@ export const stateOf = (r: Row): ContentState => r.hidden ? 'hidden' : !r.publis
 
 export const STATE_LABEL: Record<ContentState, [string, string]> = {
     live: ['On the website', 'bg-[#e6f0ea] text-brand'],
-    changed: ['Changes not published', 'bg-[#f6ecd9] text-[#6b4f1d]'],
+    changed: ['Waiting to publish', 'bg-[#f6ecd9] text-[#6b4f1d]'],
     new: ['Not published yet', 'bg-[#f6ecd9] text-[#6b4f1d]'],
     hidden: ['Hidden', 'bg-stone text-ink-soft'],
 }

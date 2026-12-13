@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { ViewTransition, type CSSProperties } from 'react'
 import { getTranslations } from 'next-intl/server'
 import Breadcrumb from '@/components/global/Breadcrumb'
+import SectionLink from '@/components/global/SectionLink'
 import type { LocaleKey } from '@/data/practices'
 import type { Prescreen } from '@/data/prescreens'
 import type { Service } from '@/data/services'
@@ -46,9 +47,9 @@ export default async function Opening({ service, locale, prescreens, hrefOf }: P
                 <div className={`hero-fade ${s.foot}`} style={{ '--step': -1 } as CSSProperties}>
                     <p className={s.line}>{keepNames(service.line[locale])}</p>
                     <div className={s.actions}>
-                        <a href="#enquire" className="btn inline-flex min-h-12 items-center justify-center rounded-sm bg-white px-6 font-medium text-brand hover:bg-tint">
+                        <SectionLink path={`/expertise/${service.slug}`} id="enquire" className="btn inline-flex min-h-12 items-center justify-center rounded-sm bg-white px-6 font-medium text-brand hover:bg-tint">
                             {t('service.discuss')}
-                        </a>
+                        </SectionLink>
                         {prescreens.length > 1 && <a href="#prescreen" className={ghost}>{t('prescreen.cta_choose')}</a>}
                         {prescreens.length === 1 && (
                             <Link href={hrefOf(prescreens[0])} className={ghost}>

@@ -2,19 +2,17 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Wordmark from "@/components/brand/Wordmark";
 import { CONTACT } from "@/data/contact";
-import { PRESCREENS } from "@/data/prescreens";
 import { asLocale } from "@/data/services";
 import { HeroFade, HeroPhoto } from "./HeroIntro";
 
-type L = { en: string; th: string; cn: string };
-/** A retiree searches for "retirement", not "LTR": give the LTR link those words. */
-const QUICK_LABEL: Record<string, L> = {
-    ltr: { en: 'LTR visa: long stay and retirement', th: 'วีซ่า LTR: พำนักระยะยาวและเกษียณ', cn: 'LTR 签证：长期居留与退休' },
-};
+/** The opening photograph. InsightCards reads it, so the home page never shows one photo twice. */
+export const HERO_PHOTO = '/images/v3/hero-bangkok.jpg';
 
 /**
  * Full-screen opening built on the firm's name: the logo at full width, a brass line, one sentence
- * about the firm and the actions (one on phones, plus direct links to the online enquiries from lg).
+ * about the firm and three actions: an enquiry, the firm, and the urgent link. The online starts and
+ * the service finder are one scroll below (Start online, What we do) and in the menu, so the first
+ * screen does not repeat them.
  * On an upright screen the skyline fills the upper part and the logo stands directly under it.
  * The header hides its own logo until this one has scrolled under it (Header looks for data-hero-mark).
  */
@@ -25,7 +23,7 @@ async function HeroSection() {
 
     return (
         <section className="on-photo relative -mt-(--nav-h) flex min-h-[100svh] items-end overflow-hidden bg-ink text-white">
-            <HeroPhoto src="/images/v3/hero-bangkok.jpg" alt={t('hero_alt')} />
+            <HeroPhoto src={HERO_PHOTO} alt={t('hero_alt')} />
             <div aria-hidden className="hero-shade absolute inset-0" />
 
             <div className="hero-inner wrap relative">
@@ -62,19 +60,6 @@ async function HeroSection() {
                         </Link>
                     </HeroFade>
                 </div>
-                <HeroFade step={5} className="max-lg:hidden">
-                    <nav aria-label={t('quick')} className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.9375rem]">
-                        <span className="text-white/75">{t('quick')}</span>
-                        {PRESCREENS.map(p => (
-                            <Link key={p.key} href={`/prescreen/${p.slug}`} className="inline-flex min-h-9 items-center text-white/90 underline decoration-white/40 underline-offset-[5px] transition-colors duration-150 hover:text-white hover:decoration-white">
-                                {QUICK_LABEL[p.key]?.[locale] ?? p.short[locale]}
-                            </Link>
-                        ))}
-                        <Link href="/start" className="inline-flex min-h-9 items-center text-white underline decoration-gold underline-offset-[5px] transition-colors duration-150 hover:decoration-white">
-                            {t('quick_find')}
-                        </Link>
-                    </nav>
-                </HeroFade>
             </div>
         </section>
     );

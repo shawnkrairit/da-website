@@ -1,11 +1,5 @@
 /* Service finder (/start). Steps change through React view transitions; reduced motion is handled in globals.css. */
 
-.finder-q { font-size: clamp(2.125rem, 1.1rem + 5vw, 4.25rem); outline: none; }
-:lang(th) .finder-q { font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem); }
-/* a Thai service name fills its line before it wraps: balancing splits compound words */
-:lang(th) .finder-name { font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem); text-wrap: wrap; }
-:lang(zh-Hans) .finder-q { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem); }
-
 /* the photo of an answer fades in over the step's own photo while the answer is hovered or focused */
 .finder-layer { opacity: 0; transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1) 140ms; }
 .finder-layer[data-layer="base"] { opacity: 1; transition: none; }

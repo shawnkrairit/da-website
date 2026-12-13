@@ -46,7 +46,7 @@ function AnswerRow({ answer, photo }: { answer: Answer; photo?: number }) {
                 scroll={answer.id ? false : undefined}
                 transitionTypes={answer.id ? ['finder-next'] : undefined}
                 data-photo={photo}
-                className="group relative flex min-h-18 items-center justify-between gap-6 py-3 sm:py-3.5 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100 active:bg-tint"
+                className="group relative flex min-h-14 items-center justify-between gap-6 py-3 sm:min-h-18 sm:py-3.5 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100 active:bg-tint"
             >
                 <span className="min-w-0 transition-[translate] duration-200 group-hover:translate-x-1.5">
                     <span className="block text-pretty text-[1.25rem] font-medium leading-snug sm:text-[1.5rem] sm:leading-tight">{answer.id ? <AnswerText id={answer.id}>{answer.label}</AnswerText> : answer.label}</span>
@@ -122,7 +122,7 @@ async function Finder({ state, locale }: { state: FinderState; locale: Locale })
                                 ))}
                                 {/* shade under the title: from the left on the low banner, from below on the tall photo */}
                                 <div aria-hidden className="absolute inset-0 z-2 max-sm:hidden bg-[linear-gradient(to_right,rgba(10,22,16,0.8),rgba(10,22,16,0.7)_50%,rgba(10,22,16,0.56)_78%,rgba(10,22,16,0.15))] lg:bg-[linear-gradient(to_top,rgba(10,22,16,0.84)_0%,rgba(10,22,16,0.62)_30%,rgba(10,22,16,0.12)_70%)]" />
-                                <h1 className="band-title relative z-3 max-w-[14em] p-5 text-[clamp(1.5rem,1.2rem+1.4vw,2.5rem)] max-sm:sr-only lg:p-8">{t('finder.title')}</h1>
+                                <h1 className="band-title relative z-3 max-w-[14em] p-5 text-title max-sm:sr-only lg:p-8">{t('finder.title')}</h1>
                             </div>
                         </ViewTransition>
                     </div>
@@ -138,7 +138,7 @@ async function Finder({ state, locale }: { state: FinderState; locale: Locale })
                             <div className={group ? 'mt-[clamp(20px,3.4vw,44px)]' : undefined}>
                                 {service ? <Result service={service} prescreen={need.prescreen} locale={locale} /> : (
                                     <>
-                                        <h2 id={QUESTION} tabIndex={-1} className="finder-q">{t(group ? 'finder.q_need' : 'finder.q_about')}</h2>
+                                        <h2 id={QUESTION} tabIndex={-1} className="text-title outline-none">{t(group ? 'finder.q_need' : 'finder.q_about')}</h2>
                                         <ul aria-labelledby={QUESTION} className="mt-[clamp(12px,1.8vw,24px)] border-t border-rule-strong">
                                             {[...answers, unsure].map(a => {
                                                 const photo = layers.findIndex(p => p.src === a.photo?.src);
@@ -169,7 +169,8 @@ async function Result({ service, prescreen: slug, locale }: { service: Service; 
         <>
             <h2 id={QUESTION} tabIndex={-1} className="outline-none">
                 <span className="block text-lead font-normal leading-normal tracking-normal text-ink-soft">{t('finder.result')}</span>
-                <span className="finder-name mt-1.5 block text-h2">{service.title[locale]}</span>
+                {/* a Thai service name fills its line before it wraps: balancing splits compound words */}
+                <span className="mt-1.5 block text-title [:lang(th)_&]:[text-wrap:wrap]">{service.title[locale]}</span>
             </h2>
             <p className="mt-4 max-w-[52ch] text-lead leading-[1.55] text-ink-soft">{unbroken(service.line[locale])}</p>
             <div className="mt-8 flex flex-wrap gap-3">

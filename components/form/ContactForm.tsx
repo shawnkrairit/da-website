@@ -14,13 +14,14 @@ import {
 } from '@/components/ui/select'
 import { CONTACT, telHref } from '@/data/contact'
 import type { PracticeArea } from '@/data/departments'
-import { MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
+import { MESSAGE_MAX, MESSAGE_MIN, isPhone } from '@/lib/contact-rules'
 import { isEmail } from '@/lib/email-rule'
 import { asLocale } from '@/lib/locale'
 import { DRAFT_NOTICE, type Draft } from '@/lib/mailto'
 import { plain } from '@/lib/plain'
 import { useAttention } from './Attention'
 import DraftActions, { nowrap } from './DraftActions'
+import SendLabel from './SendLabel'
 
 type FormData = {
     name: string
@@ -114,6 +115,11 @@ function ContactForm({ areas, defaultArea }: Props) {
         return isPhone(v) || t('err_phone')
     }
 
+    const checkMessage = (raw: string | undefined) => {
+        const n = raw?.trim().length ?? 0
+        return n < MESSAGE_MIN ? t('err_message') : n > MESSAGE_MAX ? t('err_message_long') : true
+    }
+
     const methodField = register('contactMethod')
     // the chosen service's mailbox: the draft goes there, and the form says so
     const area = useWatch({ control, name: 'practiceArea' })
@@ -122,6 +128,9 @@ function ContactForm({ areas, defaultArea }: Props) {
     const phoneNeeded = useWatch({ control, name: 'contactMethod' }) === 'phone'
     // arrow keys move between the radios, so only a tap or click sends focus on to the phone field
     const byPointer = useRef(false)
+    // a tap on the service list moves focus into it: leaving the button then is not leaving the field.
+    // Held here so Radix reports opening at once, before that focus moves
+    const [areaOpen, setAreaOpen] = useState(false)
 
     /** Nothing has gone: say so, with what they wrote as an email draft. */
     const notSent = (reason: NotSentReason) => { setStatus(reason); setAttempt(n => n + 1) }
@@ -225,6 +234,7 @@ function ContactForm({ areas, defaultArea }: Props) {
                                 autoComplete="name"
                                 enterKeyHint="next"
                                 placeholder={t('namePlaceholder')}
+                                maxLength={200}
                                 aria-required
                                 aria-invalid={!!errors.name}
                                 aria-describedby={errors.name ? `${ids.name}-err` : undefined}
@@ -234,7 +244,7 @@ function ContactForm({ areas, defaultArea }: Props) {
                         </Field>
                         <Field>
                             <FieldLabel htmlFor={ids.company} className={labelCls}><span>{t('company')} {optional}</span></FieldLabel>
-                            <Input id={ids.company} {...register('company')} autoComplete="organization" enterKeyHint="next" placeholder={t('companyPlaceholder')} className={inputCls} />
+                            <Input id={ids.company} {...register('company')} autoComplete="organization" enterKeyHint="next" placeholder={t('companyPlaceholder')} maxLength={200} className={inputCls} />
                         </Field>
                     </div>
 
@@ -287,11 +297,12 @@ function ContactForm({ areas, defaultArea }: Props) {
                                 rules={{ required: t('err_area') }}
                                 defaultValue={defaultArea ?? ''}
                                 render={({ field }) => (
-                                    <Select onValueChange={field.onChange} value={field.value}>
+                                    // checked when the list closes (after a choice, which Radix reports first), not when it opens
+                                    <Select onValueChange={field.onChange} value={field.value} open={areaOpen} onOpenChange={open => { setAreaOpen(open); if (!open) field.onBlur() }}>
                                         <SelectTrigger
                                             id={ids.area}
                                             ref={field.ref}
-                                            onBlur={field.onBlur}
+                                            onBlur={() => { if (!areaOpen) field.onBlur() }}
                                             aria-labelledby={ids.areaLabel}
                                             aria-required
                                             aria-invalid={!!errors.practiceArea}
@@ -302,7 +313,7 @@ function ContactForm({ areas, defaultArea }: Props) {
                                         </SelectTrigger>
                                         <SelectContent className="bg-paper border-rule">
                                             {areas.map(a => (
-                                                <SelectItem key={a.en} value={a.label}>{a.label}</SelectItem>
+                                                <SelectItem key={a.en} value={a.label} className="min-h-11 py-2.5 text-base">{a.label}</SelectItem>
                                             ))}
                                         </SelectContent>
                                     </Select>
@@ -343,7 +354,7 @@ function ContactForm({ areas, defaultArea }: Props) {
                         <FieldLabel htmlFor={ids.message} className={labelCls}>{t('message')}</FieldLabel>
                         <textarea
                             id={ids.message}
-                            {...register('message', { validate: v => v?.trim().length >= MESSAGE_MIN || t('err_message') })}
+                            {...register('message', { validate: checkMessage })}
                             rows={4}
                             placeholder={t('messagePlaceholder')}
                             className="min-h-34 w-full resize-y rounded-sm border border-field bg-paper px-3.5 py-3 text-base text-ink placeholder:text-[#6b776a] outline-none transition-[border-color,box-shadow] duration-150 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand aria-invalid:border-destructive"
@@ -367,6 +378,8 @@ function ContactForm({ areas, defaultArea }: Props) {
                                 onError={() => { setCfToken(null); setCheckFailed(true) }}
                                 onTimeout={() => { setCfToken(null); setCheckFailed(true) }}
                                 theme="light"
+                                // the check's own size from the start, so the consent box and Send do not move when it appears
+                                fixedSize={!checkFailed || checkLoaded}
                             />
                         )}
                         {checkNote && (
@@ -402,8 +415,9 @@ function ContactForm({ areas, defaultArea }: Props) {
                             aria-describedby={checkNote ? ids.checkFailed : needsCheck && !checkFailed ? ids.check : undefined}
                             className="h-12 w-full cursor-pointer rounded-sm px-6.5 text-base font-medium sm:w-fit"
                         >
-                            {status === 'loading' ? t('submitting') : t('submit')}
+                            <SendLabel busy={status === 'loading'} idle={t('submit')} sending={t('submitting')} />
                         </Button>
+                        <span role="status" className="sr-only">{status === 'loading' ? t('submitting') : ''}</span>
                         <p className="max-w-[36ch] text-[0.875rem] leading-normal text-ink-soft">{t('terms_line')}</p>
                     </div>
 

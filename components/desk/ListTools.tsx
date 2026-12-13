@@ -2,7 +2,7 @@
 
 import { LoaderCircle, Search, X } from 'lucide-react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useRef, useState, useTransition } from 'react'
+import { useEffect, useOptimistic, useRef, useState, useTransition } from 'react'
 
 /** The back office's lists filter themselves: no button to press, and they keep up with new arrivals. */
 
@@ -42,6 +42,24 @@ export function LiveSearch({ placeholder, label, className = '' }: { placeholder
                 </button>
             )}
         </div>
+    )
+}
+
+/** A filter with many choices as one list instead of a row of buttons: choosing one opens the list filtered by it. */
+export function FilterSelect({ label, value, options }: { label: string; value: string; options: { value: string; name: string; href: string }[] }) {
+    const router = useRouter()
+    // the choice shows at once, while the filtered list is on its way
+    const [shown, show] = useOptimistic(value)
+    const [pending, start] = useTransition()
+    return (
+        <select aria-label={label} value={shown} aria-busy={pending}
+            onChange={e => {
+                const o = options.find(x => x.value === e.target.value)
+                if (o) start(() => { show(o.value); router.replace(o.href, { scroll: false }) })
+            }}
+            className="h-10 max-w-full rounded-[2px] border border-rule-strong bg-paper px-3 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 pointer-fine:text-[0.9375rem]">
+            {options.map(o => <option key={o.value} value={o.value}>{o.name}</option>)}
+        </select>
     )
 }
 

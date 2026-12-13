@@ -40,6 +40,8 @@ type Props = {
     topics: LedgerTopic[]
     /** href of the article already shown large above the list: left out until a filter is on */
     featured: string
+    /** that article's photo, already on the page: a topic with the same photo shows its name without it (a photo shows once on a page) */
+    featuredPhoto?: string
 };
 
 const STEP = 20;
@@ -60,7 +62,7 @@ function holds(text: string, word: string) {
  * The published articles as a dated ledger, with a topic index and a word filter beside it. Every row is in the HTML.
  * The filter lives in the address (?topic=, ?q=, ?show=), so it is the same after Back and in a shared link.
  */
-function InsightLedger({ rows, topics, featured }: Props) {
+function InsightLedger({ rows, topics, featured, featuredPhoto }: Props) {
     const t = useTranslations('Site.insights');
     const tSite = useTranslations('Site');
     const address = useSearchParams();
@@ -101,6 +103,7 @@ function InsightLedger({ rows, topics, featured }: Props) {
     const rest = Math.min(STEP, found.length - shown);
     const label = (key: string) => topics.find(x => x.key === key)?.label ?? '';
     const chosen = topics.find(x => x.key === topic);
+    const pictured = chosen && chosen.photo !== featuredPhoto;
 
     // read out once the typing pauses, and only after the visitor has filtered
     const message = touched ? (total ? t('showing', { count: total }) : t('none')) : '';
@@ -255,16 +258,16 @@ function InsightLedger({ rows, topics, featured }: Props) {
             <div ref={list} className="min-w-0 scroll-mt-[calc(var(--nav-h)+16px)] lg:min-h-[70svh]">
                 <div key={topic} className={touched ? 'motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200' : undefined}>
                     {chosen && (
-                        <section aria-labelledby="topic-title" className="mb-12 grid grid-cols-1 overflow-hidden rounded-sm bg-brand text-white sm:min-h-52 sm:grid-cols-2">
+                        <section aria-labelledby="topic-title" className={`mb-12 grid grid-cols-1 overflow-hidden rounded-sm bg-brand text-white ${pictured ? 'sm:min-h-52 sm:grid-cols-2' : ''}`}>
                             <div className="on-dark relative order-2 flex flex-col justify-between gap-6 p-6 sm:order-1 sm:p-8">
                                 <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-gold" />
-                                <h2 id="topic-title" className="[text-wrap:pretty] text-[clamp(1.5rem,1.25rem+1vw,2.125rem)]">{chosen.label}</h2>
+                                <h2 id="topic-title" className="[text-wrap:pretty] text-title">{chosen.label}</h2>
                                 <Link href={chosen.href} className="group/service inline-flex min-h-11 w-fit items-center gap-2 font-medium underline decoration-white/40 decoration-1 underline-offset-[6px] hover:decoration-current">
                                     {tSite('explore.view')}
                                     <ArrowRight size={18} strokeWidth={1.5} aria-hidden className="transition-transform duration-200 group-hover/service:translate-x-1" />
                                 </Link>
                             </div>
-                            <div className="relative order-1 aspect-[5/2] overflow-hidden sm:order-2 sm:aspect-auto">
+                            {pictured && <div className="relative order-1 aspect-[5/2] overflow-hidden sm:order-2 sm:aspect-auto">
                                 <Image
                                     src={chosen.photo}
                                     alt=""
@@ -274,7 +277,7 @@ function InsightLedger({ rows, topics, featured }: Props) {
                                     style={{ objectPosition: chosen.focus }}
                                     className="object-cover motion-safe:animate-in motion-safe:duration-700 motion-safe:zoom-in-105"
                                 />
-                            </div>
+                            </div>}
                         </section>
                     )}
                     {years.map(year => {
@@ -301,7 +304,7 @@ function InsightLedger({ rows, topics, featured }: Props) {
                                                     <span aria-hidden className="text-[0.9375rem] leading-[1.75rem] whitespace-nowrap tabular-nums text-ink-soft max-sm:hidden">{r.day}</span>
                                                     <span aria-hidden className="text-[0.875rem] tabular-nums text-ink-soft sm:hidden">{r.short}</span>
                                                 </time>
-                                                <h3 lang={r.lang} className="max-w-[60ch] font-heading max-sm:col-span-2 max-sm:row-start-2 text-[1.125rem] leading-[1.4] tracking-[-0.01em] [text-wrap:pretty] sm:col-start-3 sm:row-start-1 sm:text-[1.1875rem] sm:leading-[1.75rem]">
+                                                <h3 lang={r.lang} className="line-clamp-4 max-w-[60ch] font-heading max-sm:col-span-2 max-sm:row-start-2 text-[1.125rem] leading-[1.4] tracking-[-0.01em] [text-wrap:pretty] sm:col-start-3 sm:row-start-1 sm:text-[1.1875rem] sm:leading-[1.75rem]">
                                                     <Link
                                                         href={r.href}
                                                         className="decoration-1 underline-offset-[5px] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-brand group-hover:underline"

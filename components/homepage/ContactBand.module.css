@@ -3,9 +3,10 @@
 .photo img { object-position: 50% 60%; }
 .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 22, 16, 0.92) 0%, rgba(10, 22, 16, 0.78) 20%, rgba(10, 22, 16, 0.52) 38%, rgba(10, 22, 16, 0.16) 58%, transparent 76%); }
 .inner { display: grid; gap: 28px 48px; padding-block: clamp(160px, 20vw, 320px) clamp(40px, 5vw, 88px); }
-.title { font-size: clamp(2.75rem, 1rem + 5.6vw, 6.5rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
-:global(:lang(th)) .title { font-size: clamp(2.25rem, 1rem + 4.4vw, 5rem); line-height: 1.35; letter-spacing: 0; font-weight: 400; }
-:global(:lang(zh-Hans)) .title { font-size: clamp(2.5rem, 1rem + 4.8vw, 5.5rem); line-height: 1.2; letter-spacing: 0; font-weight: 400; }
+/* the page's display size, at the weight of every other heading */
+.title { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.035em; font-weight: 500; }
+:global(:lang(th)) .title { line-height: 1.35; letter-spacing: 0; }
+:global(:lang(zh-Hans)) .title { line-height: 1.2; letter-spacing: 0; }
 .ways { display: grid; gap: 10px; justify-items: start; }
 @media (min-width: 1024px) { .inner { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
 /* upright screens: the towers above, and the dark rising with the words, whatever the height of the screen */

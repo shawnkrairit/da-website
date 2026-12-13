@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import Breadcrumb from "@/components/global/Breadcrumb";
+import SectionLink from "@/components/global/SectionLink";
 import AddressText from "@/components/contact/AddressText";
 import CallWindow from "@/components/contact/CallWindow";
 import CopyButton from "@/components/contact/CopyButton";
@@ -107,7 +108,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
 
                         <p className="mt-3"><Link href="/urgent" className="inline-flex min-h-11 items-center gap-2 font-medium text-brand underline decoration-rule-strong underline-offset-[5px] hover:decoration-current">{t('urgent.link')}<ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link></p>
                         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-                            <a href="#enquire" className="btn inline-flex min-h-12 items-center rounded-sm bg-brand px-6 font-medium text-white hover:bg-brand-hover">{t('contact.title')}</a>
+                            <SectionLink path="/contact" id="enquire" className="btn inline-flex min-h-12 items-center rounded-sm bg-brand px-6 font-medium text-white hover:bg-brand-hover">{t('contact.title')}</SectionLink>
                             <SaveContact className="inline-flex min-h-12 items-center gap-2.5 rounded-sm border border-rule-strong px-5 font-medium transition-colors duration-150 hover:border-brand lg:hidden" />
                             {SOCIAL.map(x => (
                                 <a key={x.label} href={x.href} target="_blank" rel="noopener" className={`inline-flex min-h-12 items-center gap-1.5 font-medium ${quiet}`}>

@@ -25,6 +25,7 @@
         "err_email": "请输入有效的电子邮件地址。",
         "err_area": "请选择服务",
         "err_message": "请用至少 10 个字符简述您的事项。",
+        "err_message_long": "请将留言缩短至 10,000 个字符以内。",
         "verify_first": "请等待上方的安全验证完成后再次发送。",
         "optional": "选填",
         "phone": "电话",

@@ -122,6 +122,7 @@ export default function Checklist({ checklist, mailbox, categories, initial, ite
         return () => io.disconnect()
     }, [])
 
+    const progress = labels.progress.replace('{done}', String(done)).replace('{total}', String(ids.length))
     const send: Chosen[] = current.groups.flatMap(g => g.items.filter(i => !i.info).flatMap(i => (mine[`${g.id}:${i.id}`] ?? []).map(file => ({ id: `${g.id}:${i.id}`, file }))))
 
     return (
@@ -134,7 +135,7 @@ export default function Checklist({ checklist, mailbox, categories, initial, ite
                             key={c.key}
                             href={`?for=${c.key}`}
                             aria-current={c.key === current.key ? 'true' : undefined}
-                            onClick={e => { e.preventDefault(); choose(c.key) }}
+                            onClick={e => { e.preventDefault(); choose(c.key); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest' }) }}
                             className={s.tab}
                         >
                             {c.name}
@@ -227,7 +228,8 @@ export default function Checklist({ checklist, mailbox, categories, initial, ite
                 <SendDocuments checklist={checklist} category={current.key} mailbox={mailbox} files={send} missing={ids.length - done} onSent={clear} />
                 {all.length > 0 && !sendInView && (
                     <div role="region" aria-label={t('bar_label')} className={s.sendBar}>
-                        <p>{t('bar_count', { n: all.length })}</p>
+                        {/* how far the list has come, as in the panel at its end; only the panel announces it */}
+                        <p>{progress}</p>
                         <a href="#send" className={s.sendBarBtn}>{t('bar_send')}</a>
                     </div>
                 )}
@@ -235,7 +237,7 @@ export default function Checklist({ checklist, mailbox, categories, initial, ite
 
             <aside className={s.aside}>
                 <div className={s.panel}>
-                    <p className={s.progress} aria-live="polite">{labels.progress.replace('{done}', String(done)).replace('{total}', String(ids.length))}</p>
+                    <p className={s.progress} aria-live="polite">{progress}</p>
                     <div className={s.meter} aria-hidden><span style={{ transform: `scaleX(${ids.length ? done / ids.length : 0})` }} /></div>
                     <p className={s.saved}>{labels.saved}</p>
                     <div className={s.tools}>

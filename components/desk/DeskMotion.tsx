@@ -1,19 +1,13 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
-import { ViewTransition, createContext, useContext, useState, type ComponentProps, type ReactNode } from 'react'
+import { createContext, useContext, useState, type ComponentProps, type ReactNode } from 'react'
 
-/** The back office's movement between pages and in its lists. Timings and styles: "Back office motion" in globals.css.
-    The loading line is components/global/PageProgress.tsx. */
+/** The back office's movement in its lists. Timings and styles: "Back office motion" in globals.css. Pages change
+    without a fade (they are opened many times a day): the menu highlight answers the click, and the loading line
+    (components/global/PageProgress.tsx) shows only when a page is slow. */
 
 const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)'
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-/** The old page fades out and the next fades in (the public site's page-out / page-in). Filters and refreshes do not. */
-export function DeskFade({ children }: { children: ReactNode }) {
-    const path = usePathname()
-    return <ViewTransition key={path} enter="page-in" exit="page-out" default="none">{children}</ViewTransition>
-}
 
 /* ── Lists: rows that arrived since the list was last shown slide in with a gold tint (new enquiries, a new department,
    a new line in Changes). The first showing of a list, and a change of filter, animate nothing. */

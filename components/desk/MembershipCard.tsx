@@ -2,11 +2,11 @@
 
 import { ArrowDown, ArrowUp, ImageOff, Pencil, Plus, Upload } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useRef, useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition } from 'react'
 import { deleteMembership, moveMembership, removeLogo, saveMembership, uploadLogo, type MembershipInput } from '@/app/admin/membership-actions'
 import { useConfirm } from './Confirm'
 import { foldAway, useArrived } from './DeskMotion'
-import { inputCls } from './EditorParts'
+import { SavedNote, inputCls, useLeaveGuard, useSaid } from './EditorParts'
 
 /** One membership: how it reads at a glance and, for an admin, the form that opens in its place. */
 
@@ -51,13 +51,32 @@ export function MembershipCard({ m, first, last, admin, services }: { m: Members
     const arrived = useArrived(m?.key ?? '')
     const card = useRef<HTMLElement>(null)
     const file = useRef<HTMLInputElement>(null)
+    const heading = useRef<HTMLHeadingElement>(null)
+    // Edit (or Add a membership): the focus goes back to it when the form closes
+    const opener = useRef<HTMLButtonElement>(null)
+    const back = useRef(false)
+    const [said, say] = useSaid()
+    const changed = open && JSON.stringify(form) !== JSON.stringify(m ? fromView(m) : blank)
+    useLeaveGuard(changed)
 
+    useEffect(() => {
+        if (open) heading.current?.focus()
+        else if (back.current) { back.current = false; opener.current?.focus() }
+    }, [open])
+
+    const close = () => { back.current = true; setOpen(false); setProblem(''); setAdvice(''); setForm(m ? fromView(m) : blank) }
+    const cancel = async () => {
+        if (changed && !(await confirm({ title: 'Close without saving?', body: 'Your changes to this membership are not saved.', yes: 'Close without saving', no: 'Keep editing', danger: true }))) return
+        close()
+    }
     const save = () => start(async () => {
         setProblem('')
         const r = await saveMembership(m?.key ?? null, form)
         if (!r.ok) { setProblem(r.message); return }
+        back.current = true
         setOpen(false)
         if (!m) setForm(blank)
+        else say(form.shown ? 'Saved. On the website now.' : 'Saved.')
         router.refresh()
     })
     const move = (by: -1 | 1) => m && start(async () => { await moveMembership(m.key, by); router.refresh() })
@@ -89,7 +108,7 @@ export function MembershipCard({ m, first, last, admin, services }: { m: Members
 
     if (!open) {
         if (!m) return admin ? (
-            <button type="button" onClick={() => setOpen(true)} className="flex min-h-20 w-full items-center justify-center gap-2 border border-dashed border-rule-strong bg-paper/60 font-medium text-brand hover:bg-paper">
+            <button ref={opener} type="button" onClick={() => setOpen(true)} className="flex min-h-20 w-full items-center justify-center gap-2 border border-dashed border-rule-strong bg-paper/60 font-medium text-brand hover:bg-paper">
                 <Plus size={18} strokeWidth={1.75} aria-hidden />Add a membership
             </button>
         ) : null
@@ -106,7 +125,7 @@ export function MembershipCard({ m, first, last, admin, services }: { m: Members
                             <span className="-my-1.5 -mr-2 flex shrink-0 items-center">
                                 <button type="button" disabled={busy || first} onClick={() => move(-1)} aria-label={`Move ${m.short} up`} className="inline-flex size-9 items-center justify-center text-ink-soft hover:text-ink disabled:opacity-30"><ArrowUp size={16} strokeWidth={1.75} /></button>
                                 <button type="button" disabled={busy || last} onClick={() => move(1)} aria-label={`Move ${m.short} down`} className="inline-flex size-9 items-center justify-center text-ink-soft hover:text-ink disabled:opacity-30"><ArrowDown size={16} strokeWidth={1.75} /></button>
-                                <button type="button" onClick={() => { setForm(fromView(m)); setOpen(true) }} aria-label={`Edit ${m.short}`} className="ml-1 inline-flex min-h-9 items-center gap-1.5 px-2 text-sm font-medium text-brand"><Pencil size={14} strokeWidth={1.75} aria-hidden />Edit</button>
+                                <button ref={opener} type="button" onClick={() => { setForm(fromView(m)); setOpen(true) }} aria-label={`Edit ${m.short}`} className="ml-1 inline-flex min-h-9 items-center gap-1.5 px-2 text-sm font-medium text-brand"><Pencil size={14} strokeWidth={1.75} aria-hidden />Edit</button>
                             </span>
                         )}
                     </div>
@@ -116,6 +135,7 @@ export function MembershipCard({ m, first, last, admin, services }: { m: Members
                         {logoChip}
                     </div>
                     {m.note && <p className="mt-2 line-clamp-2 text-sm text-[#6b4f1d]"><span className="font-medium">Note: </span>{m.note}</p>}
+                    {said && <p role="status" className="mt-2 text-sm"><SavedNote text={said} /></p>}
                 </div>
             </section>
         )
@@ -123,8 +143,8 @@ export function MembershipCard({ m, first, last, admin, services }: { m: Members
 
     const preview = { short: form.short || 'Short name', logo: m?.logo && form.logoCleared ? m.logo : null }
     return (
-        <section ref={card} className="border-2 border-brand bg-paper" aria-label={m ? `Edit ${m.short}` : 'New membership'}>
-            <div className="border-b border-rule px-5 py-3.5"><h3 className="font-medium">{m ? `Edit ${m.short}` : 'New membership'}</h3></div>
+        <section ref={card} className="note-in border-2 border-brand bg-paper" aria-label={m ? `Edit ${m.short}` : 'New membership'}>
+            <div className="border-b border-rule px-5 py-3.5"><h3 ref={heading} tabIndex={-1} className="font-medium outline-none">{m ? `Edit ${m.short}` : 'New membership'}</h3></div>
             <div className="grid gap-8 px-5 py-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
                 <div className="space-y-5">
                     <label className="block"><span className="font-medium">Short name</span><span className="block text-sm text-ink-soft">The letters people know it by, e.g. INTA. Shown when there is no logo, and read out for the logo.</span>
@@ -202,8 +222,8 @@ export function MembershipCard({ m, first, last, admin, services }: { m: Members
             <div className="space-y-3 border-t border-rule px-5 py-4">
                 {problem && <p role="alert" className={alert}>{problem}</p>}
                 <div className="flex flex-wrap items-center gap-3">
-                    <button type="button" disabled={busy} onClick={save} className="inline-flex min-h-11 items-center rounded-[2px] bg-brand px-5 font-medium text-white hover:bg-brand-hover disabled:opacity-50">{busy ? 'Saving…' : m ? 'Save' : 'Add the membership'}</button>
-                    <button type="button" disabled={busy} onClick={() => { setOpen(false); setProblem(''); setAdvice(''); setForm(m ? fromView(m) : blank) }} className="min-h-11 px-3 text-ink-soft hover:text-ink">{m ? 'Close' : 'Cancel'}</button>
+                    <button type="button" disabled={busy} onClick={save} className="inline-flex min-h-11 items-center rounded-[2px] bg-brand px-5 font-medium text-white hover:bg-brand-hover disabled:opacity-50">{busy ? 'Saving…' : !m ? 'Add the membership' : form.shown ? 'Save to the website' : 'Save'}</button>
+                    <button type="button" disabled={busy} onClick={cancel} className="min-h-11 px-3 text-ink-soft hover:text-ink">Cancel</button>
                     {m && <button type="button" disabled={busy} onClick={remove} className="ml-auto min-h-11 text-sm text-ink-soft underline underline-offset-4 hover:text-[#8c1d18]">Remove this membership</button>}
                 </div>
                 {m && <p className="text-sm text-ink-soft">Saving puts the change on the website at once. A logo upload is kept as soon as it is chosen.</p>}

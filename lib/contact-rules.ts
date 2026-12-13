@@ -3,3 +3,6 @@ export const isPhone = (v: string) => v.length <= 40 && (v.normalize('NFKC').mat
 
 /** The shortest message worth sending; spaces around it do not count. */
 export const MESSAGE_MIN = 10
+
+/** The longest: a few pages of text, more than any enquiry needs. The forms say so before the server refuses it. */
+export const MESSAGE_MAX = 10_000

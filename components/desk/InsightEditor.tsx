@@ -8,7 +8,7 @@ import type { Article, Topic } from '@/data/articles'
 import { TEXT_HELP, blocksToText, slugify, textToBlocks } from '@/lib/article-text'
 import { checkArticle, type ContentState } from '@/lib/content-admin'
 import { searchCheckArticle } from '@/lib/search-check'
-import { Card, Field, ListEditor, PublishPanel, inputCls, type HistoryItem } from './EditorParts'
+import { Card, Field, ListEditor, PublishPanel, inputCls, radioKeys, useLeaveGuard, type HistoryItem } from './EditorParts'
 
 /** The article as the form holds it: each section's text as one piece of plain text (lib/article-text.ts). */
 type Form = Omit<Article, 'sections'> & { sections: { id?: string; title: string; text: string }[] }
@@ -58,6 +58,7 @@ export default function InsightEditor({ slug, initial, state, canPublish, histor
     const [problems, setProblems] = useState<Problem[]>([])
     const [ownSlug, setOwnSlug] = useState(false)
     const dirty = JSON.stringify(form) !== saved
+    useLeaveGuard(dirty)
     const built = useMemo(() => toArticle(form), [form])
     const warnings = useMemo(() => checkArticle(built.article), [built])
     const search = useMemo(() => searchCheckArticle(built.article, titles, !slug), [built, titles, slug])
@@ -87,6 +88,9 @@ export default function InsightEditor({ slug, initial, state, canPublish, histor
     }
 
     const [main, ...more] = form.topics
+    // the part of the top photo kept in view, as percentages across and down
+    const [fx, fy] = (form.focus ?? '50% 50%').split(' ').map(v => parseFloat(v) || 0)
+    const pct = (v: number) => Math.min(100, Math.max(0, Math.round(v)))
     const authorsLeft = people.filter(p => !form.authors.includes(p.slug))
     const nameOf = (s: string) => people.find(p => p.slug === s)?.name ?? s
 
@@ -96,7 +100,7 @@ export default function InsightEditor({ slug, initial, state, canPublish, histor
                 <p className="text-sm text-ink-soft">Insights are written in English. The Thai and Chinese pages show the English text.</p>
 
                 <Card id="opening" title="Title and opening">
-                    <Field label="Title"><input className={`${inputCls} text-lg`} value={form.title} onChange={e => set({ title: e.target.value })} /></Field>
+                    <Field label="Title" hint={form.title.length > 110 ? `${form.title.length} characters. Titles over about 110 characters run to many lines on phones and are cut short in the homepage card and the insights list.` : undefined}><input className={`${inputCls} text-lg`} value={form.title} onChange={e => set({ title: e.target.value })} /></Field>
                     {!slug && (
                         <Field label="Web address" hint="Made from the title. It cannot change once saved.">
                             <div className="flex items-center gap-1 text-[0.9375rem]"><span className="text-ink-soft">/insight/</span>
@@ -145,12 +149,22 @@ export default function InsightEditor({ slug, initial, state, canPublish, histor
                     )}
                 </Card>
 
-                <Card id="photo" title="Photo" hint="Shown large at the top. Click the photo to choose the part that must stay in view on a phone.">
+                <Card id="photo" title="Photo" hint="Shown large at the top. Click the photo, or use the arrow keys, to choose the part that must stay in view on a phone.">
                     {form.photo && (
-                        <button type="button" className="relative block aspect-[16/7] w-full overflow-hidden bg-stone" aria-label="Choose the part of the photo to keep in view"
+                        <button type="button" className="relative block aspect-[16/7] w-full overflow-hidden bg-stone"
+                            aria-label={`Part kept in view: ${pct(fx)}% across, ${pct(fy)}% down. Click the photo, or use the arrow keys, to move it.`}
                             onClick={e => {
+                                // Enter or Space has no pointer position: the arrow keys move the point instead
+                                if (e.detail === 0) return
                                 const r = e.currentTarget.getBoundingClientRect()
-                                set({ focus: `${Math.round(((e.clientX - r.left) / r.width) * 100)}% ${Math.round(((e.clientY - r.top) / r.height) * 100)}%` })
+                                set({ focus: `${pct(((e.clientX - r.left) / r.width) * 100)}% ${pct(((e.clientY - r.top) / r.height) * 100)}%` })
+                            }}
+                            onKeyDown={e => {
+                                const by = e.shiftKey ? 1 : 5
+                                const d = ({ ArrowLeft: [-by, 0], ArrowRight: [by, 0], ArrowUp: [0, -by], ArrowDown: [0, by] } as Record<string, [number, number]>)[e.key]
+                                if (!d) return
+                                e.preventDefault()
+                                set({ focus: `${pct(fx + d[0])}% ${pct(fy + d[1])}%` })
                             }}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={photoUrl(form.photo)} alt="" className="absolute inset-0 size-full object-cover" style={{ objectPosition: form.focus ?? '50% 50%' }} />
@@ -198,9 +212,10 @@ export default function InsightEditor({ slug, initial, state, canPublish, histor
 
 function Photos({ photos, chosen, choose, label }: { photos: string[]; chosen: string; choose: (p: string) => void; label: string }) {
     return (
-        <div role="radiogroup" aria-label={label} className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-            {photos.map(p => (
+        <div role="radiogroup" aria-label={label} onKeyDown={radioKeys} className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+            {photos.map((p, i) => (
                 <button key={p} type="button" role="radio" aria-checked={chosen === p} aria-label={p.replace(/-/g, ' ')} onClick={() => choose(p)}
+                    tabIndex={chosen === p || (i === 0 && !photos.includes(chosen)) ? 0 : -1}
                     className={`relative aspect-[4/3] overflow-hidden outline-offset-2 ${chosen === p ? 'outline-2 outline-brand' : 'opacity-80 hover:opacity-100'}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={photoUrl(p)} alt="" loading="lazy" className="size-full object-cover" />

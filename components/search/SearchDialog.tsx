@@ -192,8 +192,9 @@ function Body({ menu, onGo, items }: { menu: SiteMenu; onGo: () => void; items: 
                 <p role="status" className="sr-only">{status}</p>
             </form>
 
-            {/* scrolling the results puts a phone's keyboard away */}
-            <div key={view} className={`wrap pb-[35svh] pt-8 lg:pb-12 lg:pt-10 ${RISE}`} onTouchMove={() => { if (document.activeElement === input.current) input.current?.blur() }}>
+            {/* scrolling the results puts a phone's keyboard away. It rises once, as the dialog opens: what typing
+                changes underneath appears in place, so nothing moves while it is being read. */}
+            <div className={`wrap pb-[35svh] pt-8 lg:pb-12 lg:pt-10 ${RISE}`} onTouchMove={() => { if (document.activeElement === input.current) input.current?.blur() }}>
                 {view === 'empty' && <Empty go={go} menu={menu} />}
 
                 {view === 'results' && found && (
@@ -201,9 +202,15 @@ function Body({ menu, onGo, items }: { menu: SiteMenu; onGo: () => void; items: 
                 )}
 
                 {view === 'none' && (
-                    <p className="max-w-[40ch] text-h3 leading-[1.5]">
-                        {t.rich('search.none', { link: c => <Link data-result href="/contact#enquire" prefetch={false} onClick={go('/contact#enquire')} className="inline-flex min-h-11 items-center whitespace-nowrap underline decoration-gold decoration-2 underline-offset-[6px] hover:decoration-current">{c}</Link> })}
-                    </p>
+                    <>
+                        <p className="max-w-[40ch] text-h3 leading-[1.5]">
+                            {t.rich('search.none', { link: c => <Link data-result href="/contact#enquire" prefetch={false} onClick={go('/contact#enquire')} className="inline-flex min-h-11 items-center whitespace-nowrap underline decoration-gold decoration-2 underline-offset-[6px] hover:decoration-current">{c}</Link> })}
+                        </p>
+                        {/* nothing matched: the places to start that showed before typing, so there is always a next step */}
+                        <div className="mt-10 border-t border-rule pt-8">
+                            <Empty go={go} menu={menu} />
+                        </div>
+                    </>
                 )}
 
                 {view === 'failed' && (
@@ -269,7 +276,7 @@ function Results({ found, opened, go, onShowAll }: ResultsProps) {
                         <div className="lg:col-span-10">
                             <ul className="border-t border-rule">
                                 {shown.map(r => (
-                                    <li key={`${r.href} ${r.title}`} className="animate-in border-b border-rule fade-in-0 duration-[160ms]">
+                                    <li key={`${r.href} ${r.title}`} className="border-b border-rule">
                                         <Result record={r} tokens={found.tokens} go={go} />
                                     </li>
                                 ))}

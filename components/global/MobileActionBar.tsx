@@ -10,12 +10,14 @@ import SectionLink from './SectionLink'
 const QUIET = ['/about', '/about/founder']
 /** A person's page has that person's own email and phone on it. */
 const PERSON = '/about/people/'
+/** The service finder: its answers fill a phone's screen, and its result has its own call and enquiry links. */
+const FINDER = '/start'
 
-/** Fixed bar on phones so calling, emailing or enquiring is always one tap away. Hidden inside prescreens and on QUIET pages. */
+/** Fixed bar on phones so calling, emailing or enquiring is always one tap away. Hidden inside prescreens, the finder and on QUIET pages. */
 function MobileActionBar({ mailboxes }: { mailboxes: Record<string, string> }) {
     const t = useTranslations('Site.mobile')
     const pathname = usePathname()
-    if (pathname.startsWith('/prescreen/') || pathname.startsWith(PERSON) || QUIET.includes(pathname)) return null
+    if (pathname.startsWith('/prescreen/') || pathname.startsWith(PERSON) || pathname === FINDER || QUIET.includes(pathname)) return null
     // each segment runs to the bottom edge; its content sits above the iPhone home indicator
     const cls = 'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 pb-[env(safe-area-inset-bottom)] text-[0.8125rem] font-medium transition-colors duration-100'
     const careers = pathname === '/careers'

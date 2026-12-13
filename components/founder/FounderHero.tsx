@@ -14,7 +14,7 @@ const RANK = { en: 'Prof.', th: 'ศาสตราจารย์พิเศ�
 const CROP = 955
 const crop = { '--crop': `${FOUNDER_CUTOUT.width} / ${CROP}` } as CSSProperties
 
-/** The portrait stands on the lower edge of the section; the name, monumental, runs up to it and drifts behind it. */
+/** The portrait stands on the lower edge of the section; the name, at the hero size of the other landing pages, stands beside it and drifts as the page scrolls. */
 export default async function FounderHero() {
     const [t, raw] = await Promise.all([getTranslations('Site'), getLocale()])
     const locale = asLocale(raw)
