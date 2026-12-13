@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { asLocale } from "@/data/services";
 import { getMemberships } from "@/lib/memberships";
 import MembershipLogo from "@/components/global/MembershipLogo";
+import BoiLogo from "@/components/global/BoiLogo";
 
 type L = { en: string; th: string; cn: string };
 type Item = { name: L; gloss: L };
@@ -32,16 +33,19 @@ async function Credentials() {
 
     return (
         <section aria-label={t('glance')} className="bg-paper">
-            <div className="wrap grid grid-cols-1 gap-x-[clamp(32px,4vw,72px)] gap-y-7 border-b border-rule py-[clamp(28px,3vw,44px)] lg:grid-cols-[minmax(0,3fr)_minmax(0,10fr)]">
-                <p className="border-l-2 border-gold pl-5 lg:self-start">
+            <div className="wrap grid grid-cols-1 gap-x-[clamp(32px,4vw,72px)] gap-y-7 border-b border-rule py-[clamp(28px,3vw,44px)] lg:grid-cols-[minmax(0,3fr)_minmax(0,10fr)] lg:gap-y-3">
+                {/* on wide screens the listing sits in the row of the logos, its gold rule starting at their top rule */}
+                <p className={`border-l-2 border-gold pl-5 lg:self-start lg:pt-4 ${members.length > 0 ? 'lg:col-start-1 lg:row-start-2' : ''}`}>
+                    {/* the Board's mark, at the height of the membership logos */}
+                    <span className="mb-3 block h-10 py-0.5 sm:h-12"><BoiLogo /></span>
                     <span className={`${name} text-brand`}>{LISTING.name[locale]}</span>
                     <span className={gloss}>{LISTING.gloss[locale]}</span>
                 </p>
                 {members.length > 0 && (
-                    <div className="lg:-mt-1">
-                        <h2 id="memberships" className="text-[0.9375rem] font-normal leading-[1.5] tracking-normal text-ink-soft">{t('memberships')}</h2>
+                    <div className="lg:contents">
+                        <h2 id="memberships" className="text-[0.9375rem] font-normal leading-[1.5] tracking-normal text-ink-soft lg:col-start-2 lg:row-start-1">{t('memberships')}</h2>
                         <ul aria-labelledby="memberships" style={{ '--n': members.length } as CSSProperties}
-                            className={`mt-3 border-t border-rule sm:grid sm:grid-cols-3 sm:gap-x-6 sm:gap-y-5 sm:pt-4 ${cols}`}>
+                            className={`mt-3 border-t border-rule sm:grid sm:grid-cols-3 sm:gap-x-6 sm:gap-y-5 sm:pt-4 lg:col-start-2 lg:row-start-2 lg:mt-0 ${cols}`}>
                             {members.map(m => (
                                 <li key={m.key} className="max-sm:grid max-sm:grid-cols-[9.25rem_1fr] max-sm:items-center max-sm:gap-x-3 max-sm:border-b max-sm:border-rule max-sm:py-2.5 max-sm:last:border-b-0 max-sm:last:pb-0">
                                     {m.logo

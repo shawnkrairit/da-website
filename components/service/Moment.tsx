@@ -6,6 +6,7 @@ import type { LocaleKey } from '@/data/practices'
 import type { Service } from '@/data/services'
 import { TRUST } from '@/data/trust'
 import { getMemberships } from '@/lib/memberships'
+import BoiLogo from '@/components/global/BoiLogo'
 import { keepNames } from './keep'
 import { SERVICE_PHOTOS } from './photos'
 import s from './service.module.css'
@@ -47,7 +48,12 @@ export default async function Moment({ service, locale }: { service: Service; lo
                 )}
                 {(trust?.listing || members.length > 0) && (
                     <ul className={s.trust}>
-                        {trust?.listing && <li className={s.listing}>{keepNames(trust.listing[locale])}</li>}
+                        {trust?.listing && (
+                            <li className={s.listing}>
+                                <div className={s.plate}><BoiLogo /></div>
+                                <p>{keepNames(trust.listing[locale])}</p>
+                            </li>
+                        )}
                         {members.map(m => (
                             <li key={m.key}>
                                 <span>{m.short}</span>

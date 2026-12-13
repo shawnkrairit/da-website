@@ -254,7 +254,9 @@
 /* ── 7. Memberships, and the listing beside them */
 .members { display: grid; gap: clamp(28px, 4vw, 56px) clamp(32px, 5vw, 96px); }
 .memberTitle { text-wrap: balance; }
-.listing > p:first-child { color: var(--color-ink-soft); font-size: 0.9375rem; }
+/* the Board's mark over the listing, a little taller than a membership logo */
+.listingLogo { display: block; height: 52px; margin-bottom: 18px; }
+.listing > p:first-of-type { color: var(--color-ink-soft); font-size: 0.9375rem; }
 .listing > p:last-child { margin-top: 6px; font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); line-height: 1.35; letter-spacing: -0.012em; text-wrap: balance; }
 :lang(th) .listing > p:last-child, :lang(zh-Hans) .listing > p:last-child { line-height: 1.55; letter-spacing: 0; font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem); }
 .memberList { border-top: 1px solid var(--color-gold); }

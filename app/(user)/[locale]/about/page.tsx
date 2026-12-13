@@ -17,6 +17,7 @@ import { GROUPS, asLocale, type GroupKey } from '@/data/services'
 import { TRUST } from '@/data/trust'
 import { getMemberships } from '@/lib/memberships'
 import MembershipLogo from '@/components/global/MembershipLogo'
+import BoiLogo from '@/components/global/BoiLogo'
 import LibraryLink from '@/components/library/LibraryLink'
 import { Link } from '@/i18n/navigation'
 import { metadataFor } from '@/lib/seo'
@@ -212,6 +213,7 @@ export default async function AboutPage() {
                         ))}
                     </Stagger>
                     <div className={s.listing}>
+                        <span className={s.listingLogo}><BoiLogo /></span>
                         <p>{t('fact_boi')}</p>
                         <p>{unbroken(TRUST.immigration.listing?.[locale] ?? '')}</p>
                     </div>
