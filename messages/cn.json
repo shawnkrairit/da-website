@@ -97,7 +97,9 @@
         },
         "proof": {
             "memberships": "本所及本所人员的会员资格",
-            "glance": "本所概览"
+            "glance": "本所概览",
+            "pause": "暂停",
+            "play": "继续"
         },
         "sectors": {
             "title": "服务行业",

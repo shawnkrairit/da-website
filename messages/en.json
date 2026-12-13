@@ -97,7 +97,9 @@
         },
         "proof": {
             "memberships": "Memberships of the firm and its people",
-            "glance": "The firm at a glance"
+            "glance": "The firm at a glance",
+            "pause": "Pause",
+            "play": "Play"
         },
         "sectors": {
             "title": "Sectors we serve",

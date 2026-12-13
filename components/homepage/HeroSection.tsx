@@ -9,7 +9,8 @@ import { HeroFade, HeroPhoto } from "./HeroIntro";
 export const HERO_PHOTO = '/images/v3/hero-bangkok.jpg';
 
 /**
- * Full-screen opening built on the firm's name: the logo at full width, a brass line, one sentence
+ * Full-screen opening built on the firm's name: the logo centred across most of the width (all of it on a phone), a brass line
+ * drawn out from the centre under it, one sentence
  * about the firm and three actions: an enquiry, the firm, and the urgent link. The online starts and
  * the service finder are one scroll below (Start online, What we do) and in the menu, so the first
  * screen does not repeat them.
@@ -31,7 +32,7 @@ async function HeroSection() {
                     <span className="sr-only">{[name, CONTACT.descriptor[locale]].filter(Boolean).join(locale === 'cn' ? '，' : ', ')}</span>
                     <Wordmark className="hero-mark" />
                 </h1>
-                <div aria-hidden className="hero-brass mt-[clamp(20px,2.6vw,40px)]" />
+                <div aria-hidden className="hero-brass mt-[clamp(20px,2.6vw,40px)]" style={{ transformOrigin: "center" }} />
                 <div className="mt-[clamp(20px,2.4vw,36px)] grid gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
                     <HeroFade step={3}>
                         {/* the logo is in Latin letters: a Thai reader gets the firm's Thai name too (the h1 has it for screen readers) */}
