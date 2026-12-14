@@ -33,6 +33,10 @@ export const SERVICE_TERMS: Record<string, string[]> = {
         'retirement', 'digital nomad', 'expat', 'relocation', 'immigration bureau',
         'วีซ่า', 'ใบอนุญาตทำงาน', 'เวิร์คเพอร์มิต', 'ตม.', 'รายงานตัว', 'ต่างชาติ', 'เกษียณ', 'ต่างด้าว', 'แรงงานต่างด้าว',
         '签证', '工作证', '工作许可', '工签', '移民局', '报到', '养老', '长期居留', '外派', '工作签证', '劳务签', '回头签', '再入境许可', '退休签证', '续签',
+        'spouse visa', 'marriage visa', 'thai wife', 'thai husband', 'Non-O', 'Non O', 'O-A', 'elite visa', 'thailand elite', 'blacklist', 'black list', 'entry ban',
+        'naturalisation', 'naturalization', 'citizenship', 'visa extension', 'change employer', 'new employer',
+        'วีซ่าแต่งงาน', 'วีซ่าคู่สมรส', 'ภรรยาคนไทย', 'สามีคนไทย', 'วีซ่าอีลิท', 'ไทยแลนด์อีลิท', 'แบล็คลิสต์', 'โอเวอร์สเตย์', 'ต่อวีซ่า', 'ขอสัญชาติไทย', 'แปลงสัญชาติ', 'ใบรับรองความประพฤติ', 'เปลี่ยนนายจ้าง',
+        '结婚签证', '配偶签证', '泰国配偶', '精英签证', '泰国精英卡', '黑名单', '禁止入境', '入籍', '泰国国籍', '无犯罪记录证明', '签证延期', '换雇主',
     ],
     employment: [
         'labour', 'labor', 'hire', 'hiring', 'severance', 'dismissal', 'termination', 'redundancy', 'layoff', 'employment contract', 'non-compete', 'HR',

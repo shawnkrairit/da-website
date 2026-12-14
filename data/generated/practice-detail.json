@@ -68,20 +68,60 @@
     "detail": "New applications, renewals, and amendments through the Department of Employment and e-WP online system."
    },
    {
+    "name": "Change of employer",
+    "detail": "Moving a work permit holder to a new employer in Thailand: cancelling the old work permit and visa, then the new work permit, extension of stay and re-entry permit. Also urgent work permits, changes of particulars and cancellations."
+   },
+   {
     "name": "BOI & OSSC processing",
     "detail": "Filings for Board of Investment promoted companies at the government's one-stop service centre."
    },
    {
     "name": "Long-term resident (LTR) visa",
-    "detail": "Qualification assessment and application support for the 10-year LTR visa under the four qualifying categories."
+    "detail": "Qualification assessment and application support for the 10-year LTR visa under the four qualifying categories. Also the Digital Work Permit where the holder's category allows it, the yearly reporting, and the renewal for the second five years."
    },
    {
     "name": "Destination Thailand visa (DTV)",
-    "detail": "Applications for digital nomads and remote workers under the DTV programme introduced in 2024."
+    "detail": "Applications for digital nomads and remote workers under the DTV programme introduced in 2024. Also the extension of stay in Thailand and 90-day reports. You submit the visa application at the Thai embassy or consulate; we prepare and review it."
+   },
+   {
+    "name": "Family members",
+    "detail": "Visas and extensions of stay for the spouse and children of LTR, DTV, retirement and work permit holders, filed with the main applicant or afterwards."
+   },
+   {
+    "name": "Retirement visa",
+    "detail": "Non-Immigrant O and O-A visas for retirement and the yearly extension of stay, including for an accompanying spouse. We first review your age, funds, insurance and immigration history and advise on the route: Non-Immigrant O, O-A or the LTR Wealthy Pensioner category."
+   },
+   {
+    "name": "Marriage and Thai family visa",
+    "detail": "Non-Immigrant O visas and the yearly extension of stay for the spouse of a Thai national or the parent of a Thai child. We prepare the evidence of the relationship and funds, and attend the Immigration Bureau with you and your spouse."
+   },
+   {
+    "name": "Thailand Privilege membership",
+    "detail": "Independent advice comparing Thailand Privilege membership with the LTR, DTV and retirement routes, a review of the membership terms, and help with the application. We do not sell memberships or take commission."
+   },
+   {
+    "name": "Extensions and visa changes",
+    "detail": "Extensions of a tourist visa or visa-exempt stay where the Immigration Bureau allows them, short extensions to leave Thailand or finish another application, moving a visa to a new passport, correcting a visa endorsement, and cancelling a visa."
    },
    {
     "name": "90-day reporting & re-entry permits",
     "detail": "Ongoing compliance management including TM.47 notifications, single and multiple re-entry permits, and address change notifications."
+   },
+   {
+    "name": "Overstay and entry bans",
+    "detail": "Advice from an attorney on an overstay or a ban on re-entering Thailand. We attend the Immigration Bureau or the checkpoint with you when the fine is paid, find out under your power of attorney whether you are barred from entry and for how long, and file petitions to lift or shorten a ban. The decision rests with the authorities."
+   },
+   {
+    "name": "Personal documents and registrations",
+    "detail": "Police clearance certificates from the Royal Thai Police, certificates of residence from the Immigration Bureau, legalisation at the Ministry of Foreign Affairs and embassies, tax identification numbers, social security registration and personal income tax returns."
+   },
+   {
+    "name": "Thai citizenship advice",
+    "detail": "Advice on whether you may qualify for Thai nationality by naturalisation or, in some cases, through marriage to a Thai national, the points likely to be examined, and the documents to gather. We advise and help you prepare; we do not file the application."
+   },
+   {
+    "name": "Visas for other countries",
+    "detail": "Business, visitor and work visas abroad for Thai nationals and for our clients' staff, arranged with correspondent firms and the consular post. We coordinate; we do not advise on the destination country's law, and the post decides."
    }
   ],
   "faqs": [

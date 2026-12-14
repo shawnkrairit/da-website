@@ -29,15 +29,15 @@ export const PRACTICES: Practice[] = [
         content: {
             en: {
                 title: 'Immigration & work permits',
-                description: 'Visas, work permits, LTR Visa, BOI & OSSC processing, 90-day reporting and re-entry permits for foreign nationals in Thailand.',
+                description: 'Work permits and visas for foreign nationals in Thailand: business, LTR, DTV, retirement and Thai family visas, BOI & OSSC processing, extensions, 90-day reporting, overstays and personal documents.',
             },
             th: {
                 title: 'วีซ่าและใบอนุญาตทำงาน',
-                description: 'วีซ่า ใบอนุญาตทำงาน วีซ่า LTR การยื่นเรื่องผ่าน BOI และศูนย์ OSSC การรายงานตัว 90 วัน และใบอนุญาตกลับเข้าราชอาณาจักรสำหรับชาวต่างชาติในประเทศไทย',
+                description: 'ใบอนุญาตทำงานและวีซ่าสำหรับชาวต่างชาติในประเทศไทย ได้แก่ วีซ่าธุรกิจ วีซ่า LTR วีซ่า DTV วีซ่าเกษียณอายุ และวีซ่าคู่สมรสคนไทย การยื่นเรื่องผ่าน BOI และศูนย์ OSSC การขยายระยะเวลาพำนัก การรายงานตัว 90 วัน การอยู่เกินกำหนด และเอกสารส่วนบุคคล',
             },
             cn: {
                 title: '移民与工作许可',
-                description: '为在泰外籍人士提供签证、工作许可、LTR签证、BOI及OSSC申请、90天报到及再入境许可服务。',
+                description: '为在泰外籍人士办理工作许可及各类签证：商务签证、LTR、DTV、退休签证及泰国配偶签证，BOI及OSSC申请、延期居留、90天报到、逾期居留及个人文件。',
             },
         },
     },
