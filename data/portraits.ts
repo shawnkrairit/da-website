@@ -6,10 +6,12 @@
  * the width, the eyes 40% down. White grounds, multiplied onto stone on the page as the founder's is.
  */
 const WITH_PORTRAIT = new Set([
+    'arpamon-sueaim',
     'benjawan-rasdusade',
     'chanon-koaykul',
     'jirarat-jundee',
     'kamol-kongpientam',
+    'kasamarat-sapsomboon',
     'khunlarpus-srisombulananont',
     'kittitad-rattanakuha',
     'maneenuch-chansiricharoengul',
@@ -19,6 +21,7 @@ const WITH_PORTRAIT = new Set([
     'nipa-pakdeechanuan',
     'orapin-piriyapanyaporn',
     'orawan-samuseneeto',
+    'phongpat-laogotee',
     'rachod-chankaew',
     'saranarat-wisesla',
     'shawn-krairit',

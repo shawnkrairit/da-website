@@ -38,6 +38,9 @@ export const PEOPLE: Person[] = [
     { slug: 'benjawan-rasdusade', group: 'corporate', rank: 'partner', name: 'Benjawan Rasdusade' },
     { slug: 'maneenuch-chansiricharoengul', group: 'corporate', rank: 'senior', name: 'Maneenuch Chansiricharoengul' },
     { slug: 'orapin-piriyapanyaporn', group: 'corporate', rank: 'senior', name: 'Orapin Piriyapanyaporn' },
+    // Arpamon Sueaim and Phongpat Laogotee: added from the firm's own website, as Associate (its English title; its Thai pages say นิติกร) (Shawn Krairit, 13 December 2026)
+    { slug: 'arpamon-sueaim', group: 'corporate', rank: 'associate', name: 'Arpamon Sueaim' },
+    { slug: 'phongpat-laogotee', group: 'corporate', rank: 'associate', name: 'Phongpat Laogotee' },
     { slug: 'rachod-chankaew', group: 'corporate', rank: 'associate', name: 'Rachod Chankaew' },
     { slug: 'wanchai-kijchanpaiboon', group: 'litigation', rank: 'partner', name: 'Wanchai Kijchanpaiboon', nameTh: 'วันชัย กิจชาญไพบูลย์' },
     { slug: 'kittitad-rattanakuha', group: 'litigation', rank: 'partner', name: 'Kittitad Rattanakuha', nameTh: 'กิตติทัต รัตนคูหะ' },
@@ -52,6 +55,8 @@ export const PEOPLE: Person[] = [
     { slug: 'khunlarpus-srisombulananont', group: 'ip', rank: 'senior', name: 'Khunlarpus Srisombulananont', head: 'trademarks' },
     { slug: 'saranarat-wisesla', group: 'ip', rank: 'senior', name: 'Saranarat Wisesla', head: 'patents' },
     // Hataichanok Porramasetanatikul (IP, Associate): off the website for now (Shawn Krairit, 13 December 2026); her profile stays in profiles.json
+    // Kasamarat Sapsomboon: added from the firm's own website ("Intellectual Property Associate") (Shawn Krairit, 13 December 2026)
+    { slug: 'kasamarat-sapsomboon', group: 'ip', rank: 'associate', name: 'Kasamarat Sapsomboon' },
     { slug: 'orawan-samuseneeto', group: 'ip', rank: 'associate', name: 'Orawan Samuseneeto', head: 'overseas' },
 ]
 
