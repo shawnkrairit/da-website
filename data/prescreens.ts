@@ -8,6 +8,9 @@ import type { LocaleKey } from './practices'
  * Rules these follow, on purpose:
  * - They gather facts and route the enquiry. They do not give legal advice, and only the
  *   LTR prescreen gives an indication, from criteria checked against the BOI's own text.
+ * - Answered by tapping, one question at a time (Shawn Krairit, 14 December 2026). The only typed answer is the
+ *   trademark itself. Elsewhere a category stands in for the visitor's own words (`later`): if the firm can act,
+ *   it asks for the detail afterwards.
  * - No identity numbers, no uploads, no amounts beyond ranges. Documents are sent from a checklist
  *   page (/prepare/*), with their own consent (Shawn Krairit, 2 December 2026), or later through the firm.
  * - No sensitive personal data (PDPA section 26: criminal record, health, race, religion,
@@ -33,6 +36,8 @@ type Base = {
     optional?: boolean
     /** show only when this returns true for the answers so far */
     when?: (a: Answers) => boolean
+    /** a category chosen in place of the visitor's own words: the form says once that the detail is asked later */
+    later?: boolean
 }
 
 export type Question =
@@ -98,10 +103,34 @@ const yesNoUnsure = (th: [string, string] = ['ใช่', 'ไม่ใช่'],
     opt('unsure', 'Not sure', 'ไม่แน่ใจ', '不确定'),
 ]
 
-/** The last, optional question of every prescreen. */
+/** The last, optional question of every prescreen: tapped, not typed, so nothing confidential is written into it. */
 const NOTES: Question = {
-    id: 'notes', kind: 'text', multiline: true, max: 500, optional: true,
+    id: 'notes', kind: 'multi', optional: true,
     label: l('Anything else we should know?', 'มีข้อมูลอื่นที่ต้องการแจ้งให้เราทราบหรือไม่', '还有其他需要我们了解的情况吗？'),
+    help: l('Optional. Choose any that apply.', 'ไม่บังคับ เลือกได้มากกว่าหนึ่งข้อ', '选填，可多选。'),
+    options: [
+        opt('deadline', 'There is a date I need to meet', 'มีกำหนดเวลาที่ต้องดำเนินการให้ทัน', '我有需要赶上的期限'),
+        opt('call', 'I would rather talk it through by phone', 'ต้องการพูดคุยทางโทรศัพท์มากกว่า', '我更希望通过电话沟通'),
+        opt('others', 'Other people or companies are involved', 'มีบุคคลหรือบริษัทอื่นเกี่ยวข้องด้วย', '还涉及其他人或公司'),
+        opt('another_firm', 'Another firm or agent has already started this', 'มีสำนักงานหรือตัวแทนอื่นเริ่มดำเนินการไปแล้ว', '已有其他律所或代理机构开始办理'),
+    ],
+}
+
+/** Countries and regions, for questions that used to be typed. Short labels: they fit two columns on a phone. */
+const PLACES = {
+    cn: opt('cn', 'China', 'จีน', '中国'),
+    hk: opt('hk', 'Hong Kong', 'ฮ่องกง', '香港'),
+    sg: opt('sg', 'Singapore', 'สิงคโปร์', '新加坡'),
+    jp: opt('jp', 'Japan', 'ญี่ปุ่น', '日本'),
+    kr: opt('kr', 'South Korea', 'เกาหลีใต้', '韩国'),
+    in: opt('in', 'India', 'อินเดีย', '印度'),
+    us: opt('us', 'United States', 'สหรัฐอเมริกา', '美国'),
+    uk: opt('uk', 'United Kingdom', 'สหราชอาณาจักร', '英国'),
+    eu: opt('eu', 'Europe', 'ยุโรป', '欧洲'),
+    au: opt('au', 'Australia or New Zealand', 'ออสเตรเลียหรือนิวซีแลนด์', '澳大利亚或新西兰'),
+    asean: opt('asean', 'Elsewhere in ASEAN', 'ประเทศอื่นในอาเซียน', '东盟其他国家'),
+    asia: opt('asia', 'Elsewhere in Asia', 'ประเทศอื่นในเอเชีย', '亚洲其他地区'),
+    other: opt('other', 'Elsewhere', 'ประเทศอื่น', '其他地区'),
 }
 
 /** Info-gathering prescreens give no indication: this is what the visitor reads once the answers have reached the firm. */
@@ -679,9 +708,22 @@ const trademark: Prescreen = {
             id: 'goods', title: l('Goods and services', 'สินค้าและบริการ', '商品与服务'),
             questions: [
                 {
-                    id: 'goods', kind: 'text', multiline: true, max: 1000,
+                    id: 'goods', kind: 'multi', later: true,
                     label: l('What will the mark be used for?', 'จะใช้เครื่องหมายกับสินค้าหรือบริการใด', '该商标将用于哪些商品或服务？'),
-                    help: l('For example: skincare products, consumer electronics, software, restaurant services.', 'เช่น ผลิตภัณฑ์ดูแลผิว อุปกรณ์อิเล็กทรอนิกส์ ซอฟต์แวร์ บริการร้านอาหาร', '例如：护肤品、消费电子产品、软件、餐饮服务。'),
+                    help: l('Choose all that apply.', 'เลือกได้มากกว่าหนึ่งข้อ', '可多选。'),
+                    options: [
+                        opt('cosmetics', 'Cosmetics, skincare or personal care', 'เครื่องสำอาง ผลิตภัณฑ์ดูแลผิวหรือของใช้ส่วนตัว', '化妆品、护肤品或个人护理用品'),
+                        opt('food', 'Food or drink', 'อาหารหรือเครื่องดื่ม', '食品或饮料'),
+                        opt('clothing', 'Clothing, shoes or accessories', 'เสื้อผ้า รองเท้า หรือเครื่องประดับ', '服装、鞋类或配饰'),
+                        opt('electronics', 'Electronics or devices', 'อุปกรณ์อิเล็กทรอนิกส์', '电子产品或设备'),
+                        opt('pharma', 'Medicines, supplements or medical products', 'ยา อาหารเสริม หรือผลิตภัณฑ์ทางการแพทย์', '药品、保健品或医疗产品'),
+                        opt('software', 'Software, apps or online services', 'ซอฟต์แวร์ แอปพลิเคชัน หรือบริการออนไลน์', '软件、应用程序或在线服务'),
+                        opt('retail', 'Shops or online retail', 'ร้านค้าหรือการขายปลีกออนไลน์', '门店或网上零售'),
+                        opt('hospitality', 'Restaurants, cafés or hotels', 'ร้านอาหาร คาเฟ่ หรือโรงแรม', '餐厅、咖啡馆或酒店'),
+                        opt('business', 'Professional or business services', 'บริการวิชาชีพหรือบริการธุรกิจ', '专业或商业服务'),
+                        opt('media', 'Education, media or entertainment', 'การศึกษา สื่อ หรือความบันเทิง', '教育、媒体或娱乐'),
+                        opt('other', 'Something else', 'อื่น ๆ', '其他'),
+                    ],
                 },
                 {
                     id: 'used_th', kind: 'single', label: l('Is the mark already in use in Thailand?', 'ปัจจุบันใช้เครื่องหมายนี้ในประเทศไทยแล้วหรือไม่', '该商标是否已在泰国使用？'),
@@ -707,14 +749,30 @@ const trademark: Prescreen = {
             questions: [
                 { id: 'abroad', kind: 'single', label: l('Have you filed or registered the mark in another country?', 'คุณเคยยื่นหรือจดทะเบียนเครื่องหมายนี้ในประเทศอื่นหรือไม่', '您是否已在其他国家申请或注册该商标？'), options: yesNoUnsure(['เคย', 'ไม่เคย']) },
                 {
-                    id: 'abroad_where', kind: 'text', max: 200, optional: true, when: a => a.abroad === 'yes',
-                    label: l('Where, and roughly when?', 'ประเทศใด และประมาณเมื่อใด', '在哪些国家，大约何时？'),
-                    help: l('For example: China, filed in March this year. Please give the filing date if you know it.', 'เช่น จีน ยื่นเมื่อเดือนมีนาคมปีนี้ โปรดระบุวันที่ยื่นหากทราบ', '例如：中国，今年3月申请。如知道申请日期，请一并填写。'),
+                    id: 'abroad_where', kind: 'multi', optional: true, later: true, when: a => a.abroad === 'yes',
+                    label: l('Where?', 'ประเทศใด', '在哪些国家或地区？'),
+                    help: l('Optional. Choose all that apply.', 'ไม่บังคับ เลือกได้มากกว่าหนึ่งข้อ', '选填，可多选。'),
+                    options: [PLACES.cn, PLACES.hk, PLACES.sg, PLACES.jp, PLACES.kr, PLACES.us, PLACES.uk, PLACES.eu, PLACES.au, PLACES.asean, PLACES.asia, PLACES.other],
                 },
                 {
-                    id: 'deadline', kind: 'text', max: 200, optional: true,
+                    id: 'abroad_when', kind: 'single', optional: true, when: a => a.abroad === 'yes',
+                    label: l('When was it first filed there?', 'ยื่นคำขอครั้งแรกในต่างประเทศเมื่อใด', '首次在当地申请是什么时候？'),
+                    options: [
+                        opt('lt6m', 'Within the last 6 months', 'ภายใน 6 เดือนที่ผ่านมา', '最近6个月内'),
+                        opt('gt6m', 'More than 6 months ago', 'มากกว่า 6 เดือนมาแล้ว', '6个月以前'),
+                        opt('unsure', 'Not sure', 'ไม่แน่ใจ', '不确定'),
+                    ],
+                },
+                {
+                    id: 'deadline', kind: 'single', optional: true,
                     label: l('Any date we should work to?', 'มีกำหนดเวลาที่เราควรทราบหรือไม่', '是否有需要我们配合的时间节点？'),
                     help: l('A product launch, an investor meeting, a filing abroad.', 'เช่น การเปิดตัวสินค้า การประชุมนักลงทุน การยื่นคำขอในต่างประเทศ', '例如产品发布、投资人会议、海外申请。'),
+                    options: [
+                        opt('1m', 'Within a month', 'ภายใน 1 เดือน', '一个月内'),
+                        opt('1-3m', 'In 1 to 3 months', '1–3 เดือน', '1至3个月内'),
+                        opt('later', 'More than 3 months away', 'มากกว่า 3 เดือน', '3个月以后'),
+                        opt('none', 'No fixed date', 'ไม่มีกำหนดเวลาแน่นอน', '没有固定日期'),
+                    ],
                 },
                 NOTES,
             ],
@@ -743,9 +801,19 @@ const company: Prescreen = {
             id: 'business', title: l('The business', 'ธุรกิจ', '业务'),
             questions: [
                 {
-                    id: 'activity', kind: 'text', multiline: true, max: 1000,
+                    id: 'activity', kind: 'multi', later: true,
                     label: l('What will the company do in Thailand?', 'บริษัทจะประกอบธุรกิจอะไรในประเทศไทย', '公司将在泰国从事哪些业务？'),
-                    help: l('Who the customers are and how it will earn revenue.', 'ลูกค้าคือใคร และสร้างรายได้อย่างไร', '客户是谁，以及收入来源。'),
+                    help: l('Choose all that apply.', 'เลือกได้มากกว่าหนึ่งข้อ', '可多选。'),
+                    options: [
+                        opt('trade', 'Buy and sell goods, import or export', 'ซื้อขายสินค้า นำเข้า หรือส่งออก', '买卖商品、进口或出口'),
+                        opt('manufacture', 'Make goods in Thailand', 'ผลิตสินค้าในประเทศไทย', '在泰国生产商品'),
+                        opt('services', 'Provide services to other businesses', 'ให้บริการแก่ธุรกิจอื่น', '为其他企业提供服务'),
+                        opt('consumers', 'Sell to consumers: shops, restaurants or online', 'ขายให้ผู้บริโภค เช่น ร้านค้า ร้านอาหาร หรือออนไลน์', '面向消费者销售：门店、餐厅或网上'),
+                        opt('digital', 'Software, apps or a digital platform', 'ซอฟต์แวร์ แอปพลิเคชัน หรือแพลตฟอร์มดิจิทัล', '软件、应用程序或数字平台'),
+                        opt('regional', 'A regional office or headquarters for a group', 'สำนักงานภูมิภาคหรือสำนักงานใหญ่ของกลุ่มบริษัท', '集团的地区办事处或总部'),
+                        opt('property', 'Hold or develop property', 'ถือครองหรือพัฒนาอสังหาริมทรัพย์', '持有或开发房地产'),
+                        opt('other', 'Something else', 'อื่น ๆ', '其他'),
+                    ],
                 },
                 {
                     id: 'timeline', kind: 'single', label: l('When do you want to start operating?', 'ต้องการเริ่มดำเนินธุรกิจเมื่อใด', '您希望何时开始运营？'),
@@ -772,8 +840,9 @@ const company: Prescreen = {
                     ],
                 },
                 {
-                    id: 'parent_country', kind: 'text', max: 100, optional: true,
+                    id: 'parent_country', kind: 'single', optional: true,
                     label: l('Where is the parent or main shareholder based?', 'บริษัทแม่หรือผู้ถือหุ้นหลักตั้งอยู่ในประเทศใด', '母公司或主要股东位于哪个国家或地区？'),
+                    options: [PLACES.cn, PLACES.hk, PLACES.sg, PLACES.jp, PLACES.kr, PLACES.us, PLACES.uk, PLACES.eu, PLACES.au, PLACES.asia, PLACES.other, opt('thai', 'Thailand', 'ไทย', '泰国')],
                 },
                 {
                     id: 'us_owner', kind: 'single', label: l('Will any shareholder be a US citizen or a US company?', 'มีผู้ถือหุ้นที่เป็นพลเมืองหรือบริษัทสหรัฐอเมริกาหรือไม่', '是否有股东为美国公民或美国公司？'),
@@ -854,12 +923,26 @@ const workPermit: Prescreen = {
                     ],
                 },
                 {
-                    id: 'foreign_now', kind: 'text', max: 50, optional: true, when: a => a.employer_type !== 'not_yet',
+                    id: 'foreign_now', kind: 'single', optional: true, when: a => a.employer_type !== 'not_yet',
                     label: l('How many foreign employees does it already have?', 'ปัจจุบันมีพนักงานต่างชาติกี่คน', '目前已有多少外籍员工？'),
+                    options: [
+                        opt('0', 'None', 'ไม่มี', '无'),
+                        opt('1-3', '1 to 3', '1–3 คน', '1至3人'),
+                        opt('4-10', '4 to 10', '4–10 คน', '4至10人'),
+                        opt('11+', 'More than 10', 'มากกว่า 10 คน', '超过10人'),
+                        opt('unsure', 'Not sure', 'ไม่แน่ใจ', '不确定'),
+                    ],
                 },
                 {
-                    id: 'capital', kind: 'text', max: 100, optional: true, when: a => a.employer_type !== 'not_yet',
+                    id: 'capital', kind: 'single', optional: true, when: a => a.employer_type !== 'not_yet',
                     label: l('Registered capital', 'ทุนจดทะเบียน', '注册资本'),
+                    options: [
+                        opt('lt2m', 'Under THB 2 million', 'ต่ำกว่า 2 ล้านบาท', '不满200万泰铢'),
+                        opt('2-5m', 'THB 2 to 5 million', '2–5 ล้านบาท', '200万至500万泰铢'),
+                        opt('5-10m', 'THB 5 to 10 million', '5–10 ล้านบาท', '500万至1000万泰铢'),
+                        opt('gt10m', 'Over THB 10 million', 'มากกว่า 10 ล้านบาท', '超过1000万泰铢'),
+                        opt('unsure', 'Not sure', 'ไม่แน่ใจ', '不确定'),
+                    ],
                 },
             ],
         },
@@ -876,8 +959,27 @@ const workPermit: Prescreen = {
                         opt('11+', 'More than 10', 'มากกว่า 10 คน', '超过10人'),
                     ],
                 },
-                { id: 'nationality', kind: 'text', max: 100, label: l('Nationality', 'สัญชาติ', '国籍'), help: l('List each one if there are several.', 'หากมีหลายสัญชาติ โปรดระบุทั้งหมด', '如有多个国籍，请全部列出。') },
-                { id: 'position', kind: 'text', max: 200, label: l('Job title and main duties', 'ตำแหน่งและหน้าที่หลัก', '职位及主要职责') },
+                {
+                    id: 'nationality', kind: 'multi', later: true,
+                    label: l('Nationality', 'สัญชาติ', '国籍'),
+                    help: l('Choose all that apply, if there are several.', 'หากมีหลายสัญชาติ เลือกได้มากกว่าหนึ่งข้อ', '如有多个国籍，可多选。'),
+                    options: [PLACES.cn, PLACES.jp, PLACES.in, PLACES.kr, PLACES.sg, PLACES.us, PLACES.uk, PLACES.eu, PLACES.au, PLACES.asean, PLACES.asia, PLACES.other],
+                },
+                {
+                    id: 'position', kind: 'multi', later: true,
+                    label: l('What kind of position?', 'ตำแหน่งงานประเภทใด', '职位类型'),
+                    help: l('Choose all that apply.', 'เลือกได้มากกว่าหนึ่งข้อ', '可多选。'),
+                    options: [
+                        opt('director', 'Director or managing director', 'กรรมการหรือกรรมการผู้จัดการ', '董事或总经理'),
+                        opt('manager', 'Manager', 'ผู้จัดการ', '经理'),
+                        opt('specialist', 'Specialist, engineer or technician', 'ผู้เชี่ยวชาญ วิศวกร หรือช่างเทคนิค', '专家、工程师或技术人员'),
+                        opt('it', 'IT or software', 'ไอทีหรือซอฟต์แวร์', 'IT或软件'),
+                        opt('sales', 'Sales or business development', 'ฝ่ายขายหรือพัฒนาธุรกิจ', '销售或业务拓展'),
+                        opt('finance', 'Finance or accounting', 'การเงินหรือบัญชี', '财务或会计'),
+                        opt('teacher', 'Teacher or trainer', 'ครูหรือผู้ฝึกอบรม', '教师或培训师'),
+                        opt('other', 'Something else', 'อื่น ๆ', '其他'),
+                    ],
+                },
                 {
                     id: 'location', kind: 'single', label: l('Where are they now?', 'ปัจจุบันลูกจ้างอยู่ที่ใด', '员工目前在哪里？'),
                     options: [
@@ -887,8 +989,18 @@ const workPermit: Prescreen = {
                     ],
                 },
                 {
-                    id: 'current_visa', kind: 'text', max: 100, optional: true, when: a => a.location === 'in_th' || a.location === 'both',
+                    id: 'current_visa', kind: 'multi', optional: true, when: a => a.location === 'in_th' || a.location === 'both',
                     label: l('Current visa type', 'ประเภทวีซ่าปัจจุบัน', '当前签证类型'),
+                    help: l('Optional. Choose all that apply.', 'ไม่บังคับ เลือกได้มากกว่าหนึ่งข้อ', '选填，可多选。'),
+                    options: [
+                        opt('tourist', 'Tourist visa or visa exemption', 'วีซ่าท่องเที่ยวหรือการยกเว้นวีซ่า', '旅游签证或免签入境'),
+                        opt('non_b', 'Non‑Immigrant B', 'Non‑Immigrant B', '非移民 B 类签证'),
+                        opt('non_o', 'Non‑Immigrant O', 'Non‑Immigrant O', '非移民 O 类签证'),
+                        opt('non_ed', 'Non‑Immigrant ED', 'Non‑Immigrant ED', '非移民 ED 类签证'),
+                        opt('ltr_smart', 'LTR or SMART visa', 'วีซ่า LTR หรือ SMART', 'LTR 或 SMART 签证'),
+                        opt('other', 'Another visa', 'วีซ่าประเภทอื่น', '其他签证'),
+                        opt('unsure', 'Not sure', 'ไม่แน่ใจ', '不确定'),
+                    ],
                 },
             ],
         },
@@ -951,7 +1063,12 @@ const notarial: Prescreen = {
         {
             id: 'use', title: l('Where they will be used', 'สถานที่ใช้เอกสาร', '使用地'),
             questions: [
-                { id: 'country', kind: 'text', max: 100, label: l('Country where the documents will be used', 'ประเทศที่จะใช้เอกสาร', '文件使用的国家') },
+                {
+                    id: 'country', kind: 'multi', later: true,
+                    label: l('Country where the documents will be used', 'ประเทศที่จะใช้เอกสาร', '文件使用的国家'),
+                    help: l('Choose all that apply.', 'เลือกได้มากกว่าหนึ่งข้อ', '可多选。'),
+                    options: [PLACES.cn, PLACES.hk, PLACES.sg, PLACES.jp, PLACES.kr, PLACES.in, PLACES.us, PLACES.uk, PLACES.eu, PLACES.au, PLACES.asean, PLACES.asia, PLACES.other],
+                },
                 {
                     id: 'legalisation', kind: 'single', label: l('Has the receiving authority asked for legalisation by a ministry or embassy?', 'หน่วยงานผู้รับเอกสารกำหนดให้รับรองโดยกระทรวงหรือสถานทูตหรือไม่', '接收机构是否要求经外交部或使馆认证？'),
                     options: yesNoUnsure(['กำหนด', 'ไม่ได้กำหนด']),

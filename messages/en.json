@@ -254,7 +254,22 @@
             "send_firm": "Send your answers to the firm",
             "long": "Your answers are copied. Paste them into the email that opens.",
             "prepare_next": "Next: what to prepare",
-            "prepare_next_body": "The documents the authority asks for, each with a place to add the file and send it to us."
+            "prepare_next_body": "The documents the authority asks for, each with a place to add the file and send it to us.",
+            "question_of": "Question {n} of {total}",
+            "question_n": "Question {n}",
+            "go_on": "Choosing an answer takes you to the next question. You can come back and change it at any time.",
+            "editing": "Changing an answer",
+            "edit_hint": "Choosing an answer takes you back to your answers. If it opens a new question, that comes first.",
+            "later": "Choose what fits best. If we can act for you, we ask for the detail later.",
+            "indication_from": "Indication from your answers",
+            "adults": "Please send this prescreen only if you are aged 20 or over.",
+            "done": "Done",
+            "skip": "Skip",
+            "pick_one": "Please choose at least one.",
+            "browser_fills": "Your browser can fill these in, or you can send from your own email app below.",
+            "rather_not": "Rather not type?",
+            "email_app": "Send from your own email app",
+            "email_app_note": "A new email opens with your answers already in it. You read it and send it yourself."
         },
         "legal": {
             "title": "Legal notice",
