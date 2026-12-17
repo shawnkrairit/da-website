@@ -3,7 +3,15 @@
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 import { discardPerson, hidePerson, publishPerson, savePerson, type Problem } from '@/app/admin/content-actions'
-import { GROUP_ORDER, GROUP_TITLES, HEADS, HEAD_KEYS, RANKS, RANK_TITLES, type HeadKey, type PeopleGroup, type Person, type Rank } from '@/data/people'
+import { GROUP_ORDER, GROUP_TITLES, HEADS, HEAD_KEYS, RANK_TITLES, type HeadKey, type PeopleGroup, type Person, type Rank } from '@/data/people'
+
+/** The ranks as the list groups them, in the order of RANKS (data/people.ts) */
+const RANK_SETS: [string, Rank[]][] = [
+    ['Partners', ['partner', 'plain-partner']],
+    ['Consultants', ['senior-consultant', 'consultant']],
+    ['Associates', ['senior', 'associate', 'patent-associate', 'trademark-associate']],
+    ['Paralegals', ['senior-paralegal', 'paralegal']],
+]
 import type { Profile } from '@/data/profiles'
 import type { PersonDoc } from '@/lib/content'
 import { checkPerson, type ContentState } from '@/lib/content-admin'
@@ -116,9 +124,13 @@ export default function PersonEditor({ slug, initial, state, canPublish, canDisc
                                 </select>
                             </Field>
                             {p.group !== 'executive' && (
-                                <Field label="Rank">
+                                <Field label="Rank" hint="The heading they are listed under in their department on the People page, highest first.">
                                     <select className={inputCls} value={p.rank ?? ''} onChange={e => setPerson({ rank: e.target.value as Rank })}>
-                                        {RANKS.map(r => <option key={r} value={r}>{RANK_TITLES[r].en}</option>)}
+                                        {RANK_SETS.map(([label, ranks]) => (
+                                            <optgroup key={label} label={label}>
+                                                {ranks.map(r => <option key={r} value={r}>{RANK_TITLES[r].en}</option>)}
+                                            </optgroup>
+                                        ))}
                                     </select>
                                 </Field>
                             )}

@@ -10,22 +10,45 @@ export type PeopleGroup = 'executive' | 'corporate' | 'litigation' | 'ip' | 'imm
  * Photos: none for now, so the page uses no portraits except the founder's.
  * Head the page "People", never "Lawyers": not everyone listed is a lawyer, so a rank never says "lawyer" either.
  */
-export type Rank = 'partner' | 'senior' | 'associate'
+export type Rank =
+    | 'partner' | 'plain-partner' | 'senior-consultant' | 'consultant' | 'senior' | 'associate'
+    | 'patent-associate' | 'trademark-associate' | 'senior-paralegal' | 'paralegal'
 
-/** The title a rank gives. The live website leaves the two junior ones in English on its Thai pages too. */
+/**
+ * The title a rank gives. The live website leaves the junior ones in English on its Thai pages too, and the Chinese
+ * pages do the same. 'partner' is Senior Partner and 'senior' Senior Associate: the keys the firm's records were saved
+ * with (30 November 2026). Partner, Senior Consultant, Consultant, Patent Associate, Trademark Associate, Senior
+ * Paralegal and Paralegal were added for the back office on 17 December 2026 (Shawn Krairit); the Thai and Chinese
+ * for Partner and the two Consultant titles wait for the firm's sign-off.
+ */
 export const RANK_TITLES: Record<Rank, L> = {
-    partner:   { en: 'Senior Partner', th: 'หุ้นส่วนอาวุโส', cn: '高级合伙人' },
-    senior:    { en: 'Senior Associate', th: 'Senior Associate', cn: 'Senior Associate' },
-    associate: { en: 'Associate', th: 'Associate', cn: 'Associate' },
+    partner:               { en: 'Senior Partner', th: 'หุ้นส่วนอาวุโส', cn: '高级合伙人' },
+    'plain-partner':       { en: 'Partner', th: 'หุ้นส่วน', cn: '合伙人' },
+    'senior-consultant':   { en: 'Senior Consultant', th: 'ที่ปรึกษาอาวุโส', cn: '高级顾问' },
+    consultant:            { en: 'Consultant', th: 'ที่ปรึกษา', cn: '顾问' },
+    senior:                { en: 'Senior Associate', th: 'Senior Associate', cn: 'Senior Associate' },
+    associate:             { en: 'Associate', th: 'Associate', cn: 'Associate' },
+    'patent-associate':    { en: 'Patent Associate', th: 'Patent Associate', cn: 'Patent Associate' },
+    'trademark-associate': { en: 'Trademark Associate', th: 'Trademark Associate', cn: 'Trademark Associate' },
+    'senior-paralegal':    { en: 'Senior Paralegal', th: 'Senior Paralegal', cn: 'Senior Paralegal' },
+    paralegal:             { en: 'Paralegal', th: 'Paralegal', cn: 'Paralegal' },
 }
 /** The same over a list of people. */
 export const RANK_PLURALS: Record<Rank, L> = {
-    partner:   { en: 'Senior Partners', th: 'หุ้นส่วนอาวุโส', cn: '高级合伙人' },
-    senior:    { en: 'Senior Associates', th: 'Senior Associate', cn: 'Senior Associate' },
-    associate: { en: 'Associates', th: 'Associate', cn: 'Associate' },
+    partner:               { en: 'Senior Partners', th: 'หุ้นส่วนอาวุโส', cn: '高级合伙人' },
+    'plain-partner':       { en: 'Partners', th: 'หุ้นส่วน', cn: '合伙人' },
+    'senior-consultant':   { en: 'Senior Consultants', th: 'ที่ปรึกษาอาวุโส', cn: '高级顾问' },
+    consultant:            { en: 'Consultants', th: 'ที่ปรึกษา', cn: '顾问' },
+    senior:                { en: 'Senior Associates', th: 'Senior Associate', cn: 'Senior Associate' },
+    associate:             { en: 'Associates', th: 'Associate', cn: 'Associate' },
+    'patent-associate':    { en: 'Patent Associates', th: 'Patent Associate', cn: 'Patent Associate' },
+    'trademark-associate': { en: 'Trademark Associates', th: 'Trademark Associate', cn: 'Trademark Associate' },
+    'senior-paralegal':    { en: 'Senior Paralegals', th: 'Senior Paralegal', cn: 'Senior Paralegal' },
+    paralegal:             { en: 'Paralegals', th: 'Paralegal', cn: 'Paralegal' },
 }
 export const rankLabel = (r: Rank, n: number, locale: LocaleKey) => (n > 1 ? RANK_PLURALS : RANK_TITLES)[r][locale]
-export const RANKS: Rank[] = ['partner', 'senior', 'associate']
+/** Highest first: the order of the back office's list, and of a department's headings on the People page. */
+export const RANKS: Rank[] = ['partner', 'plain-partner', 'senior-consultant', 'consultant', 'senior', 'associate', 'patent-associate', 'trademark-associate', 'senior-paralegal', 'paralegal']
 
 /** `title` for the executive office, `rank` in a department; `head` what the person heads (HEADS), which may be in another department than their own */
 export type Person = { slug: string; group: PeopleGroup; rank?: Rank; name: string; nameTh?: string; nameCn?: string; title?: L; href?: string; head?: HeadKey }
@@ -103,6 +126,12 @@ export const TIERS: Tier[] = ['head', ...RANKS]
 /** Where a person sits in a department's list: with its heads if they head it, otherwise by rank. */
 export const tierOf = (p: Person, g: PeopleGroup): Tier | undefined => (headGroup(p) === g ? 'head' : p.rank)
 export const tierLabel = (tier: Tier, n: number, locale: LocaleKey) => tier === 'head' ? HEAD_LABELS[locale][n > 1 ? 1 : 0] : rankLabel(tier, n, locale)
+/** How large a rung's names are set on About and People: heads and partners at full size, then two steps down. */
+const STEPS: Partial<Record<Rank, 'senior' | 'associate'>> = {
+    'senior-consultant': 'senior', consultant: 'senior', senior: 'senior',
+    associate: 'associate', 'patent-associate': 'associate', 'trademark-associate': 'associate', 'senior-paralegal': 'associate', paralegal: 'associate',
+}
+export const tierStep = (tier?: Tier) => (tier && tier !== 'head' ? STEPS[tier] : undefined)
 
 /** A department's people: its heads first (by rank, then name), then everyone else in the firm's order. */
 export const peopleIn = (g: PeopleGroup, list: Person[] = PEOPLE) => {

@@ -10,7 +10,7 @@ import { YEAR_BE, YEAR_CE } from '@/components/about-us/numerals'
 import ConnectBand from '@/components/global/ConnectBand'
 import { Reveal, RevealItem, Stagger } from '@/components/motion/Reveal'
 import { FOUNDER, FOUNDER_PORTRAIT } from '@/data/founder'
-import { GROUP_ORDER, GROUP_TITLES, TIERS, peopleIn, personName, tierOf } from '@/data/people'
+import { GROUP_ORDER, GROUP_TITLES, TIERS, peopleIn, personName, tierOf, tierStep } from '@/data/people'
 import { getContent } from '@/lib/content'
 import type { LocaleKey } from '@/data/practices'
 import { GROUPS, asLocale, type GroupKey } from '@/data/services'
@@ -189,7 +189,7 @@ export default async function AboutPage() {
                                 {/* one line for each rank, the highest first; the People page names the ranks */}
                                 <div className={s.ranks}>
                                     {[undefined, ...TIERS].map(r => ({ r, people: peopleIn(g, listed).filter(p => tierOf(p, g) === r) })).filter(x => x.people.length > 0).map(({ r, people }) => (
-                                        <ul key={r ?? 'office'} role="list" data-rank={r} className={s.names}>
+                                        <ul key={r ?? 'office'} role="list" data-rank={r} data-step={tierStep(r)} className={s.names}>
                                             {people.map(p => <li key={p.slug}><span><Link href={p.href ?? `/about/people/${p.slug}`}>{unbroken(personName(p, locale))}</Link></span>{' '}</li>)}
                                         </ul>
                                     ))}

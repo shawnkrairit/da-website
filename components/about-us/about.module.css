@@ -238,8 +238,8 @@
 :lang(th) .names { line-height: 1.5; letter-spacing: 0; font-size: clamp(1.3125rem, 1rem + 1.4vw, 2.25rem); }
 .ranks { min-width: 0; }
 .ranks .names + .names { margin-top: 0.3em; }
-.names[data-rank="senior"] { font-size: clamp(1.25rem, 0.95rem + 1.15vw, 2rem); }
-.names[data-rank="associate"] { font-size: clamp(1.1875rem, 0.95rem + 0.85vw, 1.75rem); color: var(--color-ink-soft); }
+.names[data-step="senior"] { font-size: clamp(1.25rem, 0.95rem + 1.15vw, 2rem); }
+.names[data-step="associate"] { font-size: clamp(1.1875rem, 0.95rem + 0.85vw, 1.75rem); color: var(--color-ink-soft); }
 .names li { display: inline; }
 .names li:not(:last-child) > span::after { content: '\00a0/'; color: var(--color-gold); }
 @media (min-width: 640px) { .names li > span { white-space: nowrap; } }

@@ -19,7 +19,7 @@ export type GroupView = {
     title: string
     people: PersonView[]
     /** the ranks in this department, highest first, as headings */
-    tiers: { key: string; label: string }[]
+    tiers: { key: string; label: string; /** how large its names are set: senior | associate; none is full size */ step?: string }[]
     enquireHref: string
     serviceHref?: string
     image?: string
@@ -353,7 +353,7 @@ function Chapter({ group: g, hidden, query, arrived, on }: SectionProps) {
                 {g.tiers.map(tier => {
                     const people = g.people.filter(p => p.rank === tier.key)
                     return (
-                        <div key={tier.key} data-rank={tier.key} hidden={!people.some(on)} className={s.tier} onPointerDown={arm} onKeyDown={arm}>
+                        <div key={tier.key} data-rank={tier.key} data-step={tier.step} hidden={!people.some(on)} className={s.tier} onPointerDown={arm} onKeyDown={arm}>
                             <h3 lang={/^[A-Z]/.test(tier.label) ? 'en' : undefined} className={s.tierName}>{tier.label}</h3>
                             <ul className={s.list}>
                                 {people.map(p => <Row key={p.slug} person={p} on={on(p)} arrived={arrived} query={query} />)}

@@ -99,8 +99,8 @@
 /* a portrait beside the name, sized to its rank: the white ground multiplied onto stone, as the founder's is */
 .thumb { position: relative; flex: none; align-self: center; width: var(--thumb, clamp(52px, 6.4cqi, 84px)); aspect-ratio: 4 / 5; overflow: clip; background: var(--color-stone); border-radius: 2px; transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1); }
 .thumb img { object-fit: cover; mix-blend-mode: multiply; }
-.tier[data-rank="senior"] .thumb { --thumb: clamp(48px, 5.6cqi, 72px); }
-.tier[data-rank="associate"] .thumb { --thumb: clamp(44px, 4.8cqi, 60px); }
+.tier[data-step="senior"] .thumb { --thumb: clamp(48px, 5.6cqi, 72px); }
+.tier[data-step="associate"] .thumb { --thumb: clamp(44px, 4.8cqi, 60px); }
 .name { flex: 1; min-width: 0; font-size: clamp(1.75rem, 6.9cqi, 4.5rem); line-height: 1.14; letter-spacing: -0.022em; font-weight: 400; transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
 .name:lang(th) { line-height: 1.4; letter-spacing: 0; }
 .clip { display: block; overflow: clip; overflow-clip-margin: content-box 0.06em; padding-bottom: 0.14em; margin-bottom: -0.14em; }
@@ -111,11 +111,11 @@
 .tier[hidden] { display: none; }
 .tier[hidden] + .tier { margin-top: 0; }
 .tierName { font-size: 1rem; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--color-brand); padding-bottom: 8px; border-bottom: 1px solid var(--color-rule-strong); }
-.tier[data-rank="senior"] .name { font-size: clamp(1.5rem, 5.6cqi, 3.25rem); line-height: 1.16; }
-.tier[data-rank="associate"] .name { font-size: clamp(1.375rem, 4.5cqi, 2.625rem); line-height: 1.18; }
+.tier[data-step="senior"] .name { font-size: clamp(1.5rem, 5.6cqi, 3.25rem); line-height: 1.16; }
+.tier[data-step="associate"] .name { font-size: clamp(1.375rem, 4.5cqi, 2.625rem); line-height: 1.18; }
 .tier .name:lang(th) { line-height: 1.4; }
-.tier[data-rank="senior"] .link { padding-block: clamp(14px, 2.2cqi, 22px); }
-.tier[data-rank="associate"] .link { padding-block: clamp(12px, 1.9cqi, 18px); }
+.tier[data-step="senior"] .link { padding-block: clamp(14px, 2.2cqi, 22px); }
+.tier[data-step="associate"] .link { padding-block: clamp(12px, 1.9cqi, 18px); }
 /* what the row does, at its right end */
 .ask { flex: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9375rem; line-height: 1.4; color: var(--color-ink-soft); transition: color 200ms cubic-bezier(0.23, 1, 0.32, 1); }
 .ask svg { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }

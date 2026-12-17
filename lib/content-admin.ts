@@ -34,7 +34,7 @@ export const working = <T,>(r: { published: unknown; draft: unknown }) => (r.dra
 export const personSort = (p: Person) => [GROUP_ORDER.indexOf(p.group), p.rank ? RANKS.indexOf(p.rank) : -1] as const
 
 /**
- * Where a new person, or one who moved department or rank, goes: Senior Partners and the executive office after the
+ * Where a new person, or one who moved department or rank, goes: partners and the executive office after the
  * last of theirs (the letterhead's order is the firm's to set), everyone else alphabetically within their rank.
  */
 export function placeOf(p: Person, others: { order: number; person: Person }[]) {
@@ -44,7 +44,7 @@ export function placeOf(p: Person, others: { order: number; person: Person }[]) 
         const before = others.filter(o => { const [og, or] = personSort(o.person); return og < g || (og === g && or < r) })
         return before.length ? Math.max(...before.map(o => o.order)) + 5 : 5
     }
-    if (p.group === 'executive' || p.rank === 'partner') return same[same.length - 1].order + 5
+    if (p.group === 'executive' || p.rank === 'partner' || p.rank === 'plain-partner') return same[same.length - 1].order + 5
     const after = same.find(o => o.person.name.localeCompare(p.name) > 0)
     return after ? after.order - 5 : same[same.length - 1].order + 5
 }
