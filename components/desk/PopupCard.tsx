@@ -32,14 +32,14 @@ export function StateChip({ p }: { p: Pick<PopupView, 'state' | 'startsOn'> }) {
 }
 
 /**
- * A big picture is made lighter here before it is sent: about 1,400 pixels across is more than the popup needs on
- * the sharpest phone, and the visitor downloads it. A small one goes as it is.
+ * A big picture is made lighter here before it is sent: 1,800 pixels keeps it sharp at the popup's largest (900 to
+ * 1,000 pixels on a computer) on a sharp screen, and the visitor downloads it. A small one goes as it is.
  */
 const AIM = 900 * 1024
 async function lighten(f: File): Promise<Picture> {
     const bmp = await createImageBitmap(f)
     const { width, height } = bmp
-    const scale = Math.min(1, 1400 / width, 1800 / height)
+    const scale = Math.min(1, 1800 / width, 1800 / height)
     if (f.size <= AIM && scale === 1) { bmp.close(); return { file: f, url: URL.createObjectURL(f), width, height, note: '' } }
     const c = document.createElement('canvas')
     c.width = Math.round(width * scale); c.height = Math.round(height * scale)
@@ -59,16 +59,13 @@ async function lighten(f: File): Promise<Picture> {
     return { file: f, url: URL.createObjectURL(f), width, height, note: '' }
 }
 
-/** what a visitor sees: the picture, and under it the heading and Close */
-function Frame({ src, width, height, title }: { src: string; width: number; height: number; title: string }) {
+/** what a visitor sees: the picture, with the cross that closes it in its corner */
+function Frame({ src, width, height }: { src: string; width: number; height: number }) {
     return (
-        <div className="mx-auto border border-rule bg-paper shadow-[0_12px_32px_-16px_rgba(10,22,16,0.35)]" style={{ width: `min(100%, calc(22rem * ${width / height}))` }}>
+        <div className="relative mx-auto border border-rule bg-paper shadow-[0_12px_32px_-16px_rgba(10,22,16,0.35)]" style={{ width: `min(100%, calc(22rem * ${width / height}))` }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} width={width} height={height} alt="" className="block h-auto w-full bg-[#fbfaf7]" />
-            <div className="flex items-center gap-3 border-t-2 border-gold px-3 py-2">
-                <p className="min-w-0 flex-1 text-sm leading-snug font-medium">{title || 'Heading'}</p>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-rule-strong px-2.5 py-1 text-xs font-medium"><X size={12} strokeWidth={2} aria-hidden />Close</span>
-            </div>
+            <span className="absolute top-1.5 right-1.5 inline-flex size-7 items-center justify-center rounded-full bg-[rgb(10_22_16/0.5)] text-white ring-1 ring-white/45" aria-hidden><X size={14} strokeWidth={1.75} /></span>
         </div>
     )
 }
@@ -114,7 +111,7 @@ export function PopupCard({ p, canEdit }: { p: PopupView | null; canEdit: boolea
         try {
             const next = await lighten(f)
             // the server refuses more (lib/popups.ts), and a server action takes at most 1 MB
-            if (next.file.size > 950 * 1024) { URL.revokeObjectURL(next.url); setProblem(`This picture is still ${kb(next.file.size)} after making it lighter. Save it as a JPEG about 1,200 pixels wide and choose it again.`); return }
+            if (next.file.size > 950 * 1024) { URL.revokeObjectURL(next.url); setProblem(`This picture is still ${kb(next.file.size)} after making it lighter. Save it as a JPEG about 1,800 pixels wide and choose it again.`); return }
             setPic(next)
         } catch { setProblem('This picture could not be opened. Use a JPEG, PNG or WebP.') } finally { setReading(false) }
     }
@@ -182,21 +179,21 @@ export function PopupCard({ p, canEdit }: { p: PopupView | null; canEdit: boolea
                 <div>
                     <p className="font-medium">How a visitor sees it</p>
                     <div className="mt-2 flex min-h-56 items-center justify-center bg-[rgb(10_22_16/0.42)] px-4 py-5">
-                        {shown ? <Frame src={shown.url} width={shown.width} height={shown.height} title={form.title.en} />
+                        {shown ? <Frame src={shown.url} width={shown.width} height={shown.height} />
                             : <p className="max-w-56 text-center text-sm text-white">{reading ? 'Opening the picture…' : 'Choose the picture: the firm’s tribute, or the notice, as one image.'}</p>}
                     </div>
                     <input ref={file} type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" className="sr-only" id={`pic-${p?.id ?? 'new'}`} onChange={e => choose(e.target.files?.[0])} />
                     <label htmlFor={`pic-${p?.id ?? 'new'}`} className="mt-2 inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-sm font-medium text-brand"><ImageUp size={15} strokeWidth={1.75} aria-hidden />{shown ? 'Choose another picture' : 'Choose the picture'}</label>
-                    <p className="text-sm text-ink-soft">JPEG, PNG or WebP, about 1,200 pixels wide. A bigger one is made lighter before it is sent.</p>
+                    <p className="text-sm text-ink-soft">JPEG, PNG or WebP, about 1,800 pixels wide. A bigger one is made lighter before it is sent.</p>
                     {pic?.note && <p className="note-in mt-2 text-sm text-ink-soft">{pic.note}</p>}
                     {pic && p && <p className="mt-1 text-sm text-[#6b4f1d]">Not kept until you save.</p>}
-                    {pic && pic.width < 800 && pic.height < 800 && <p className="note-in mt-2 border-l-2 border-gold bg-tint px-3 py-2 text-sm">Only {pic.width} × {pic.height} pixels: it may look soft on sharp screens. About 1,200 pixels wide is better.</p>}
+                    {pic && pic.width < 800 && pic.height < 800 && <p className="note-in mt-2 border-l-2 border-gold bg-tint px-3 py-2 text-sm">Only {pic.width} × {pic.height} pixels: it may look soft on sharp screens. About 1,800 pixels wide is better.</p>}
                 </div>
 
                 <div className="space-y-5">
                     <fieldset>
                         <legend className="font-medium">Heading</legend>
-                        <p className="text-sm text-ink-soft">Under the picture, and what screen readers call the popup. Thai or Chinese left empty shows the English.</p>
+                        <p className="text-sm text-ink-soft">Not shown on the website: it is what screen readers call the popup, and how it is listed here. Thai or Chinese left empty shows the English.</p>
                         <div className="mt-2 space-y-2">
                             {LANG.map(([l, name]) => (
                                 <label key={l} className="grid items-center gap-x-3 text-sm sm:grid-cols-[4.5rem_minmax(0,1fr)]"><span className="text-ink-soft">{name}</span>

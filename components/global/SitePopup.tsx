@@ -2,7 +2,7 @@
 
 import { X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { bangkokDay } from '@/lib/popup-days'
 import type { SitePopupView } from '@/lib/popups'
 
@@ -11,6 +11,12 @@ import type { SitePopupView } from '@/lib/popups'
  * open has arrived, and only once its picture is ready, so it never opens empty. The browser remembers it was seen;
  * where it can keep nothing (some private windows), it is remembered until the visitor leaves the site.
  * Close, Escape or a click outside closes it, and the focus goes back to the page.
+ *
+ * The frame takes the picture's shape: as wide as the screen allows (a phone's or tablet's width less a margin, 900
+ * pixels on a computer, 1,000 on a large one), narrower when a tall picture would not fit the screen's height, and
+ * never wider than the picture itself.
+ * The picture is all a visitor sees, with a cross in its corner to close it: a dark disc with a white cross, which reads
+ * on a light picture and a dark one alike. The heading is not shown; it is what screen readers call the popup.
  */
 const SEEN = 'da-popups-seen'
 let seenHere: string[] = []
@@ -29,6 +35,7 @@ function remember(key: string) {
 
 export default function SitePopup({ popup, close }: { popup: SitePopupView | null; close: string }) {
     const [open, setOpen] = useState(false)
+    const panel = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
         if (!popup) return
@@ -59,21 +66,28 @@ export default function SitePopup({ popup, close }: { popup: SitePopupView | nul
     return (
         <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Portal>
-                <Dialog.Overlay className="panel-shade fixed inset-0 z-[70] bg-[rgb(10_22_16/0.55)] print:hidden" />
+                <Dialog.Overlay className="panel-shade fixed inset-0 z-[70] bg-[rgb(10_22_16/0.6)] print:hidden" />
                 <Dialog.Content
+                    ref={panel}
                     aria-describedby={undefined}
-                    className="panel fixed inset-0 z-[70] m-auto h-fit max-h-[calc(100svh-2rem)] overflow-y-auto bg-paper text-ink shadow-[0_24px_64px_-16px_rgba(10,22,16,0.5)] outline-none print:hidden"
-                    // as wide as the picture allows: never wider than the screen, never taller. On a short screen (a phone
-                    // held sideways) it keeps 20rem, so the title has room, and a tall picture is framed rather than cut
-                    style={{ width: `min(36rem, calc(100vw - 2rem), max(20rem, calc((100svh - 7rem) * ${(popup.width / popup.height).toFixed(4)})))` }}>
+                    // the focus goes to the popup itself, not the cross, so no focus ring greets a visitor who
+                    // has not touched the keyboard; Tab reaches the cross, Escape closes
+                    onOpenAutoFocus={e => { e.preventDefault(); panel.current?.focus({ preventScroll: true }) }}
+                    className="panel on-photo fixed inset-0 z-[70] m-auto h-fit overflow-y-auto bg-paper text-ink shadow-[0_24px_64px_-16px_rgba(10,22,16,0.5)] outline-none print:hidden [--chrome:3.5rem] [--gutter:1rem] [--max:100vw] sm:[--chrome:4.5rem] sm:[--gutter:1.5rem] lg:[--chrome:5rem] lg:[--gutter:2rem] lg:[--max:900px] 2xl:[--max:1000px]"
+                    style={{
+                        '--ratio': (popup.width / popup.height).toFixed(4),
+                        // --chrome: the screen's height the picture cannot use, its margins. A picture too tall for a
+                        // short screen (a phone held sideways) keeps 10rem, framed rather than cut
+                        width: `min(var(--max), ${popup.width}px, calc(100vw - 2 * var(--gutter)), max(10rem, calc((100svh - var(--chrome)) * var(--ratio))))`,
+                        maxHeight: 'calc(100svh - 2 * var(--gutter))',
+                    } as CSSProperties}>
+                    <Dialog.Title className="sr-only">{popup.title}</Dialog.Title>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={popup.src} width={popup.width} height={popup.height} alt={popup.imageText || popup.title} className="block h-auto max-h-[calc(100svh-7rem)] w-full bg-[#fbfaf7] object-contain" />
-                    <div className="flex items-center gap-4 border-t-2 border-gold px-5 py-3">
-                        <Dialog.Title className="min-w-0 flex-1 text-[0.9375rem] leading-snug font-medium text-balance">{popup.title}</Dialog.Title>
-                        <Dialog.Close className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-rule-strong px-4 font-medium transition-colors hover:border-brand hover:bg-tint">
-                            <X size={16} strokeWidth={1.75} aria-hidden />{close}
-                        </Dialog.Close>
-                    </div>
+                    <img src={popup.src} width={popup.width} height={popup.height} alt={popup.imageText || popup.title}
+                        className="block h-auto w-full bg-[#fbfaf7] object-contain" style={{ maxHeight: 'calc(100svh - var(--chrome))' }} />
+                    <Dialog.Close aria-label={close} className="absolute top-2 right-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-[rgb(10_22_16/0.5)] text-white ring-1 ring-white/45 transition-colors duration-150 hover:bg-[rgb(10_22_16/0.8)] sm:top-3 sm:right-3 sm:size-10">
+                        <X size={20} strokeWidth={1.75} aria-hidden />
+                    </Dialog.Close>
                 </Dialog.Content>
             </Dialog.Portal>
         </Dialog.Root>

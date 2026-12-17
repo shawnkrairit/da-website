@@ -3,7 +3,8 @@ import prisma from '@/lib/prisma'
 
 /**
  * A popup's picture. Anyone may fetch one that is turned on (today's, or one starting soon); one turned off is seen
- * only in the back office. The address carries the picture's hash, so it is cached for a year.
+ * only in the back office. The address carries the picture's hash, so a new picture gets a new address; it is kept
+ * for an hour only, so a popup removed or turned off is gone from browsers and the CDN within the hour.
  */
 const NOT_FOUND = () => new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } })
 
@@ -16,7 +17,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
     return new Response(new Uint8Array(row.image), {
         headers: {
             'Content-Type': row.imageType,
-            'Cache-Control': row.active ? 'public, max-age=31536000, immutable' : 'private, no-store',
+            'Cache-Control': row.active ? 'public, max-age=3600' : 'private, no-store',
             'X-Content-Type-Options': 'nosniff',
             'Content-Security-Policy': "default-src 'none'; sandbox",
             'Cross-Origin-Resource-Policy': 'same-origin',
