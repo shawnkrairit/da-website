@@ -13,6 +13,20 @@
 name: dejudom-website
 region: sgp
 
+# an email to the account owner when a deploy fails or the domain stops resolving
+alerts:
+  - rule: DEPLOYMENT_FAILED
+  - rule: DOMAIN_FAILED
+
+# every address goes to the web service
+ingress:
+  rules:
+    - component:
+        name: web
+      match:
+        path:
+          prefix: /
+
 services:
   - name: web
     github:
@@ -22,7 +36,8 @@ services:
     dockerfile_path: Dockerfile
     http_port: 3000
     instance_count: 1
-    instance_size_slug: apps-s-1vcpu-1gb
+    # 1 GB, fixed plan: US$10 a month, the same as the old app
+    instance_size_slug: apps-s-1vcpu-1gb-fixed
     health_check:
       http_path: /en
       initial_delay_seconds: 20
@@ -41,10 +56,10 @@ services:
         value: SET-IN-CONSOLE
       - key: DATABASE_URL
         scope: RUN_TIME
-        value: ${db.DATABASE_URL}
+        value: ${dejudom-website-db.DATABASE_URL}
       - key: DATABASE_CA_CERT
         scope: RUN_TIME
-        value: ${db.CA_CERT}
+        value: ${dejudom-website-db.CA_CERT}
       # back office sign-in (/admin): a long random secret, and the address people sign in at
       - key: BETTER_AUTH_SECRET
         scope: RUN_TIME
@@ -92,16 +107,19 @@ jobs:
       deploy_on_push: true
     dockerfile_path: Dockerfile
     instance_count: 1
-    instance_size_slug: apps-s-1vcpu-1gb
+    # billed only for the seconds it runs
+    instance_size_slug: apps-s-1vcpu-0.5gb
     run_command: node_modules/.bin/prisma migrate deploy
     envs:
       - key: DATABASE_URL
         scope: RUN_TIME
-        value: ${db.DATABASE_URL}
+        value: ${dejudom-website-db.DATABASE_URL}
 
 databases:
-  # a managed PostgreSQL cluster in Singapore with daily backups, made in the console first (Databases > Create)
-  - name: db
+  # the managed PostgreSQL 17 cluster dejudom-website-db (Singapore, 1 GB, US$15.15 a month, daily backups), made in
+  # the console first (Databases > Create). Separate from the old app's cluster.
+  - name: dejudom-website-db
     engine: PG
+    version: "17"
     production: true
     cluster_name: dejudom-website-db

@@ -64,8 +64,8 @@
   .middle { margin-block: auto; padding-block: 24px; }
   .name { font-size: clamp(2.5rem, calc(100cqi / var(--n) / 0.568), var(--text-hero)); }
   .name:lang(th) { font-size: clamp(2.5rem, calc(100cqi / var(--n) / 0.615), var(--text-hero)); }
-  /* the line runs on into the photograph */
-  .brass { position: relative; z-index: 1; width: calc(100% + clamp(88px, 11vw, 190px)); margin-block: 0 4px; }
+  /* the line ends where the contact rows end */
+  .brass { margin-block: 0 4px; }
 }
 
 /* ── Biography */
