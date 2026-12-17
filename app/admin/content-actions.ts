@@ -27,6 +27,27 @@ type Kind = 'person' | 'insight'
 const mayPublish = (me: DeskUser, kind: Kind) => me.role === 'admin' || (kind === 'insight' && me.publishInsights)
 export const canPublish = async (kind: Kind) => { const me = await deskUserOrNull(); return !!me && mayPublish(me, kind) }
 
+/**
+ * Who may throw work away: those who may publish it, and otherwise only the one person who did the work (since the
+ * last publish, or since they started it). A draft nobody started here, such as an article from the old website held
+ * for a decision, is removed only by those who may publish.
+ */
+async function mayDiscard(me: DeskUser, kind: Kind, slug: string) {
+    if (mayPublish(me, kind)) return true
+    const row = kind === 'insight'
+        ? await prisma.webInsight.findUnique({ where: { slug }, select: { published: true, publishedAt: true } })
+        : await prisma.webPerson.findUnique({ where: { slug }, select: { published: true, publishedAt: true } })
+    if (!row) return true
+    const since = await prisma.contentChange.findMany({
+        where: { kind, slug, ...(row.published && row.publishedAt && { createdAt: { gt: row.publishedAt } }) },
+        select: { userName: true, what: true },
+    })
+    const theirs = since.length > 0 && since.every(c => c.userName === me.name)
+    return theirs && (!!row.published || since.some(c => c.what === 'Started' || c.what === 'Added'))
+}
+export const canDiscard = async (kind: Kind, slug: string) => { const me = await deskUserOrNull(); return !!me && mayDiscard(me, kind, slug) }
+const NOT_YOURS: Outcome = { ok: false, problems: [{ where: 'Remove', message: 'Someone else worked on this: only those who may publish can throw it away.' }] }
+
 async function signedIn(publish?: Kind): Promise<DeskUser> {
     const me = await deskUserOrNull()
     if (!me) throw new Error('Not signed in')
@@ -137,6 +158,7 @@ async function renumber() {
 
 export async function discardPerson(slug: string): Promise<Outcome> {
     const me = await signedIn()
+    if (!(await mayDiscard(me, 'person', slug))) return NOT_YOURS
     const row = await prisma.webPerson.findUnique({ where: { slug }, select: { published: true } })
     if (!row) return { ok: true, slug }
     if (!row.published) {
@@ -213,6 +235,7 @@ export async function publishInsight(slug: string): Promise<Outcome> {
 
 export async function discardInsight(slug: string): Promise<Outcome> {
     const me = await signedIn()
+    if (!(await mayDiscard(me, 'insight', slug))) return NOT_YOURS
     const row = await prisma.webInsight.findUnique({ where: { slug }, select: { published: true } })
     if (!row) return { ok: true, slug }
     if (!row.published) {

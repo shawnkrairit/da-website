@@ -39,6 +39,7 @@ type Props = {
     initial: Article
     state: ContentState | null
     canPublish: boolean
+    canDiscard?: boolean
     history: HistoryItem[]
     topics: { key: Topic; title: string }[]
     people: { slug: string; name: string; role: string }[]
@@ -51,7 +52,7 @@ type Props = {
 
 const photoUrl = (name: string) => `/images/v3/${name}.jpg`
 
-export default function InsightEditor({ slug, initial, state, canPublish, history, topics, people, photos, publishers, titles }: Props) {
+export default function InsightEditor({ slug, initial, state, canPublish, canDiscard, history, topics, people, photos, publishers, titles }: Props) {
     const router = useRouter()
     const [form, setForm] = useState<Form>(() => toForm(initial))
     const [saved, setSaved] = useState(() => JSON.stringify(toForm(initial)))
@@ -179,7 +180,7 @@ export default function InsightEditor({ slug, initial, state, canPublish, histor
                     </div>
                 </Card>
 
-                <Card id="points" title="Key points" hint="One to six sentences a reader can take away.">
+                <Card id="points" title="Key points" hint="Up to six sentences a reader can take away. Leave none and the article shows no key points.">
                     <ListEditor items={form.takeaways} set={takeaways => set({ takeaways })} blank={() => ''} add="Add a key point" max={6}
                         render={(t, up, i) => <textarea rows={2} aria-label={`Key point ${i + 1}`} className={inputCls} value={t} onChange={e => up(e.target.value)} />} />
                 </Card>
@@ -188,7 +189,7 @@ export default function InsightEditor({ slug, initial, state, canPublish, histor
                     <ListEditor items={form.sections} set={sections => set({ sections })} blank={() => ({ title: '', text: '' })} add="Add a section" max={20}
                         render={(s, up, i) => (
                             <div className="space-y-2 border-l-2 border-gold/50 pl-4">
-                                <input aria-label={`Section ${i + 1} title`} placeholder={`Section ${i + 1} title`} className={`${inputCls} font-medium`} value={s.title} onChange={e => up({ ...s, title: e.target.value })} />
+                                <input aria-label={`Section ${i + 1} title`} placeholder={i === 0 ? 'Section 1 title (leave empty to open the article without a heading)' : `Section ${i + 1} title`} className={`${inputCls} font-medium`} value={s.title} onChange={e => up({ ...s, title: e.target.value })} />
                                 <textarea aria-label={`Section ${i + 1} text`} rows={Math.min(18, Math.max(6, s.text.split('\n').length + 2))} className={inputCls} value={s.text} onChange={e => up({ ...s, text: e.target.value })} />
                             </div>
                         )} />
@@ -199,12 +200,12 @@ export default function InsightEditor({ slug, initial, state, canPublish, histor
                 </Card>
             </div>
 
-            <PublishPanel state={state} dirty={dirty || !slug} canPublish={canPublish} whoPublishes={`Save your changes: ${publishers.join(', ')} can put them on the website.`} canHide={!!slug && state !== 'new'}
+            <PublishPanel state={state} dirty={dirty || !slug} canPublish={canPublish} canDiscard={canDiscard} whoPublishes={`Save your changes: ${publishers.join(', ')} can put them on the website.`} canHide={!!slug && state !== 'new'}
                 slug={slug} preview={s => `/en/insight/${s}`}
                 problems={problems} warnings={warnings} search={search} history={history}
                 onSave={save} onPublish={publish}
                 parts={[{ id: 'opening', label: 'Title' }, { id: 'authors', label: 'Authors' }, { id: 'photo', label: 'Photo' }, { id: 'points', label: 'Key points' }, { id: 'sections', label: 'Sections' }, { id: 'references', label: 'References' }]}
-                onDiscard={async () => { const r = await discardInsight(slug!); if (r.ok && !r.slug) router.replace('/admin/insights'); else window.location.reload() }}
+                onDiscard={async () => { const r = await discardInsight(slug!); if (!r.ok) setProblems(r.problems); else if (!r.slug) router.replace('/admin/insights'); else window.location.reload() }}
                 onHide={async hidden => { await hideInsight(slug!, hidden); router.refresh() }} />
         </div>
     )

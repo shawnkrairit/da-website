@@ -1,4 +1,6 @@
 import type { LocaleKey } from './practices'
+import { blockText } from '../lib/article-text'
+import live from './live-articles.json'
 
 /**
  * The articles on this site, newest first, in the language they were written in (English). The text is the firm's own,
@@ -15,10 +17,18 @@ export type Period = { value: string; days: number; what: string; from: string }
 
 export type Block =
     | { p: string }
-    | { list: string[] }
+    /** numbered when the order matters (steps, the numbered items of a decision) */
+    | { list: string[]; ordered?: boolean }
     /** a sentence of the article, repeated large */
     | { pull: string }
     | { periods: Period[]; title: string; note?: string }
+    /** a heading inside a section */
+    | { h: string }
+    /** words quoted from a source, such as a law or an announcement; paragraphs apart by an empty line */
+    | { quote: string }
+    /** a table: its column heads, then its rows */
+    | { head: string[]; rows: string[][] }
+
 
 export type Section = { id: string; title: string; blocks: Block[] }
 
@@ -39,12 +49,14 @@ export type Article = {
     closing: string
     title: string
     standfirst: string
+    /** may be empty: an article published without key points shows none */
     takeaways: string[]
     sections: Section[]
     references: string
 }
 
-export const ARTICLES: Article[] = [
+/** Written for this site. */
+const WRITTEN: Article[] = [
     {
         // not shown here: "From our practice", "What our clients say" and "How Dej-Udom & Associates can help"
         slug: 'winning-a-thai-arbitration-is-only-half-the-job-how-to-enforce-and-protect-your-award',
@@ -112,6 +124,19 @@ export const ARTICLES: Article[] = [
     },
 ]
 
+/**
+ * The articles published on the old dejudomlaw.com, read word for word from its pages on 17 December 2026 by
+ * scripts/import-live-articles.py and kept at the same addresses, after a review against the Lawyers Council rules
+ * and the firm's style. The record of what was left out or changed, and why, is kept with the firm's internal notes,
+ * not in this public code. Those held back for a decision are not on the website: the back office has them as drafts
+ * (scripts/content-seed.ts).
+ */
+export const LIVE_IMPORT = live as unknown as { published: Article[]; held: Article[] }
+
+/** Newest first; where an article was written again for this site, that version. */
+export const ARTICLES: Article[] = [...WRITTEN, ...LIVE_IMPORT.published.filter(a => !WRITTEN.some(w => w.slug === a.slug))]
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+
 export const articleBySlug = (slug: string, list: Article[] = ARTICLES) => list.find(a => a.slug === slug)
 
 /** The articles a person is named on, newest first. */
@@ -126,7 +151,7 @@ export const photoName = (a: Article) => `article-${a.slug}`
 
 /** Minutes to read, at 220 words a minute. */
 export function minutesToRead(a: Article) {
-    const text = [a.standfirst, ...a.takeaways, ...a.sections.flatMap(s => [s.title, ...s.blocks.flatMap(b => ('p' in b ? [b.p] : 'list' in b ? b.list : []))])]
+    const text = [a.standfirst, ...a.takeaways, ...a.sections.flatMap(s => [s.title, ...s.blocks.filter(b => !('pull' in b)).map(blockText)])]
     return Math.max(1, Math.round(text.join(' ').split(/\s+/).length / 220))
 }
 

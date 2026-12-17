@@ -42,7 +42,8 @@ function Body({ text }: { text: string }) {
         if (heading !== null) { out.push(<h3 key={i} className="pt-4 font-medium">{heading}</h3>); return }
         if (line === 'Message:') { message = []; return }
         if (line.startsWith('- ')) { out.push(<p key={i} className="flex gap-2 text-[0.9375rem] sm:pl-[196px]"><span aria-hidden className="text-gold">–</span><span className="min-w-0 break-words">{line.slice(2)}</span></p>); return }
-        const m = /^([A-Z][A-Za-z ,()/'-]{0,48}):\s(.+)$/.exec(line)
+        // a label, or a prescreen question ending in "?"
+        const m = /^([A-Z][A-Za-z ,()/'?-]{0,78}):\s(.+)$/.exec(line)
         if (m) { out.push(row(String(i), m[1], m[2])); return }
         if (line.trim()) out.push(<p key={i} className="whitespace-pre-wrap break-words">{line}</p>)
     })

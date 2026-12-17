@@ -1,4 +1,5 @@
 import type { Article } from '@/data/articles'
+import { blockText } from './article-text'
 import { GROUP_ORDER, RANKS, type Person } from '@/data/people'
 import type { Profile } from '@/data/profiles'
 import { copyCheck, type Warning } from './copy-check'
@@ -10,6 +11,12 @@ import type { PersonDoc } from './content'
  */
 type Row = { published: unknown; draft: unknown; hidden: boolean }
 export type ContentState = 'live' | 'changed' | 'new' | 'hidden'
+
+/**
+ * Who a draft is marked as from when it is one of the old website's articles held back for a decision
+ * (scripts/content-seed.ts). Until someone saves it here, it is not counted as waiting to publish.
+ */
+export const HELD_BY = 'From the old website, held for a decision'
 
 export const stateOf = (r: Row): ContentState => r.hidden ? 'hidden' : !r.published ? 'new' : r.draft ? 'changed' : 'live'
 
@@ -65,8 +72,8 @@ export function checkArticle(a: Article): Warning[] {
         ['Title', a.title], ['Opening paragraph', a.standfirst],
         ...a.takeaways.map((t, i): [string, string] => [`Key point ${i + 1}`, t]),
         ...a.sections.flatMap(s => [
-            [`Section "${s.title}", title`, s.title] as [string, string],
-            ...s.blocks.map((b): [string, string] => [`Section "${s.title}"`, 'p' in b ? b.p : 'list' in b ? b.list.join(' ') : 'pull' in b ? b.pull : [b.title, b.note, ...b.periods.map(p => `${p.value} ${p.what} ${p.from}`)].join(' ')]),
+            [`Section "${s.title || 'opening'}", title`, s.title] as [string, string],
+            ...s.blocks.map((b): [string, string] => [`Section "${s.title || 'opening'}"`, blockText(b)]),
         ]),
         ['References', a.references],
     ])

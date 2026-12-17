@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { canPublish, photoNames } from '@/app/admin/content-actions'
+import { canDiscard, canPublish, photoNames } from '@/app/admin/content-actions'
 import InsightEditor from '@/components/desk/InsightEditor'
 import type { Article, Topic } from '@/data/articles'
 import { GROUP_TITLES, RANK_TITLES } from '@/data/people'
@@ -59,7 +59,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
                     ? <>On the website at <a className="underline decoration-gold underline-offset-4" href={`/en/insight/${slug}`} target="_blank" rel="noopener">/insight/{slug.length > 50 ? `${slug.slice(0, 50)}…` : slug}</a></>
                     : 'Not on the website'}
             </p>
-            <InsightEditor slug={slug} initial={a} state={stateOf(row)} history={history} {...shared} />
+            <InsightEditor slug={slug} initial={a} state={stateOf(row)} history={history} canDiscard={await canDiscard('insight', slug)} {...shared} />
         </div>
     )
 }

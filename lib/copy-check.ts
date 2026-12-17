@@ -8,7 +8,8 @@
  */
 const CHECKS: { test: RegExp; why: string }[] = [
     { test: /—/, why: 'An em dash (—): the website uses a comma, colon or full stop instead' },
-    { test: /\bfree\b|ฟรี|免费/i, why: '"Free": the Lawyers Council rules forbid offering free work' },
+    // not "visa-free" or "duty-free": a word ending in "-free" describes a rule, it offers nothing
+    { test: /(?<!-)\bfree\b|ฟรี|免费/i, why: '"Free": the Lawyers Council rules forbid offering free work' },
     { test: /\b(fees?|THB|baht)\b|฿|ค่าบริการ|ค่าธรรมเนียม|费用/i, why: 'A fee or price: the rules forbid advertising fees' },
     { test: /\b(best|leading|top|premier|foremost|unrivall?ed|unmatched|number one|no\.? ?1|#1)\b|ดีที่สุด|อันดับ ?1|ชั้นนำ|最好|第一|领先/i, why: 'A claim to be better than others: the rules forbid it' },
     { test: /\b(guarantee[sd]?|assured?|promise[sd]?|always win|100 ?%)\b|รับประกัน|รับรองผล|保证/i, why: 'A promise of an outcome: the rules forbid it' },

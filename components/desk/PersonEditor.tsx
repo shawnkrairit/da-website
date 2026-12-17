@@ -19,13 +19,14 @@ type Props = {
     initial: PersonDoc
     state: ContentState | null
     canPublish: boolean
+    canDiscard?: boolean
     history: HistoryItem[]
     services: { key: string; title: string }[]
 }
 
 const NAME_KEY: Record<Lang, 'name' | 'nameTh' | 'nameCn'> = { en: 'name', th: 'nameTh', cn: 'nameCn' }
 
-export default function PersonEditor({ slug, initial, state, canPublish, history, services }: Props) {
+export default function PersonEditor({ slug, initial, state, canPublish, canDiscard, history, services }: Props) {
     const router = useRouter()
     const [doc, setDoc] = useState<PersonDoc>(initial)
     const [saved, setSaved] = useState(JSON.stringify(initial))
@@ -175,12 +176,12 @@ export default function PersonEditor({ slug, initial, state, canPublish, history
                 )}
             </div>
 
-            <PublishPanel state={state} dirty={dirty || !slug} canPublish={canPublish} whoPublishes="Save your changes: an admin puts them on the website." canHide={!!slug && state !== 'new'}
+            <PublishPanel state={state} dirty={dirty || !slug} canPublish={canPublish} canDiscard={canDiscard} whoPublishes="Save your changes: an admin puts them on the website." canHide={!!slug && state !== 'new'}
                 slug={slug} preview={founder ? null : s => `/${lang}/about/people/${s}`}
                 problems={problems} warnings={warnings} search={search} history={history}
                 onSave={save} onPublish={publish}
                 parts={pr ? [{ id: 'name', label: 'Name' }, { id: 'contact', label: 'Contact' }, { id: 'biography', label: 'Biography' }, { id: 'education', label: 'Education' }, { id: 'admissions', label: 'Admissions' }, { id: 'languages', label: 'Languages' }, { id: 'areas', label: 'Areas of work' }] : undefined}
-                onDiscard={async () => { const r = await discardPerson(slug!); if (r.ok && !r.slug) router.replace('/admin/people'); else window.location.reload() }}
+                onDiscard={async () => { const r = await discardPerson(slug!); if (!r.ok) setProblems(r.problems); else if (!r.slug) router.replace('/admin/people'); else window.location.reload() }}
                 onHide={async hidden => { await hidePerson(slug!, hidden); router.refresh() }} />
         </div>
     )

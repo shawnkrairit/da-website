@@ -15,7 +15,7 @@ import { pageUrl } from '@/lib/seo'
  * pages and says nothing they do not, so it stays true when the back office changes people or articles. English
  * only, with each page's English address; the Thai and Chinese versions sit at /th and /cn.
  */
-export const revalidate = 3600
+export const revalidate = 300
 
 export async function GET() {
     const [meta, t, { people, articles }] = await Promise.all([

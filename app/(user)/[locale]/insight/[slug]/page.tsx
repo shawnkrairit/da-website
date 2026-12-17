@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale, slug } = await params
     const a = articleBySlug(slug, (await getContent()).articles)
     if (!a) return {}
-    return metadataFor(locale, articlePath(a), { title: pageTitle(locale, a.title), description: a.takeaways[0] })
+    return metadataFor(locale, articlePath(a), { title: pageTitle(locale, a.title), description: a.takeaways[0] ?? a.standfirst })
 }
 
 const ADDRESS = 'article-address'
@@ -48,7 +48,7 @@ export default async function ArticlePage({ params }: Props) {
     // a title in two parts is set in two sizes
     const colon = a.title.indexOf(': ')
     const [main, sub] = colon > 0 ? [a.title.slice(0, colon + 1), a.title.slice(colon + 2)] : [a.title, '']
-    const index = a.sections.map(({ id, title }) => ({ id, title }))
+    const index = a.sections.filter(x => x.title).map(({ id, title }) => ({ id, title }))
     const person = (p: (typeof authors)[number]) => p.href ?? `/about/people/${p.slug}`
     const name = (p: (typeof authors)[number]) => {
         const text = personName(p, locale)
@@ -85,9 +85,24 @@ export default async function ArticlePage({ params }: Props) {
             }}
         />
     )
-    const block = (b: Block, i: number) => {
+    /** top: the block is in the untitled opening, so a heading in it is not under a section heading */
+    const block = (b: Block, i: number, top = false) => {
         if ('p' in b) return <p key={i}>{keepNames(b.p)}</p>
-        if ('list' in b) return <ul key={i}>{b.list.map(x => <li key={x}>{keepNames(x)}</li>)}</ul>
+        if ('list' in b) {
+            const List = b.ordered ? 'ol' : 'ul'
+            return <List key={i}>{b.list.map((x, n) => <li key={n}>{keepNames(x)}</li>)}</List>
+        }
+        if ('h' in b) return top ? <h2 key={i}>{keepNames(b.h)}</h2> : <h3 key={i}>{keepNames(b.h)}</h3>
+        if ('quote' in b) return <blockquote key={i} className={s.quote}>{b.quote.split(/\n\n+/).map((x, n) => <p key={n}>{keepNames(x)}</p>)}</blockquote>
+        if ('rows' in b) return (
+            // a wide table scrolls on its own on a phone; the page does not
+            <div key={i} className={s.table} role="region" aria-label={b.head.filter(Boolean).join(', ')} tabIndex={0}>
+                <table>
+                    <thead><tr>{b.head.map((x, n) => (x ? <th key={n} scope="col">{keepNames(x)}</th> : <td key={n} />))}</tr></thead>
+                    <tbody>{b.rows.map((r, n) => <tr key={n}>{r.map((x, m) => (m === 0 && b.head[0] === '' ? <th key={m} scope="row">{keepNames(x)}</th> : <td key={m}>{keepNames(x)}</td>))}</tr>)}</tbody>
+                </table>
+            </div>
+        )
         // the sentence stands in the text too, so it is not read out twice
         if ('pull' in b) return <div key={i} aria-hidden className={s.pull}>{b.pull}</div>
         const longest = Math.max(...b.periods.map(p => p.days))
@@ -137,40 +152,42 @@ export default async function ArticlePage({ params }: Props) {
                 </div>
             </div>
 
-            <section aria-labelledby="points" className={s.points}>
+            {a.takeaways.length > 0 && <section aria-labelledby="points" className={s.points}>
                 <div className="wrap">
                     <h2 id="points" className={s.label}>{t('article.takeaways')}</h2>
                     <Stagger as="ul" className={s.pointList}>
                         {a.takeaways.map(x => <RevealItem as="li" key={x}><span lang={lang}>{keepNames(x)}</span></RevealItem>)}
                     </Stagger>
                 </div>
-            </section>
+            </section>}
 
             <div className={s.reading}>
                 <div className={s.rail}>
                     <div className={`${s.railInner} ${s.wide}`}>
-                        <p aria-hidden className={s.railLabel}>{t('service.on_this_page')}</p>
-                        <Contents label={t('service.on_this_page')} items={index} lang={lang} />
+                        {index.length > 0 && <>
+                            <p aria-hidden className={s.railLabel}>{t('service.on_this_page')}</p>
+                            <Contents label={t('service.on_this_page')} items={index} lang={lang} />
+                        </>}
                         {tools}
                     </div>
                     <div className={s.narrow}>
-                        <details className={s.fold}>
+                        {index.length > 0 && <details className={s.fold}>
                             <summary>{t('service.on_this_page')}<ChevronDown size={20} strokeWidth={1.5} aria-hidden /></summary>
                             <ul className={s.index} lang={lang}>{index.map(i => <li key={i.id}><a href={`#${i.id}`}>{i.title}</a></li>)}</ul>
-                        </details>
+                        </details>}
                         {tools}
                     </div>
                 </div>
                 <div className={s.text}>
                     {a.sections.map(sec => (
-                        <section key={sec.id} aria-labelledby={sec.id} lang={lang} className={s.section}>
-                            <h2 id={sec.id}>{sec.title}</h2>
-                            {sec.blocks.map(block)}
+                        <section key={sec.id} aria-labelledby={sec.title ? sec.id : undefined} lang={lang} className={s.section}>
+                            {sec.title && <h2 id={sec.id}>{sec.title}</h2>}
+                            {sec.blocks.map((b, i) => block(b, i, !sec.title))}
                         </section>
                     ))}
                     <dl className={s.notes}>
-                        <dt>{t('article.references')}</dt>
-                        <dd lang={lang}>{keepNames(a.references)}</dd>
+                        {a.references && <><dt>{t('article.references')}</dt>
+                        <dd lang={lang}>{keepNames(a.references)}</dd></>}
                         <dt>{t('article.published', { date })}</dt>
                         <dd>{t('article.since')} {t('service.general_info')}</dd>
                         <dd id={ADDRESS} lang="en">{url.replace('https://', '')}</dd>

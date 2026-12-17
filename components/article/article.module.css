@@ -71,6 +71,23 @@
 .section > ul { grid-column: 1; margin-top: 1.1em; padding-left: 1.2em; list-style: disc; font-size: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem); line-height: 1.6; }
 .section > ul li + li { margin-top: 0.5em; }
 .section > ul li::marker { color: var(--color-gold); }
+.section > ol { grid-column: 1; margin-top: 1.1em; padding-left: 1.6em; list-style: decimal; font-size: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem); line-height: 1.6; }
+.section > ol li + li { margin-top: 0.5em; }
+.section > ol li::marker { color: var(--color-gold-muted); font-variant-numeric: tabular-nums; }
+.section > h3 { grid-column: 1; margin-top: 1.9em; font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+.section > h2 + h3 { margin-top: 1.1em; }
+
+/* words quoted from a law or an announcement: set apart, not enlarged */
+.quote { grid-column: 1; margin-top: 1.4em; padding-left: clamp(16px, 1.6vw, 24px); border-left: 2px solid var(--color-gold); color: var(--color-ink-soft); font-size: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem); line-height: 1.62; }
+.quote > p + p { margin-top: 0.9em; }
+
+/* a table keeps to the reading column's left edge and may run into the margin; on a phone it scrolls on its own */
+.table { grid-column: 1 / -1; margin-top: clamp(28px, 2.6vw, 40px); padding-right: var(--gut); overflow-x: auto; overscroll-behavior-x: contain; }
+.table:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 4px; }
+.table table { width: 100%; min-width: 32rem; border-collapse: collapse; font-size: 1rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.table th, .table td { padding: 12px 20px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-rule); }
+.table thead th { font-weight: 500; color: var(--color-ink-soft); border-bottom: 1px solid var(--color-rule-strong); }
+.table tbody th { font-weight: 500; }
 
 .pull { grid-column: 1 / -1; margin-block: clamp(40px, 4.6vw, 76px) 0; padding-right: var(--gut); max-width: 19em; font-size: clamp(1.875rem, 1.2rem + 2.7vw, 3.75rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; color: var(--color-brand); text-wrap: balance; }
 .pull::before { content: ""; display: block; width: clamp(64px, 8vw, 128px); height: 3px; margin-bottom: clamp(16px, 1.8vw, 28px); background: var(--color-gold); transform-origin: left; }

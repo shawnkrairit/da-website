@@ -64,7 +64,7 @@ const FORMS: Record<LocaleKey, [string, string]> = {
 const PROVIDERS: Record<LocaleKey, string> = {
     en: 'File storage and email providers – to receive and hold documents you send us',
     th: 'ผู้ให้บริการจัดเก็บไฟล์และอีเมล – เพื่อรับและจัดเก็บเอกสารที่ท่านส่งถึงเรา',
-    cn: '文件存储及电子邮件服务商 — 用于接收和保存您发送给我们的文件',
+    cn: '文件存储及电子邮件服务商 – 用于接收和保存您发送给我们的文件',
 }
 const UPDATED: Record<LocaleKey, string> = { en: 'Last updated: December 2026', th: 'ปรับปรุงล่าสุด: ธันวาคม 2569', cn: '最后更新：2026年12月' }
 

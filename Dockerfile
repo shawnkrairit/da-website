@@ -48,8 +48,8 @@ ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
 # The whole built app, its source included, owned by an unprivileged user. The release job runs the database
-# migrations from it (node_modules/.bin/prisma migrate deploy), and the one-off back office scripts run from a
-# console: node_modules/.bin/tsx scripts/content-seed.ts, node_modules/.bin/tsx scripts/desk-user.ts.
+# migrations and the one-time content copy from it (scripts/deploy-job.sh), and the one-off back office scripts run
+# from a console: node_modules/.bin/tsx scripts/desk-user.ts.
 COPY --from=builder --chown=node:node /app ./
 
 USER node

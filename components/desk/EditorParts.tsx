@@ -172,6 +172,8 @@ type PanelProps = {
     /** shown to someone who cannot publish: who can */
     whoPublishes: string
     canHide: boolean
+    /** whether this person may throw the saved work away (app/admin/content-actions.ts, canDiscard) */
+    canDiscard?: boolean
     /** the website page to preview, for a record with this web address */
     preview: ((slug: string) => string) | null
     slug: string | null
@@ -254,7 +256,7 @@ export function PublishPanel(p: PanelProps) {
                 )}
                 {busy && <p role="status" className="note-in mt-3 text-sm text-ink-soft">Working…</p>}
                 <div className="mt-4 flex flex-col items-start gap-1 border-t border-rule pt-3 text-sm">
-                    {(p.state === 'changed' || p.state === 'new') && (
+                    {(p.state === 'changed' || p.state === 'new') && p.canDiscard !== false && (
                         <button type="button" disabled={busy} className="min-h-9 text-ink-soft underline underline-offset-4 hover:text-ink"
                             onClick={discard}>
                             {p.state === 'new' ? 'Remove (never published)' : 'Throw away the changes'}

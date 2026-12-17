@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { canPublish } from '@/app/admin/content-actions'
+import { canDiscard, canPublish } from '@/app/admin/content-actions'
 import PersonEditor from '@/components/desk/PersonEditor'
 import { SERVICES } from '@/data/services'
 import type { PersonDoc } from '@/lib/content'
@@ -47,7 +47,7 @@ export default async function PersonPage({ params }: { params: Promise<{ slug: s
                     ? <>On the website at <a className="underline decoration-gold underline-offset-4" href={doc.person.href ? `/en${doc.person.href}` : `/en/about/people/${slug}`} target="_blank" rel="noopener">/about/people/{slug}</a></>
                     : 'Not on the website'}
             </p>
-            <PersonEditor slug={slug} initial={doc} state={stateOf(row)} canPublish={publisher} history={history} services={services} />
+            <PersonEditor slug={slug} initial={doc} state={stateOf(row)} canPublish={publisher} canDiscard={await canDiscard('person', slug)} history={history} services={services} />
         </div>
     )
 }

@@ -4,6 +4,7 @@ import { Prisma } from '@/app/generated/prisma/client'
 import { auth } from './auth'
 import { routing } from './routing'
 import prisma from './prisma'
+import { HELD_BY } from './content-admin'
 
 /**
  * `publishInsights`: may publish insights (an admin always may; others when an admin chose them on the Team page).
@@ -55,7 +56,8 @@ export async function waitingToPublish(me: DeskUser) {
     const draft = { NOT: { draft: { equals: Prisma.DbNull } } }
     const [people, insights] = await Promise.all([
         me.role === 'admin' ? prisma.webPerson.count({ where: draft }) : 0,
-        me.publishInsights ? prisma.webInsight.count({ where: draft }) : 0,
+        // the old website's articles held for a decision wait for a decision, not for a publish
+        me.publishInsights ? prisma.webInsight.count({ where: { AND: [draft, { OR: [{ updatedBy: null }, { updatedBy: { not: HELD_BY } }] }] } }) : 0,
     ])
     return { people, insights }
 }

@@ -1,4 +1,5 @@
 import type { Article } from '@/data/articles'
+import { blockText } from './article-text'
 import type { PersonDoc } from '@/lib/content'
 
 /**
@@ -28,8 +29,6 @@ export const DESC_MAX = 160
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length
 
-const blockText = (b: Article['sections'][number]['blocks'][number]) =>
-    'p' in b ? b.p : 'list' in b ? b.list.join(' ') : 'pull' in b ? b.pull : [b.title, b.note, ...b.periods.map(p => `${p.value} ${p.what} ${p.from}`)].join(' ')
 
 /** `others`: the titles of the other insights. `isNew`: the web address can still change. */
 export function searchCheckArticle(a: Article, others: string[], isNew: boolean): SearchNote[] {

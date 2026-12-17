@@ -43,9 +43,14 @@ export const PersonDocSchema = z.object({ person: PersonSchema, profile: Profile
 const Period = z.object({ value: text(40).min(1), days: z.number().int().positive().max(100000), what: text(200).min(1), from: text(200).min(1) })
 const Block = z.union([
     z.object({ p: text(6000).min(1) }),
-    z.object({ list: z.array(text(1000).min(1)).min(1).max(30) }),
+    z.object({ list: z.array(text(1000).min(1)).min(1).max(40), ordered: z.boolean().optional() }),
     z.object({ pull: text(400).min(1) }),
     z.object({ periods: z.array(Period).min(1).max(6), title: text(200).min(1), note: text(400).optional() }),
+    z.object({ h: text(200).min(1) }),
+    z.object({ quote: text(6000).min(1) }),
+    z.object({ head: z.array(text(200)).min(1).max(8), rows: z.array(z.array(text(1000))).min(1).max(60) })
+        .refine(t => t.rows.every(r => r.length === t.head.length), 'Every row of a table needs as many cells as its head')
+        .refine(t => t.head.some(Boolean), 'Give the head of a table at least one heading'),
 ])
 const Photo = z.string().regex(/^[a-z0-9-]+$/).max(80)
 
@@ -59,8 +64,11 @@ export const ArticleSchema = z.object({
     closing: Photo,
     title: text(200).min(5, 'Write a title'),
     standfirst: text(1200).min(20, 'Write the opening paragraph'),
-    takeaways: z.array(text(500).min(1)).min(1, 'Write at least one key point').max(6),
-    sections: z.array(z.object({ id: Slug, title: text(200).min(1), blocks: z.array(Block).min(1) })).min(1, 'Write at least one section').max(20),
+    // an article brought over from the old website may have none
+    takeaways: z.array(text(900).min(1)).max(6),
+    // only the first section may go without a heading: the text that opens the article
+    sections: z.array(z.object({ id: Slug, title: text(200), blocks: z.array(Block).min(1) })).min(1, 'Write at least one section').max(20)
+        .refine(ss => ss.every((s, i) => i === 0 || s.title.length > 0), 'Give every section after the first a title'),
     references: text(2000),
 })
 

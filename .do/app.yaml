@@ -3,9 +3,16 @@
 # this file (Settings > App Spec > Edit). Secrets are never written here: each "type: SECRET" value is entered in the
 # console, where DigitalOcean keeps it encrypted.
 #
+# ONCE THE APP EXISTS, DO NOT UPLOAD THIS FILE OVER ITS SPEC: every SECRET would go back to "SET-IN-CONSOLE" and the
+# back office sign-in, the forms and the documents bucket would stop working. Change the live spec in the console
+# instead (Settings > App Spec > Edit, which keeps the encrypted values), then copy the change here.
+#
+# The content (people, insights, memberships with their logos) is the back office's: CONTENT_SOURCE=db. The deploy
+# job copies the website's files into the database once (scripts/content-seed.ts --once): the first deploy adds every
+# person, article and membership the database does not have yet, and later deploys change nothing.
+#
 # After the first deploy, from the console of the web component:
 #   node_modules/.bin/tsx scripts/desk-user.ts --email <admin address> --name "<name>" --role admin
-#   node_modules/.bin/tsx scripts/content-seed.ts        (only before setting CONTENT_SOURCE=db)
 #
 # The test address is never indexed: anything but dejudomlaw.com answers with noindex (lib/seo.ts). Moving the domain
 # needs no rebuild: add dejudomlaw.com here as the primary domain and point Cloudflare at this app. APP_URL then
@@ -68,6 +75,10 @@ services:
       - key: BETTER_AUTH_URL
         scope: RUN_TIME
         value: ${APP_URL}
+      # people, insights and memberships come from the back office, not the files
+      - key: CONTENT_SOURCE
+        scope: RUN_TIME
+        value: db
       # every enquiry is saved in the back office Inbox
       - key: ENQUIRY_STORE
         scope: RUN_TIME
@@ -98,7 +109,8 @@ services:
         value: "off"
 
 jobs:
-  # brings the database up to date before each new version takes over; a failure stops the deploy
+  # brings the database up to date before each new version takes over, and the first time gives the database the
+  # website's content; a failure stops the deploy
   - name: migrate
     kind: PRE_DEPLOY
     github:
@@ -109,11 +121,16 @@ jobs:
     instance_count: 1
     # billed only for the seconds it runs
     instance_size_slug: apps-s-1vcpu-0.5gb
-    run_command: node_modules/.bin/prisma migrate deploy
+    # migrations, then the one-time copy of the website's content (scripts/deploy-job.sh)
+    run_command: sh scripts/deploy-job.sh
     envs:
       - key: DATABASE_URL
         scope: RUN_TIME
         value: ${dejudom-website-db.DATABASE_URL}
+      # the seed connects through the app's own database client, which checks the certificate against this
+      - key: DATABASE_CA_CERT
+        scope: RUN_TIME
+        value: ${dejudom-website-db.CA_CERT}
 
 databases:
   # the managed PostgreSQL 17 cluster dejudom-website-db (Singapore, 1 GB, US$15.15 a month, daily backups), made in

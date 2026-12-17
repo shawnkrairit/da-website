@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { Article } from '@/data/articles'
 import type { PersonDoc } from '@/lib/content'
 import { contentInDatabase } from '@/lib/content'
-import { STATE_LABEL, stateOf, working } from '@/lib/content-admin'
+import { HELD_BY, STATE_LABEL, stateOf, working } from '@/lib/content-admin'
 import { ago } from '@/lib/desk'
 import { LiveSearch } from '@/components/desk/ListTools'
 import { deskUser, insightPublishers } from '@/lib/desk-session'
@@ -13,7 +13,7 @@ export const metadata = { title: 'Insights' }
 
 const DATE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
-const SHOW = [{ key: '', name: 'All' }, { key: 'waiting', name: 'Waiting to publish' }, { key: 'live', name: 'On the website' }, { key: 'hidden', name: 'Hidden' }] as const
+const SHOW = [{ key: '', name: 'All' }, { key: 'waiting', name: 'Waiting to publish' }, { key: 'held', name: 'Held for a decision' }, { key: 'live', name: 'On the website' }, { key: 'hidden', name: 'Hidden' }] as const
 const chip = (on: boolean) => `inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm whitespace-nowrap ${on ? 'border-brand bg-brand text-white' : 'border-rule-strong bg-paper text-ink-soft hover:border-brand hover:text-ink'}`
 
 export default async function InsightsPage({ searchParams }: { searchParams: Promise<{ show?: string; q?: string }> }) {
@@ -27,11 +27,12 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
         insightPublishers(),
     ])
     const names = new Map(people.map(p => [p.slug, working<PersonDoc>(p).person.name]))
-    const all = rows.map(r => ({ ...r, a: working<Article>(r), state: stateOf(r) }))
+    // the old website's articles held for a decision, until someone saves one here
+    const all = rows.map(r => ({ ...r, a: working<Article>(r), state: stateOf(r), held: stateOf(r) === 'new' && r.updatedBy === HELD_BY }))
         .sort((x, y) => (x.state === 'new' ? 0 : 1) - (y.state === 'new' ? 0 : 1) || y.a.date.localeCompare(x.a.date))
-    const group = (st: string) => st === 'changed' || st === 'new' ? 'waiting' : st
-    const count = (k: string) => k ? all.filter(x => group(x.state) === k).length : all.length
-    const list = all.filter(x => (!show || group(x.state) === show) &&
+    const group = (x: (typeof all)[number]) => x.held ? 'held' : x.state === 'changed' || x.state === 'new' ? 'waiting' : x.state
+    const count = (k: string) => k ? all.filter(x => group(x) === k).length : all.length
+    const list = all.filter(x => (!show || group(x) === show) &&
         (!q || [x.a.title, x.a.standfirst, ...x.a.authors.map(s => names.get(s) ?? '')].some(t => t.toLowerCase().includes(q))))
     const link = (k: string) => { const u = new URLSearchParams(); if (k) u.set('show', k); if (q) u.set('q', q); return u.size ? `/admin/insights?${u}` : '/admin/insights' }
 
@@ -59,8 +60,8 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
 
             {list.length === 0 ? <p className="mt-6 border border-dashed border-rule-strong bg-paper px-6 py-10 text-center text-ink-soft">{q ? 'Nothing matches that search.' : all.length ? 'Nothing here.' : 'No insights yet.'}</p> : (
                 <ul className="mt-4 divide-y divide-rule border border-rule bg-paper">
-                    {list.map(({ slug, a, state, updatedAt, updatedBy }) => {
-                        const [label, tone] = STATE_LABEL[state]
+                    {list.map(({ slug, a, state, held, updatedAt, updatedBy }) => {
+                        const [label, tone] = held ? ['Held for a decision', STATE_LABEL.new[1]] : STATE_LABEL[state]
                         return (
                             <li key={slug}>
                                 <Link href={`/admin/insights/${slug}`} className="grid gap-x-6 gap-y-1 px-5 py-4 hover:bg-tint sm:grid-cols-[1fr_auto] sm:items-center">
