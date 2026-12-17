@@ -9,6 +9,14 @@ import { asLocale } from '@/data/services'
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://dejudomlaw.com').replace('://www.', '://').replace(/\/$/, '')
 
+/**
+ * The one address search engines may index. The same build answers on any other address too (the DigitalOcean test
+ * address, localhost): there, every response carries X-Robots-Tag noindex (next.config.ts) and robots.txt shuts
+ * crawlers out (app/robots.ts), so a test copy never competes with the real site. It goes by the address asked for,
+ * not by a setting, so moving the domain needs no rebuild.
+ */
+export const SITE_HOST = 'dejudomlaw.com'
+
 export const SITE_NAME = 'Dej-Udom & Associates'
 
 /** Share image of every page that has no photo of its own: a 1200x630 crop of the homepage photo. */

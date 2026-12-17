@@ -1,0 +1,107 @@
+# The website on DigitalOcean App Platform, as a second app beside the old one: same repository, its own database.
+# Create it in the DigitalOcean console (Apps > Create App > from this repository), then replace its App Spec with
+# this file (Settings > App Spec > Edit). Secrets are never written here: each "type: SECRET" value is entered in the
+# console, where DigitalOcean keeps it encrypted.
+#
+# After the first deploy, from the console of the web component:
+#   node_modules/.bin/tsx scripts/desk-user.ts --email <admin address> --name "<name>" --role admin
+#   node_modules/.bin/tsx scripts/content-seed.ts        (only before setting CONTENT_SOURCE=db)
+#
+# The test address is never indexed: anything but dejudomlaw.com answers with noindex (lib/seo.ts). Moving the domain
+# needs no rebuild: add dejudomlaw.com here as the primary domain and point Cloudflare at this app. APP_URL then
+# follows, and with it the back office sign-in and the links in emails.
+name: dejudom-website
+region: sgp
+
+services:
+  - name: web
+    github:
+      repo: shawnkrairit/da-website
+      branch: redesign/next-v2
+      deploy_on_push: true
+    dockerfile_path: Dockerfile
+    http_port: 3000
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-1gb
+    health_check:
+      http_path: /en
+      initial_delay_seconds: 20
+    envs:
+      # written into the pages when they are built: links to share, sitemap, canonical addresses
+      - key: NEXT_PUBLIC_APP_URL
+        scope: RUN_AND_BUILD_TIME
+        value: https://dejudomlaw.com
+      # Cloudflare Turnstile, the check on every form: one widget that lists dejudomlaw.com and the test address
+      - key: NEXT_PUBLIC_TURNSTILE_SITE_KEY
+        scope: RUN_AND_BUILD_TIME
+        value: SET-IN-CONSOLE
+      - key: TURNSTILE_SECRET_KEY
+        scope: RUN_TIME
+        type: SECRET
+        value: SET-IN-CONSOLE
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        value: ${db.DATABASE_URL}
+      - key: DATABASE_CA_CERT
+        scope: RUN_TIME
+        value: ${db.CA_CERT}
+      # back office sign-in (/admin): a long random secret, and the address people sign in at
+      - key: BETTER_AUTH_SECRET
+        scope: RUN_TIME
+        type: SECRET
+        value: SET-IN-CONSOLE
+      - key: BETTER_AUTH_URL
+        scope: RUN_TIME
+        value: ${APP_URL}
+      # every enquiry is saved in the back office Inbox
+      - key: ENQUIRY_STORE
+        scope: RUN_TIME
+        value: "on"
+      # documents sent from the website: a private bucket (Cloudflare R2), never the server's own disk, which every
+      # deploy wipes. Without it, sending documents from the website ends in an error.
+      - key: S3_ENDPOINT
+        scope: RUN_TIME
+        value: SET-IN-CONSOLE
+      - key: S3_BUCKET
+        scope: RUN_TIME
+        value: SET-IN-CONSOLE
+      - key: S3_REGION
+        scope: RUN_TIME
+        value: auto
+      - key: S3_ACCESS_KEY_ID
+        scope: RUN_TIME
+        type: SECRET
+        value: SET-IN-CONSOLE
+      - key: S3_SECRET_ACCESS_KEY
+        scope: RUN_TIME
+        type: SECRET
+        value: SET-IN-CONSOLE
+      # email stays off ("not sent" in each enquiry's log) until the firm's mail service is set up: then SMTP_HOST,
+      # SMTP_PORT, SMTP_USER, SMTP_PASS (SECRET), SMTP_FROM, and EMAIL_SENDING=on
+      - key: EMAIL_SENDING
+        scope: RUN_TIME
+        value: "off"
+
+jobs:
+  # brings the database up to date before each new version takes over; a failure stops the deploy
+  - name: migrate
+    kind: PRE_DEPLOY
+    github:
+      repo: shawnkrairit/da-website
+      branch: redesign/next-v2
+      deploy_on_push: true
+    dockerfile_path: Dockerfile
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-1gb
+    run_command: node_modules/.bin/prisma migrate deploy
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        value: ${db.DATABASE_URL}
+
+databases:
+  # a managed PostgreSQL cluster in Singapore with daily backups, made in the console first (Databases > Create)
+  - name: db
+    engine: PG
+    production: true
+    cluster_name: dejudom-website-db

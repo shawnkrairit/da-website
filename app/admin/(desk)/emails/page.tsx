@@ -5,7 +5,8 @@ import { deskUser } from '@/lib/desk-session'
 import { KEEP_DAYS } from '@/lib/documents'
 import prisma from '@/lib/prisma'
 import { SOURCES, routing } from '@/lib/routing'
-import { storageReady } from '@/lib/storage'
+import { storageKind } from '@/lib/storage'
+import { mailReady } from '@/lib/mail'
 
 export const metadata = { title: 'Who gets emails' }
 
@@ -27,7 +28,7 @@ export default async function EmailsPage() {
     ])
     const deptOf = (source: string) => departments.find(d => d.key === routes.get(source)) ?? departments.find(d => d.key === 'general')
     const short = { 'Contact form': 'Contact form', Prescreen: 'Prescreen', Documents: 'Documents' } as const
-    const sending = process.env.EMAIL_SENDING === 'on'
+    const sending = mailReady()
     const saving = process.env.ENQUIRY_STORE === 'on'
     const list = departments.map(d => ({ key: d.key, name: d.name, senderName: d.senderName, sendTo: d.sendTo, copyTo: d.copyTo }))
 
@@ -43,7 +44,7 @@ export default async function EmailsPage() {
                 {[
                     ['Saving enquiries here', saving ? 'On' : 'Off', saving],
                     ['Sending emails', sending ? 'On' : 'Not connected yet', sending],
-                    ['Private storage for documents', storageReady() ? 'On (this computer)' : 'Not connected yet', storageReady()],
+                    ['Private storage for documents', ({ bucket: 'On (private bucket)', folder: 'On (this computer)', none: 'Not connected yet' } as const)[storageKind() ?? 'none'], storageKind() !== null],
                 ].map(([k, v, ok]) => (
                     <div key={String(k)} className="bg-paper px-5 py-4">
                         <dt className="text-sm text-ink-soft">{k}</dt>

@@ -1,0 +1,14 @@
+# What a Docker build never takes from this folder: installed packages and builds made on this computer (the
+# container installs and builds its own), private notes, settings files with passwords, and tool folders.
+node_modules
+.next
+out
+app/generated
+.git
+.env*
+docs/internal
+.claude
+.impeccable
+.playwright-mcp
+*.tsbuildinfo
+*.pem

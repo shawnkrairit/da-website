@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
     devIndicators: false,
     // React view transitions on route changes (cross-fade, shared photos between pages)
     experimental: { viewTransition: true },
+    // on any address but dejudomlaw.com (the test address, localhost) search engines are told to stay away: SITE_HOST in lib/seo.ts
+    async headers() {
+        return [{ source: '/:path*', missing: [{ type: 'host', value: 'dejudomlaw\\.com' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
+    },
     async redirects() {
         return [
             { source: `/${LOCALE}/about/dej-udom-krairit`, destination: '/:locale/about/founder', permanent: false },
