@@ -4,7 +4,7 @@ import { Check, Pencil, Plus, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useOptimistic, useRef, useState, useTransition } from 'react'
 import { setInsightPublisher } from '@/app/admin/actions'
-import { deleteDepartment, saveDepartment, setAcknowledgement, setFromAddress, setRoute } from '@/app/admin/settings-actions'
+import { deleteDepartment, saveDepartment, sendTestEmail, setAcknowledgement, setFromAddress, setRoute } from '@/app/admin/settings-actions'
 import { useConfirm } from './Confirm'
 import { foldAway, useArrived } from './DeskMotion'
 import { Knob, SavedNote, inputCls, useLeaveGuard, useSaid } from './EditorParts'
@@ -236,5 +236,21 @@ export function FromAddress({ value }: { value: string }) {
             <button disabled={busy || v === value} className="inline-flex min-h-11 items-center rounded-[2px] border border-brand px-4 font-medium text-brand hover:bg-tint disabled:opacity-40">Save</button>
             {said && <span role="status" className={`note-in inline-flex items-center gap-1 text-sm ${said === 'Saved' ? 'text-brand' : 'text-[#8c1d18]'}`}>{said === 'Saved' && <Check size={15} strokeWidth={2} aria-hidden className="tick-draw" />}{said}</span>}
         </form>
+    )
+}
+
+/** Sends one email to the signed-in admin, and says what the email service answered */
+export function TestEmail({ to }: { to: string }) {
+    const router = useRouter()
+    const [said, say] = useState<{ ok: boolean; message: string } | null>(null)
+    const [busy, start] = useTransition()
+    return (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <button type="button" disabled={busy} onClick={() => { say(null); start(async () => { const r = await sendTestEmail(); say(r); router.refresh() }) }}
+                className="inline-flex min-h-11 items-center rounded-[2px] border border-brand px-4 font-medium text-brand hover:bg-tint disabled:opacity-40">
+                {busy ? 'Sending…' : `Send a test email to ${to}`}
+            </button>
+            {said && <span role="status" className={`note-in inline-flex items-center gap-1 text-sm ${said.ok ? 'text-brand' : 'text-[#8c1d18]'}`}>{said.ok && <Check size={15} strokeWidth={2} aria-hidden className="tick-draw" />}{said.message}</span>}
+        </div>
     )
 }

@@ -3,7 +3,9 @@
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { slugify } from '@/lib/article-text'
+import { dateTime } from '@/lib/desk'
 import { deskUserOrNull, type DeskUser } from '@/lib/desk-session'
+import { mailReady, sendMail } from '@/lib/mail'
 import prisma from '@/lib/prisma'
 import { SOURCES, routingNow } from '@/lib/routing'
 
@@ -108,4 +110,26 @@ export async function setFromAddress(address: string): Promise<SettingsOutcome> 
     await log(me, 'fromAddress', a ? `Emails will come from ${a}` : 'Cleared the sending address')
     done()
     return { ok: true }
+}
+
+/** A short email to the admin's own address, to check the email service end to end. It is written to the history. */
+export async function sendTestEmail(): Promise<{ ok: boolean; message: string }> {
+    const me = await admin()
+    if (!mailReady()) return { ok: false, message: 'Sending is not connected yet' }
+    const { settings } = await routingNow()
+    const res = await sendMail({
+        to: [me.email], from: settings.fromAddress || undefined,
+        subject: 'Test email from the website',
+        text: [
+            `This is a test from the Dej-Udom & Associates website's back office, sent by ${me.name} on ${dateTime(new Date())}.`,
+            '',
+            'If you can read it, the website can send emails: enquiries reach their departments, and senders get their note.',
+            'Nothing needs doing.',
+        ].join('\n'),
+    })
+    await log(me, 'test-email', res.status === 'sent' ? `Sent a test email to ${me.email}` : `A test email to ${me.email} did not go: ${res.detail}`)
+    done()
+    return res.status === 'sent'
+        ? { ok: true, message: `Sent to ${me.email}. Not there within a minute? Look in spam.` }
+        : { ok: false, message: res.detail }
 }

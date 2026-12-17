@@ -13,9 +13,14 @@ import { AwsClient } from 'aws4fetch'
  *   rule of its own, so a file is deleted even if this app is not running.
  * - A folder on this computer, UPLOAD_DIR (localhost only).
  */
+/** A value still holding the app spec's placeholder counts as not set, so the back office never shows storage as on
+ * before the real bucket is entered */
+const set = (v?: string) => (v && v !== 'SET-IN-CONSOLE' ? v : undefined)
+
 const bucket = () => {
-    const { S3_ENDPOINT: endpoint, S3_BUCKET: name, S3_ACCESS_KEY_ID: accessKeyId, S3_SECRET_ACCESS_KEY: secretAccessKey } = process.env
-    if (!endpoint || !name || !accessKeyId || !secretAccessKey) return null
+    const env = process.env
+    const [endpoint, name, accessKeyId, secretAccessKey] = [env.S3_ENDPOINT, env.S3_BUCKET, env.S3_ACCESS_KEY_ID, env.S3_SECRET_ACCESS_KEY].map(set)
+    if (!endpoint?.startsWith('https://') || !name || !accessKeyId || !secretAccessKey) return null
     return {
         base: `${endpoint.replace(/\/$/, '')}/${name}`,
         client: new AwsClient({ accessKeyId, secretAccessKey, service: 's3', region: process.env.S3_REGION || 'auto' }),

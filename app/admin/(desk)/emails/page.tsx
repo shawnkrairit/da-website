@@ -1,12 +1,12 @@
 import { Arrival, Arrivals } from '@/components/desk/DeskMotion'
-import { AcknowledgementSwitch, DepartmentCard, FromAddress, RouteSelect } from '@/components/desk/SettingsEditors'
+import { AcknowledgementSwitch, DepartmentCard, FromAddress, RouteSelect, TestEmail } from '@/components/desk/SettingsEditors'
 import { dateTime } from '@/lib/desk'
 import { deskUser } from '@/lib/desk-session'
 import { KEEP_DAYS } from '@/lib/documents'
 import prisma from '@/lib/prisma'
 import { SOURCES, routing } from '@/lib/routing'
 import { storageKind } from '@/lib/storage'
-import { mailReady } from '@/lib/mail'
+import { mailReady, mailService } from '@/lib/mail'
 
 export const metadata = { title: 'Who gets emails' }
 
@@ -43,7 +43,7 @@ export default async function EmailsPage() {
             <dl className="mt-6 grid gap-px border border-rule bg-rule sm:grid-cols-3">
                 {[
                     ['Saving enquiries here', saving ? 'On' : 'Off', saving],
-                    ['Sending emails', sending ? 'On' : 'Not connected yet', sending],
+                    ['Sending emails', sending ? `On (${mailService()})` : 'Not connected yet', sending],
                     ['Private storage for documents', ({ bucket: 'On (private bucket)', folder: 'On (this computer)', none: 'Not connected yet' } as const)[storageKind() ?? 'none'], storageKind() !== null],
                 ].map(([k, v, ok]) => (
                     <div key={String(k)} className="bg-paper px-5 py-4">
@@ -119,8 +119,14 @@ export default async function EmailsPage() {
 
             <div className={`mt-4 px-5 py-4 ${card}`}>
                 <p className="font-medium">Emails come from</p>
-                <p className="mb-3 text-sm text-ink-soft">One address on dejudom.com that the firm&apos;s IT sets up for the website (to be confirmed with IT). Used once sending is connected.</p>
+                <p className="mb-3 text-sm text-ink-soft">An address on dejudom.com, such as website@dejudom.com, shown with the firm&apos;s name. It needs no mailbox of its own: replies go to the sender or to the department, never to it.</p>
                 {admin ? <FromAddress value={settings.fromAddress} /> : <p>{settings.fromAddress || 'Not set yet'}</p>}
+                {admin && sending && (
+                    <div className="mt-4 border-t border-rule pt-4">
+                        <p className="mb-3 text-sm text-ink-soft">Check that emails go out: one email to your own address, recorded below.</p>
+                        <TestEmail to={me.email} />
+                    </div>
+                )}
             </div>
             <p className="mt-4 text-sm text-ink-soft">The addresses printed on the public website (the Contact page and the service pages) are not changed here.</p>
 

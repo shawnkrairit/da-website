@@ -102,8 +102,9 @@ services:
         scope: RUN_TIME
         type: SECRET
         value: SET-IN-CONSOLE
-      # email stays off ("not sent" in each enquiry's log) until the firm's mail service is set up: then SMTP_HOST,
-      # SMTP_PORT, SMTP_USER, SMTP_PASS (SECRET), SMTP_FROM, and EMAIL_SENDING=on
+      # email stays off ("not sent" in each enquiry's log) until the firm's mail service is set up: then
+      # RESEND_API_KEY (SECRET, added in the console with dejudom.com verified in Resend) and EMAIL_SENDING=on.
+      # DigitalOcean blocks the usual mail ports, so Resend's web API is used rather than SMTP
       - key: EMAIL_SENDING
         scope: RUN_TIME
         value: "off"
