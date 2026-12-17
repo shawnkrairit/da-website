@@ -2,7 +2,8 @@ import {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
  
 /**
- * Profile pages of the previous website. Each one now opens that person's page here.
+ * Profile pages of the previous website. Each one now opens that person's page here, permanently (308), so search
+ * engines move the old address's standing to the new one.
  * Frozen list: do not derive it from data/people.ts, where people come and go.
  */
 const PROFILE_ROWS = [
@@ -11,9 +12,13 @@ const PROFILE_ROWS = [
     'chanon-koaykul', 'kamol-kongpientam', 'kittitad-rattanakuha', 'montri-pumingsri', 'nattapas-kempusit', 'titinun-pholnangen', 'wanchai-kijchanpaiboon',
     'jirarat-jundee', 'khunlarpus-srisombulananont', 'orawan-samuseneeto',
     'narut-siriphattrasophon', 'suwanan-chongcharoen',
+    'phongpat-laogotee', 'arpamon-sueaim', 'kasamarat-sapsomboon',
 ];
-/** Profiles of the previous website that have no row on the People page (Hataichanok: off the website for now, 13 December 2026). */
-const PROFILE_NO_ROW = ['phongpat-laogotee', 'arpamon-sueaim', 'kasamarat-sapsomboon', 'hataichanok-porramasetanatikul'];
+/**
+ * Profiles of the previous website with no page here: they open the People page, temporarily (307), so the old address
+ * can go to the person's page again if they come back (Hataichanok: off the website for now, 13 December 2026).
+ */
+const PROFILE_NO_ROW = ['hataichanok-porramasetanatikul'];
 const LOCALE = ':locale(en|th|cn)';
 
 const nextConfig: NextConfig = {
@@ -26,8 +31,8 @@ const nextConfig: NextConfig = {
     },
     async redirects() {
         return [
-            { source: `/${LOCALE}/about/dej-udom-krairit`, destination: '/:locale/about/founder', permanent: false },
-            ...PROFILE_ROWS.map(slug => ({ source: `/${LOCALE}/about/${slug}`, destination: `/:locale/about/people/${slug}`, permanent: false })),
+            { source: `/${LOCALE}/about/dej-udom-krairit`, destination: '/:locale/about/founder', permanent: true },
+            ...PROFILE_ROWS.map(slug => ({ source: `/${LOCALE}/about/${slug}`, destination: `/:locale/about/people/${slug}`, permanent: true })),
             ...PROFILE_NO_ROW.map(slug => ({ source: `/${LOCALE}/about/${slug}`, destination: '/:locale/about/people', permanent: false })),
         ];
     },
