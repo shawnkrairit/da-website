@@ -11,6 +11,9 @@ export const auth = betterAuth({
     database: prismaAdapter(prisma, {
         provider: "postgresql",
     }),
+    // the back office does not use these, and a colleague must not rename themselves, change their sign-in email or
+    // delete their own account: an admin does that on the Team page (the server's own calls are not affected)
+    disabledPaths: ['/update-user', '/change-email', '/delete-user'],
     emailAndPassword: {
         enabled: true,
         disableSignUp: true,

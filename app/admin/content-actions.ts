@@ -40,9 +40,10 @@ async function mayDiscard(me: DeskUser, kind: Kind, slug: string) {
     if (!row) return true
     const since = await prisma.contentChange.findMany({
         where: { kind, slug, ...(row.published && row.publishedAt && { createdAt: { gt: row.publishedAt } }) },
-        select: { userName: true, what: true },
+        select: { userId: true, what: true },
     })
-    const theirs = since.length > 0 && since.every(c => c.userName === me.name)
+    // by account, not by name: two people may share a name
+    const theirs = since.length > 0 && since.every(c => c.userId === me.id)
     return theirs && (!!row.published || since.some(c => c.what === 'Started' || c.what === 'Added'))
 }
 export const canDiscard = async (kind: Kind, slug: string) => { const me = await deskUserOrNull(); return !!me && mayDiscard(me, kind, slug) }
@@ -56,7 +57,7 @@ async function signedIn(publish?: Kind): Promise<DeskUser> {
 }
 
 const log = (kind: 'person' | 'insight', slug: string, me: DeskUser, what: string) =>
-    prisma.contentChange.create({ data: { kind, slug, userName: me.name, what } })
+    prisma.contentChange.create({ data: { kind, slug, userName: me.name, userId: me.id, what } })
 
 /** the whole website reads people and articles: home page, People, Insights, search, sitemap */
 const refresh = () => revalidatePath('/', 'layout')

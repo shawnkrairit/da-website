@@ -377,10 +377,12 @@ model WebPopup {
 
 model ContentChange {
   id        String   @id @default(uuid())
-  /// person | insight | settings | membership | popup
+  /// person | insight | settings | membership | popup | team | seed
   kind      String
   slug      String
   userName  String
+  /// the account that made the change (people and insights): who may throw a draft away goes by this, not the name
+  userId    String?
   what      String
   createdAt DateTime @default(now())
 
