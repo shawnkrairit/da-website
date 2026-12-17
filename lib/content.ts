@@ -16,7 +16,8 @@ import prisma from './prisma'
  * (scripts/content-seed.ts). The online preview on GitHub Pages is built from the files.
  */
 export type PersonDoc = { person: Person; profile: Profile | null }
-export type Content = { people: Person[]; profiles: Record<string, Profile>; articles: Article[] }
+/** `featured`: the slug of the article chosen to lead the Insights page and the home page, when there is one */
+export type Content = { people: Person[]; profiles: Record<string, Profile>; articles: Article[]; featured?: string }
 
 export const contentInDatabase = () => process.env.CONTENT_SOURCE === 'db'
 
@@ -44,6 +45,7 @@ export async function retry<T>(run: () => Promise<T>): Promise<T> {
 async function fromDatabase(drafts: boolean): Promise<Content> {
     const rows = await retry(() => prisma.webPerson.findMany({ where: { hidden: false }, orderBy: { order: 'asc' } }))
     const posts = await retry(() => prisma.webInsight.findMany({ where: { hidden: false } }))
+    const pinned = await retry(() => prisma.deskSetting.findUnique({ where: { key: 'featuredInsight' }, select: { value: true } }))
     const people: Person[] = []
     const profiles: Record<string, Profile> = {}
     for (const r of rows) {
@@ -64,8 +66,12 @@ async function fromDatabase(drafts: boolean): Promise<Content> {
         })
         .filter((a): a is Article => !!a)
         .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
-    return { people, profiles, articles }
+    const featured = typeof pinned?.value === 'string' && pinned.value ? pinned.value : undefined
+    return { people, profiles, articles, ...(featured && { featured }) }
 }
+
+/** The article that leads: the one chosen in the back office while it is on the website, otherwise the newest. */
+export const leadArticle = (c: Content): Article | undefined => c.articles.find(a => a.slug === c.featured) ?? c.articles[0]
 
 async function previewing() {
     try { return (await draftMode()).isEnabled } catch { return false }

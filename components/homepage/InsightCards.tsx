@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import ArticleTitle from "@/components/insights/ArticleTitle";
 import LibraryLink from "@/components/library/LibraryLink";
 import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
-import { getContent } from "@/lib/content";
+import { getContent, leadArticle } from "@/lib/content";
 import { keepNames } from "@/components/service/keep";
 import { articleDate, articlePath, articlePhoto, photoName, wordsLang, type Article } from "@/data/articles";
 import { GROUPS, SERVICES, asLocale } from "@/data/services";
@@ -17,9 +17,9 @@ import { ONLINE_PHOTO } from "./StartOnline";
 /** The home page's other photographs. A photo shows once on a page: an article whose photo is one of these is set in words alone. */
 const ON_THIS_PAGE = new Set([HERO_PHOTO, ...GROUPS.map(g => g.image), ONLINE_PHOTO, CONTACT_PHOTO]);
 
-/** The newest article, then the newest two on other topics. */
-function pick(articles: Article[]): [Article | undefined, Article[]] {
-    const [lead, ...rest] = articles;
+/** The article chosen in the back office (or else the newest), then the newest two on other topics. */
+function pick(articles: Article[], lead: Article | undefined): [Article | undefined, Article[]] {
+    const rest = articles.filter(a => a !== lead);
     const topics = new Set(lead?.topics.slice(0, 1));
     const others = rest.filter(a => {
         if (topics.has(a.topics[0])) return false;
@@ -37,7 +37,8 @@ function pick(articles: Article[]): [Article | undefined, Article[]] {
 async function InsightCards() {
     const [t, rawLocale] = await Promise.all([getTranslations('Site'), getLocale()]);
     const locale = asLocale(rawLocale);
-    const [lead, others] = pick((await getContent()).articles);
+    const content = await getContent();
+    const [lead, others] = pick(content.articles, leadArticle(content));
     if (!lead) return null;
     const lang = wordsLang(locale);
     const alone = others.length === 0;

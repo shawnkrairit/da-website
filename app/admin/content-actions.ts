@@ -1,5 +1,6 @@
 'use server'
 
+import { randomBytes } from 'node:crypto'
 import { readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { revalidatePath } from 'next/cache'
@@ -10,6 +11,8 @@ import type { PersonDoc } from '@/lib/content'
 import { placeOf } from '@/lib/content-admin'
 import { ArticleSchema, PersonDocSchema } from '@/lib/content-schema'
 import { deskUserOrNull, type DeskUser } from '@/lib/desk-session'
+import { pictureSize, picturesOf } from '@/lib/insight-picture'
+import { readRaster } from '@/lib/logo-file'
 import prisma from '@/lib/prisma'
 
 /**
@@ -196,6 +199,12 @@ async function cleanArticle(input: unknown) {
     if (missing.length) return { error: { ok: false as const, problems: [{ where: 'Photo', message: `No photo called ${missing[0]}` }] } }
     const people = await prisma.webPerson.findMany({ where: { slug: { in: a.authors } }, select: { slug: true } })
     if (people.length !== new Set(a.authors).size) return { error: { ok: false as const, problems: [{ where: 'Authors', message: 'An author is not in the People list' }] } }
+    const pictures = [...new Set(picturesOf(a.sections))]
+    if (pictures.length) {
+        const ids = pictures.map(f => pictureSize(f)!.id)
+        const found = await prisma.webInsightImage.findMany({ where: { id: { in: ids } }, select: { id: true } })
+        if (found.length !== ids.length) return { error: { ok: false as const, problems: [{ where: 'Section', message: 'A picture in the text is no longer here: add it again with the Picture button' }] } }
+    }
     const ids = a.sections.map(s => s.id)
     if (new Set(ids).size !== ids.length) return { error: { ok: false as const, problems: [{ where: 'Section', message: 'Two sections have the same title' }] } }
     if (!a.focus) delete a.focus
@@ -255,4 +264,35 @@ export async function hideInsight(slug: string, hidden: boolean): Promise<Outcom
     await log('insight', slug, me, hidden ? 'Hidden from the website' : 'Shown on the website again')
     refresh()
     return { ok: true, slug }
+}
+
+const PICTURE_MAX_BYTES = 950 * 1024
+
+/** A picture for an insight's text, from the editor's Picture button. It shows on the website only once an insight
+ * that uses it is published. `form`: the picture in "image", already made lighter in the browser. */
+export async function addInsightPicture(form: FormData): Promise<{ ok: true; file: string } | { ok: false; message: string }> {
+    const me = await signedIn()
+    const f = form.get('image')
+    if (!(f instanceof File) || !f.size) return { ok: false, message: 'Choose a picture.' }
+    if (f.size > PICTURE_MAX_BYTES) return { ok: false, message: `The picture is ${Math.round(f.size / 1024)} KB: keep it under ${Math.round(PICTURE_MAX_BYTES / 1024)} KB.` }
+    const bytes = Buffer.from(await f.arrayBuffer())
+    const img = readRaster(bytes)
+    if (!img || 'problem' in img) return { ok: false, message: img?.problem ?? 'Use a JPEG, PNG or WebP picture.' }
+    if (img.width < 200 || img.height < 100) return { ok: false, message: `The picture is ${img.width} × ${img.height} pixels: too small to read in an article. Use one at least 800 pixels wide.` }
+    const id = randomBytes(6).toString('hex')
+    await prisma.webInsightImage.create({ data: { id, image: bytes, imageType: img.type, imageWidth: img.width, imageHeight: img.height, createdBy: me.name } })
+    return { ok: true, file: `${id}-${img.width}x${img.height}.${img.ext}` }
+}
+
+/** The insight shown first on the Insights page and the home page; '' leaves it to the newest. */
+export async function setFeaturedInsight(slug: string): Promise<{ ok: true } | { ok: false; message: string }> {
+    const me = await signedIn('insight')
+    if (slug) {
+        const row = await prisma.webInsight.findUnique({ where: { slug }, select: { published: true, hidden: true } })
+        if (!row?.published || row.hidden) return { ok: false, message: 'Only an insight on the website can be shown first.' }
+    }
+    await prisma.deskSetting.upsert({ where: { key: 'featuredInsight' }, update: { value: slug, updatedBy: me.name }, create: { key: 'featuredInsight', value: slug, updatedBy: me.name } })
+    await log('insight', slug || 'newest', me, slug ? 'Shown first on the Insights page and the home page' : 'The newest insight shown first again')
+    refresh()
+    return { ok: true }
 }

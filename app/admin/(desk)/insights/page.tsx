@@ -5,7 +5,9 @@ import type { PersonDoc } from '@/lib/content'
 import { contentInDatabase } from '@/lib/content'
 import { HELD_BY, STATE_LABEL, stateOf, working } from '@/lib/content-admin'
 import { ago } from '@/lib/desk'
+import FeaturedInsight from '@/components/desk/FeaturedInsight'
 import { LiveSearch } from '@/components/desk/ListTools'
+import { canPublish } from '@/app/admin/content-actions'
 import { deskUser, insightPublishers } from '@/lib/desk-session'
 import prisma from '@/lib/prisma'
 
@@ -21,11 +23,19 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
     const sp = await searchParams
     const show = SHOW.some(x => x.key === sp.show) ? sp.show! : ''
     const q = (sp.q ?? '').trim().toLowerCase().slice(0, 80)
-    const [rows, people, publishers] = await Promise.all([
+    const [rows, people, publishers, pinned, mayChoose] = await Promise.all([
         prisma.webInsight.findMany(),
         prisma.webPerson.findMany({ select: { slug: true, published: true, draft: true } }),
         insightPublishers(),
+        prisma.deskSetting.findUnique({ where: { key: 'featuredInsight' }, select: { value: true } }),
+        canPublish('insight'),
     ])
+    // what the website shows first: the chosen one while it is on the website, otherwise the newest
+    const onSite = rows.filter(r => r.published && !r.hidden).map(r => ({ slug: r.slug, a: r.published as Article }))
+        .sort((x, y) => y.a.date.localeCompare(x.a.date) || x.slug.localeCompare(y.slug))
+    const chosen = typeof pinned?.value === 'string' ? pinned.value : ''
+    const lead = onSite.find(x => x.slug === chosen) ?? onSite[0]
+    const gone = chosen && !onSite.some(x => x.slug === chosen) ? rows.find(r => r.slug === chosen) : undefined
     const names = new Map(people.map(p => [p.slug, working<PersonDoc>(p).person.name]))
     // the old website's articles held for a decision, until someone saves one here
     const all = rows.map(r => ({ ...r, a: working<Article>(r), state: stateOf(r), held: stateOf(r) === 'new' && r.updatedBy === HELD_BY }))
@@ -51,6 +61,16 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
 
             <p className="mt-3 text-sm text-ink-soft">Can publish: {publishers.join(', ')}. An admin chooses who on the Team page.</p>
 
+            {onSite.length > 0 && (
+                <section aria-labelledby="shown-first" className="mt-6 border border-rule bg-paper px-5 py-4">
+                    <h2 id="shown-first" className="font-medium">Shown first</h2>
+                    <p className="mb-3 text-sm text-ink-soft">The large one at the top of the Insights page, and the first on the home page. Every insight stays in the list below it.</p>
+                    <FeaturedInsight value={gone ? '' : chosen} newest={onSite[0].a.title} canChange={mayChoose}
+                        options={onSite.map(x => ({ slug: x.slug, title: x.a.title, date: DATE.format(new Date(`${x.a.date}T00:00:00Z`)) }))} />
+                    {gone && <p className="mt-2 text-sm text-ink-soft">&ldquo;{working<Article>(gone).title}&rdquo; was chosen but is no longer on the website, so the newest shows.</p>}
+                </section>
+            )}
+
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
                 <nav aria-label="Show" className="flex flex-wrap gap-2">
                     {SHOW.map(x => <Link key={x.key} href={link(x.key)} aria-current={show === x.key ? 'true' : undefined} className={chip(show === x.key)}>{x.name}<span className="tabular-nums opacity-75">{count(x.key)}</span></Link>)}
@@ -71,6 +91,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
                                     </div>
                                     <div className="flex flex-wrap items-center gap-3 sm:justify-end">
                                         {state !== 'live' && updatedBy && <span className="text-sm text-ink-soft">{updatedBy}, {ago(updatedAt)}</span>}
+                                        {lead?.slug === slug && <span className="rounded-full border border-gold px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-ink">Shown first</span>}
                                         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${tone}`}>{label}</span>
                                     </div>
                                 </Link>

@@ -103,6 +103,28 @@
 .what { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4375rem); line-height: 1.35; }
 .from { color: var(--color-on-dark-soft); line-height: 1.5; margin-top: 2px; }
 .figureNote { margin-top: clamp(24px, 2.6vw, 40px); font-size: 0.9375rem; line-height: 1.55; color: var(--color-on-dark-soft); }
+/* ── A chart: bars to one scale, each with its number; the rows share one grid so every bar starts and ends alike */
+.chart { grid-column: 1; margin-top: clamp(36px, 3.8vw, 60px); padding-top: 18px; border-top: 1px solid var(--color-rule-strong); break-inside: avoid; }
+.chart > figcaption { font-size: 1.0625rem; font-weight: 500; line-height: 1.45; text-wrap: balance; }
+.chartRows { display: grid; grid-template-columns: minmax(0, 1fr) max-content; column-gap: 14px; margin-top: clamp(14px, 1.4vw, 22px); }
+.chartRow { display: contents; }
+.chartLabel { grid-column: 1 / -1; margin-top: 14px; font-size: 1rem; line-height: 1.4; color: var(--color-ink-soft); }
+.chartTrack { grid-column: 1; align-self: center; margin-top: 6px; }
+.chartBar { height: 12px; width: max(calc(var(--w) * 100%), 2px); background: var(--color-brand); transform-origin: left; }
+.chartValue { grid-column: 2; align-self: center; margin-top: 6px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.chartNote { margin-top: 18px; font-size: 0.9375rem; line-height: 1.55; color: var(--color-ink-soft); }
+@media (min-width: 640px) {
+  .chartRows { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) max-content; row-gap: 12px; }
+  .chartLabel { grid-column: 1; margin-top: 0; align-self: center; }
+  .chartTrack { grid-column: 2; margin-top: 0; }
+  .chartValue { grid-column: 3; margin-top: 0; }
+}
+
+/* ── A picture: as wide as the text may run, never taller than the window */
+.picture { grid-column: 1 / -1; margin-top: clamp(32px, 3.4vw, 52px); padding-right: var(--gut); }
+.picture img { display: block; width: auto; height: auto; max-width: min(100%, 52rem); max-height: 80svh; background: var(--color-stone); }
+.picture > figcaption { margin-top: 12px; max-width: 41rem; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-soft); text-wrap: pretty; }
+
 @media (max-width: 1023px) {
   .text { grid-template-columns: minmax(0, 1fr) var(--gut); }
   .figure { margin-left: calc(-1 * var(--gut)); padding-left: var(--gut); }
@@ -177,7 +199,7 @@
   @supports (animation-timeline: view()) {
     .pointList li::before, .pull::before { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 38%; }
     .pull { animation: lit linear both; animation-timeline: view(); animation-range: entry 30% cover 46%; }
-    .period .bar { animation: draw linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .period .bar, .chartBar { animation: draw linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     .nextPhoto img { animation: drift linear both; animation-timeline: view(); }
   }
   @supports (timeline-scope: --a) and (animation-timeline: view()) {
@@ -199,6 +221,7 @@
   .figure { margin: 14pt 0 0; padding: 10pt 0; background: none; color: inherit; border-block: 0.75pt solid var(--color-rule-strong); break-inside: avoid; } .figure > figcaption, .from, .figureNote { color: inherit; font-size: 10pt; }
   .period { margin-top: 10pt; } .value { font-size: 20pt; } .what { font-size: 11pt; } .figureNote { margin-top: 10pt; } .track { margin-bottom: 4pt; }
   .bar { height: 5pt; margin-top: 4pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .chartBar { height: 6pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; } .chart { margin-top: 14pt; } .picture img { max-height: 40vh; } .picture { break-inside: avoid; }
   .notes { margin-top: 20pt; padding-top: 10pt; font-size: 9.5pt; line-height: 1.45; break-inside: avoid; } .notes dd + dt { margin-top: 8pt; } .notes dd { max-width: none; }
   /* the printed source line under the page gives the address */
   .notes dd:last-child { display: none; }

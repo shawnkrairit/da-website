@@ -6,6 +6,8 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { Fragment, ViewTransition, type CSSProperties } from 'react'
 import s from '@/components/article/article.module.css'
+import { chartNumber } from '@/lib/article-text'
+import { pictureSize, pictureSrc } from '@/lib/insight-picture'
 import Contents from '@/components/article/Contents'
 import Tools from '@/components/article/Tools'
 import Breadcrumb from '@/components/global/Breadcrumb'
@@ -105,6 +107,36 @@ export default async function ArticlePage({ params }: Props) {
         )
         // the sentence stands in the text too, so it is not read out twice
         if ('pull' in b) return <div key={i} aria-hidden className={s.pull}>{b.pull}</div>
+        if ('bars' in b) {
+            const most = Math.max(...b.bars.map(x => x.value))
+            const unit = b.unit ? (/^[%°]/.test(b.unit) ? b.unit : ` ${b.unit}`) : ''
+            return (
+                <figure key={i} className={s.chart}>
+                    <figcaption>{keepNames(b.title)}</figcaption>
+                    <div className={s.chartRows}>
+                        {b.bars.map((x, n) => (
+                            <div key={n} className={s.chartRow}>
+                                <p className={s.chartLabel}>{keepNames(x.label)}</p>
+                                <div aria-hidden className={s.chartTrack}><div className={s.chartBar} style={{ '--w': most ? x.value / most : 0 } as CSSProperties} /></div>
+                                <p className={s.chartValue}>{chartNumber(x.value)}{unit}</p>
+                            </div>
+                        ))}
+                    </div>
+                    {b.note && <p className={s.chartNote}>{keepNames(b.note)}</p>}
+                </figure>
+            )
+        }
+        if ('picture' in b) {
+            const size = pictureSize(b.picture)
+            return (
+                <figure key={i} className={s.picture}>
+                    {/* a plain img: a draft's picture is fetched with the reader's sign-in, which the image optimiser would not carry */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={pictureSrc(b.picture)} width={size?.width} height={size?.height} alt={b.alt} loading="lazy" decoding="async" />
+                    {b.caption && <figcaption>{keepNames(b.caption)}</figcaption>}
+                </figure>
+            )
+        }
         const longest = Math.max(...b.periods.map(p => p.days))
         return (
             <figure key={i} className={s.figure}>

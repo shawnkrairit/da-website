@@ -28,6 +28,13 @@ export type Block =
     | { quote: string }
     /** a table: its column heads, then its rows */
     | { head: string[]; rows: string[][] }
+    /** a bar chart: one bar a line, all to one scale; `unit` follows each number, e.g. "%" */
+    | { bars: Bar[]; title: string; unit?: string; note?: string }
+    /** a picture added in the back office: its file (lib/insight-images.ts), the words read out for it, a line under it */
+    | { picture: string; alt: string; caption?: string }
+
+/** One bar of a chart: what it stands for, and its number. */
+export type Bar = { label: string; value: number }
 
 
 export type Section = { id: string; title: string; blocks: Block[] }

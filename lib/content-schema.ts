@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { GROUP_ORDER, HEAD_KEYS, RANKS } from '@/data/people'
 import { SERVICES } from '@/data/services'
+import { PICTURE_FILE } from '@/lib/insight-picture'
 
 /**
  * What the back office may save for a person or an article: the same shapes as data/people.ts, data/profiles.ts and
@@ -51,6 +52,9 @@ const Block = z.union([
     z.object({ head: z.array(text(200)).min(1).max(8), rows: z.array(z.array(text(1000))).min(1).max(60) })
         .refine(t => t.rows.every(r => r.length === t.head.length), 'Every row of a table needs as many cells as its head')
         .refine(t => t.head.some(Boolean), 'Give the head of a table at least one heading'),
+    z.object({ bars: z.array(z.object({ label: text(120).min(1), value: z.number().finite().min(0).max(1e15) })).min(1).max(12), title: text(200).min(1), unit: text(24).optional(), note: text(400).optional() })
+        .refine(c => c.bars.some(x => x.value > 0), 'Every bar of a chart is 0'),
+    z.object({ picture: z.string().regex(PICTURE_FILE), alt: text(400).min(1, 'Write what the picture shows'), caption: text(400).optional() }),
 ])
 const Photo = z.string().regex(/^[a-z0-9-]+$/).max(80)
 

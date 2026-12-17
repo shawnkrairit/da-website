@@ -1,14 +1,17 @@
 'use client'
 
-import { Check } from 'lucide-react'
+import { ChartBar, Check, ImagePlus, Table2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useMemo, useState } from 'react'
-import { discardInsight, hideInsight, publishInsight, saveInsight, type Problem } from '@/app/admin/content-actions'
+import { useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { addInsightPicture, discardInsight, hideInsight, publishInsight, saveInsight, type Problem } from '@/app/admin/content-actions'
 import type { Article, Topic } from '@/data/articles'
 import { TEXT_HELP, blocksToText, slugify, textToBlocks } from '@/lib/article-text'
 import { checkArticle, type ContentState } from '@/lib/content-admin'
+import { pictureSrc } from '@/lib/insight-picture'
 import { searchCheckArticle } from '@/lib/search-check'
 import { Card, Field, ListEditor, PublishPanel, inputCls, radioKeys, useLeaveGuard, type HistoryItem } from './EditorParts'
+import { kb, lighten } from './picture-file'
 
 /** The article as the form holds it: each section's text as one piece of plain text (lib/article-text.ts). */
 type Form = Omit<Article, 'sections'> & { sections: { id?: string; title: string; text: string }[] }
@@ -190,7 +193,7 @@ export default function InsightEditor({ slug, initial, state, canPublish, canDis
                         render={(s, up, i) => (
                             <div className="space-y-2 border-l-2 border-gold/50 pl-4">
                                 <input aria-label={`Section ${i + 1} title`} placeholder={i === 0 ? 'Section 1 title (leave empty to open the article without a heading)' : `Section ${i + 1} title`} className={`${inputCls} font-medium`} value={s.title} onChange={e => up({ ...s, title: e.target.value })} />
-                                <textarea aria-label={`Section ${i + 1} text`} rows={Math.min(18, Math.max(6, s.text.split('\n').length + 2))} className={inputCls} value={s.text} onChange={e => up({ ...s, text: e.target.value })} />
+                                <SectionText label={`Section ${i + 1} text`} value={s.text} onChange={text => up({ ...s, text })} />
                             </div>
                         )} />
                 </Card>
@@ -223,6 +226,79 @@ function Photos({ photos, chosen, choose, label }: { photos: string[]; chosen: s
                     {chosen === p && <span className="absolute top-1 right-1 rounded-full bg-brand p-0.5 text-white"><Check size={14} strokeWidth={2.5} aria-hidden /></span>}
                 </button>
             ))}
+        </div>
+    )
+}
+
+const TABLE = '[table]\nHeading | Heading\nCell | Cell\n[/table]'
+const CHART = '[chart: What the chart shows]\nFirst | 10\nSecond | 20\nunit: \nnote: \n[/chart]'
+const tool = 'inline-flex min-h-9 items-center gap-1.5 rounded-[2px] border border-rule-strong bg-paper px-3 text-sm hover:border-brand hover:text-brand disabled:opacity-50'
+
+/** A section's text, with buttons that put a table, a chart or a picture where the cursor is, and the section's pictures shown small under it */
+function SectionText({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+    const area = useRef<HTMLTextAreaElement>(null)
+    const chooser = useRef<HTMLInputElement>(null)
+    // until the text has been clicked into, a new part goes at the end
+    const touched = useRef(false)
+    const [busy, setBusy] = useState(false)
+    const [problem, setProblem] = useState('')
+
+    /** puts `snippet` in on lines of its own, then selects `from`..`to` of it, the part to write first */
+    const insert = (snippet: string, from: number, to = from) => {
+        const el = area.current
+        const at = touched.current && el ? el.selectionEnd : value.length
+        const before = value.slice(0, at), after = value.slice(at)
+        const lead = !before || before.endsWith('\n\n') ? '' : before.endsWith('\n') ? '\n' : '\n\n'
+        const trail = !after || after.startsWith('\n\n') ? '' : after.startsWith('\n') ? '\n' : '\n\n'
+        // the new text is on the page before the cursor is placed, so the next key lands where it should
+        flushSync(() => onChange(before + lead + snippet + trail + after))
+        const base = before.length + lead.length
+        el?.focus()
+        el?.setSelectionRange(base + from, base + to)
+        touched.current = true
+    }
+    const pick = (snippet: string, word: string) => { const at = snippet.indexOf(word); insert(snippet, at, at + word.length) }
+
+    async function addPicture(f: File) {
+        setProblem(''); setBusy(true)
+        try {
+            const pic = await lighten(f, 1600)
+            URL.revokeObjectURL(pic.url)
+            if (pic.file.size > 950 * 1024) { setProblem(`This picture is still ${kb(pic.file.size)} after making it lighter. Save it as a JPEG about 1,600 pixels wide and choose it again.`); return }
+            const fd = new FormData()
+            fd.set('image', pic.file)
+            const r = await addInsightPicture(fd).catch(() => ({ ok: false as const, message: 'It could not be sent: the connection or the server failed. Try again.' }))
+            if (!r.ok) { setProblem(r.message); return }
+            const snippet = `[picture: ${r.file}]\nwords: \ncaption: \n[/picture]`
+            const at = snippet.indexOf('words: ') + 7
+            insert(snippet, at)
+        } catch { setProblem('This picture could not be opened. Use a JPEG, PNG or WebP.') } finally { setBusy(false) }
+    }
+
+    const pictures = [...value.matchAll(/\[picture:\s*([^\]\s]+)\s*\][^\S\n]*\n(?:\s*words:([^\n]*))?/gi)].map(m => ({ file: m[1], words: (m[2] ?? '').trim() }))
+    return (
+        <div>
+            <div className="mb-2 flex flex-wrap gap-2" role="group" aria-label={`Add to ${label.toLowerCase()}`}>
+                <button type="button" className={tool} onClick={() => pick(TABLE, 'Heading')}><Table2 size={16} strokeWidth={1.75} aria-hidden />Table</button>
+                <button type="button" className={tool} onClick={() => pick(CHART, 'What the chart shows')}><ChartBar size={16} strokeWidth={1.75} aria-hidden />Chart</button>
+                <button type="button" className={tool} disabled={busy} onClick={() => chooser.current?.click()}><ImagePlus size={16} strokeWidth={1.75} aria-hidden />{busy ? 'Adding the picture…' : 'Picture'}</button>
+                <input ref={chooser} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" tabIndex={-1} aria-hidden
+                    onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void addPicture(f) }} />
+            </div>
+            <textarea ref={area} aria-label={label} rows={Math.min(18, Math.max(6, value.split('\n').length + 2))} className={inputCls} value={value}
+                onFocus={() => { touched.current = true }} onChange={e => onChange(e.target.value)} />
+            {problem && <p role="alert" className="note-in mt-2 border-l-2 border-[#b3261e] bg-[#fbeeec] px-3 py-2 text-sm text-[#8c1d18]">{problem}</p>}
+            {pictures.length > 0 && (
+                <ul className="mt-2 flex flex-wrap gap-3" aria-label="Pictures in this section">
+                    {pictures.map(p => (
+                        <li key={p.file} className="flex max-w-60 items-start gap-2 text-sm">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={pictureSrc(p.file)} alt="" className="h-14 w-auto max-w-24 shrink-0 border border-rule bg-stone object-cover" />
+                            <span className={p.words ? 'text-ink-soft' : 'text-[#8c1d18]'}>{p.words || 'After "words:", write what it shows'}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     )
 }

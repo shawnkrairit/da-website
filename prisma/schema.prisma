@@ -375,6 +375,22 @@ model WebPopup {
   @@map("web_popup")
 }
 
+/// A picture placed in an insight from the back office (lib/insight-picture.ts). Anyone may fetch one that a
+/// published insight shows; any other only the team, for the preview.
+model WebInsightImage {
+  /// 12 random hex characters; the file name adds the size and type: <id>-<width>x<height>.<ext>
+  id          String   @id
+  /// a PNG, JPEG or WebP, read from its bytes
+  image       Bytes
+  imageType   String
+  imageWidth  Int
+  imageHeight Int
+  createdAt   DateTime @default(now())
+  createdBy   String?
+
+  @@map("web_insight_image")
+}
+
 model ContentChange {
   id        String   @id @default(uuid())
   /// person | insight | settings | membership | popup | team | seed

@@ -8,7 +8,7 @@ import ArticleTitle from "@/components/insights/ArticleTitle";
 import InsightFeature from "@/components/insights/InsightFeature";
 import InsightLedger, { type LedgerRow, type LedgerTopic } from "@/components/insights/InsightLedger";
 import { topicPhoto } from "@/components/insights/photos";
-import { getContent } from "@/lib/content";
+import { getContent, leadArticle } from "@/lib/content";
 import { articleDate, articleDay, articleMonth, articlePath, articlePhoto, articleYear, wordsLang, type Topic } from "@/data/articles";
 import { SERVICE_TERMS } from "@/data/search-terms";
 import { SERVICES, asLocale } from "@/data/services";
@@ -25,13 +25,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return metadataFor(locale, '/insight', { title: pageTitle(locale, t('nav.insights')), description: t('insights.description') });
 }
 
-/** The newest article, then all of them as a dated ledger once there is more than one. */
+/** The article chosen in the back office (or else the newest), then all of them as a dated ledger. */
 export default async function InsightsPage({ params, searchParams }: Props) {
     const [{ locale: raw }, search] = await Promise.all([params, searchParams]);
     const locale = asLocale(raw);
     const t = await getTranslations('Site');
-    const { articles: ARTICLES } = await getContent();
-    const [newest] = ARTICLES;
+    const content = await getContent();
+    const ARTICLES = content.articles;
+    const newest = leadArticle(content);
     const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
 
     const rows = ARTICLES.map((a): LedgerRow => {
